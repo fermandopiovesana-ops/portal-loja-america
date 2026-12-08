@@ -7,6 +7,9 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
 ## Estrutura
 
 - `site/index.html` — o portal (uma página; carrega os dados de `site/data/`).
+  Pop-up "Hoje na história da América": ao abrir, se o dia/mês de hoje tem marco com `data` ou ata histórica (`c`=3, com `h`),
+  mostra arte alusiva (foto do marco ou emblema pelo tema), texto curto e link `#ano-AAAA:mc-<id>`/`#ano-AAAA:at-<i>`.
+  Uma vez por visita. Testar outro dia: `?hoje=DD-MM`; desligar: `?hoje=0`. Marcos novos com data completa entram sozinhos.
 - `site/data/marcos.json` — marcos da linha do tempo (lista em ordem cronológica).
 - `site/data/i18n/en.json`, `site/data/i18n/es.json` — traduções; `marcos` é um objeto indexado pelo `id` do marco.
 - `site/fotos/` — fotos dos marcos (WebP, até 1400 px). `site/img/` — fac-símiles das atas (não mexer).

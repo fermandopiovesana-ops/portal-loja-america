@@ -260,6 +260,43 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
   .ev{border-left:3px solid var(--line);padding-left:10px}
 }
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px)}to{transform:none}}}
+
+/* Pop-up "Hoje na história da América" */
+.hj{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(6,12,24,.62);animation:hjIn .25s ease-out}
+.hj-box{position:relative;background:var(--surface);color:var(--ink);width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.45);border:1px solid var(--gold)}
+.hj-art{display:block;background:#0B1A31;line-height:0}
+.hj-svg{display:block;width:100%;height:auto}
+.hj-foto{position:relative;aspect-ratio:2/1;overflow:hidden}
+.hj-foto img{width:100%;height:100%;object-fit:cover}
+.hj-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,26,49,.85) 0,rgba(11,26,49,0) 55%);pointer-events:none}
+.hj-badge{position:absolute;left:20px;top:50%;transform:translateY(-50%);z-index:1;display:flex;flex-direction:column;align-items:center;line-height:1;color:#F5EFDD;border:1px solid #D8B45C;border-radius:8px;padding:12px 16px;background:rgba(11,26,49,.55)}
+.hj-badge b{font-family:var(--f-display);font-size:3.6em;font-weight:700}
+.hj-badge span{font-size:.78em;letter-spacing:.2em;text-transform:uppercase;color:#D8B45C;font-weight:700;margin-top:4px}
+.hj-badge i{font-family:var(--f-display);font-size:1.3em;color:#CFD6E6;margin-top:6px}
+.hj-x{position:absolute;top:10px;right:10px;background:rgba(11,26,49,.7);color:#F5EFDD;border-color:rgba(216,180,92,.6)}
+.hj-body{padding:18px 22px 22px}
+.hj-body h2{font-size:.82em;font-family:var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.hj-when{font-size:.9em;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.hj-body h3{font-size:1.75em;line-height:1.12;margin-top:8px}
+.hj-body p{font-family:var(--f-text);margin:10px 0 0;line-height:1.6}
+.hj-body .hj-note{font-family:var(--f-body);font-size:.82em;color:var(--muted);margin-top:6px}
+.hj-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hj-go,.hj-ata{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95em}
+.hj-go{background:var(--navy);color:var(--on-navy);border:1px solid var(--gold)}
+.hj-go:hover{background:var(--navy-2)}
+.hj-ata{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.hj-ata:hover{border-color:var(--gold)}
+.hj-mais{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.hj-mais h4{margin:0 0 8px;font-size:.75em;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hj-chip{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:.9em}
+.hj-chip:hover{border-color:var(--gold)}
+.hj-chip b{font-variant-numeric:tabular-nums}
+.hj-more{text-align:center;color:var(--muted);background:transparent}
+@keyframes hjIn{from{opacity:0}to{opacity:1}}
+.flash{animation:flash 2.6s ease-out}
+@keyframes flash{0%,35%{box-shadow:0 0 0 3px var(--gold);background-color:var(--gold-soft)}100%{box-shadow:0 0 0 0 transparent}}
+.marco,.arow{scroll-margin-top:130px}
+@media (prefers-reduced-motion:reduce){.hj,.flash{animation:none}}
 </style>
 </head>
 <body>
@@ -335,7 +372,7 @@ const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
 const LANGS=['pt','es','en'];
 let LANG='pt', TR={marcos:{},eras:{},eventos:{}};
 const UI={
-pt:{logoAlt:'Selo da Aug∴ Resp∴ Ben∴ Gr∴ Benf∴ Cent∴ Loj∴ América',eyebrow:'Loja Maçônica América nº 189 · São Paulo',h1:'A história da Loja América, <em>sessão por sessão</em>',
+pt:{hojeT:'Hoje na história da América',hojeVer:'Ver na linha do tempo',hojeAta:'Ler a ata',hojeTambem:'Também neste dia',hojeMais:'+ {n} outros acontecimentos',hojeHa:'há {n} anos',hojeArte:'Arte alusiva ao acontecimento',hojePT:'',logoAlt:'Selo da Aug∴ Resp∴ Ben∴ Gr∴ Benf∴ Cent∴ Loj∴ América',eyebrow:'Loja Maçônica América nº 189 · São Paulo',h1:'A história da Loja América, <em>sessão por sessão</em>',
 heroLead:'De 1868 aos dias de hoje: as atas da Loja lado a lado com a história do Brasil e do mundo. Escolha uma década, abra um ano e leia cada ata no manuscrito original e na transcrição fiel.',
 kiosk:'Modo totem',navAria:'Seções',navLinha:'Linha do tempo',navAtas:'Atas',navAdm:'Administração',navVen:'Veneráveis',navIlu:'Membros Ilustres',iluLead:'Irmãos da Loja América com mais de 10 registros nas atas e nos livros de presença que ficaram conhecidos por sua atuação na história do país ou da Maçonaria. Toque num nome para ler a mini-biografia e o que as atas registram de cada um.',iluPh:'Buscar Membro Ilustre',iluRegs:'registros',iluMemb:'Membro Ilustre',iluVer:'Ver também em Veneráveis',foraPlaca:'não consta da placa da galeria',base_atas:'segundo as atas',base_placa:'segundo a placa da galeria',base_presena:'segundo o Livro de Presença',base_atasplaca:'segundo as atas e a placa',base_sitedaloja:'segundo o site da Loja',venLead:'Os Veneráveis Mestres que presidiram a Loja desde 1868, na ordem da galeria. Toque num nome para ler a mini-biografia, com as gestões e o que as atas registram de cada um.',venPh:'Buscar Venerável ou ano',venavel:'Venerável',retratoDe:'Retrato de',fotoHist:'Fotografia histórica',fotoGal:'Fotografia da galeria de Veneráveis da Loja',retratoIA:'Retrato recriado com paramentos maçônicos (recriação artística com IA a partir de retrato de arquivo; paramentos estimados para a época)',semFotoVen:'Retrato ainda não incluído.',gestoes:'Mandatos',venAtas:'atas o mencionam no índice',destaques:'Destaques',fontes:'Fontes',venAnt:'Venerável anterior',venProx:'Próximo Venerável',navMem:'Membros',navSedes:'Sedes',navAlem:'Além das atas',navIhf:'Herdeiros do Futuro',navScorb:'SCORB',postsN:'publicações',publicado:'publicado em',verIg:'Ver no Instagram',verLinhaLoja:'Ver na linha do tempo da Loja',feedNota:'Textos redigidos a partir das legendas das publicações no Instagram; quando a data do acontecimento difere da data da publicação, vale a do acontecimento. Fotos: Instagram da instituição, de propriedade de seus titulares.',
 ihfLead:'O Instituto Herdeiros do Futuro (IHF) nasceu em 28 de agosto de 2006, no salão social da Loja América, por iniciativa de seus Irmãos, e atende crianças e adolescentes vítimas de violência doméstica em unidades da cidade de São Paulo. Estes são os eventos e as notícias publicados no Instagram do Instituto, na ordem em que aconteceram.',
@@ -362,7 +399,7 @@ ataCat3:'Ata histórica',ataCat2:'Ata útil',ataCat1:'Ata de rotina',presidiu:'P
 manuscrito:'Manuscrito original',ladoALado:'Lado a lado',carregTx:'Carregando a transcrição…',naoTx:'Esta ata ainda não foi transcrita. O resumo acima vem do índice do acervo.',
 ataAnt:'Ata anterior',ataProx:'Próxima ata',verAno:'Ver {y} na linha do tempo',pgNote:'Imagens em escala de cinza, reduzidas a partir da digitalização dos livros.',
 erroTx:'Não foi possível carregar a transcrição agora. Tente abrir a ata de novo.',erroBoot:'Não foi possível carregar o acervo. Recarregue a página.',sessao:'Sessão',langNote:'',idioma:'Idioma'},
-es:{logoAlt:'Sello de la Aug∴ Resp∴ Ben∴ Gr∴ Benf∴ Cent∴ Log∴ América',eyebrow:'Logia Masónica América nº 189 · São Paulo',h1:'La historia de la Logia América, <em>sesión por sesión</em>',
+es:{hojeT:'Hoy en la historia de la América',hojeVer:'Ver en la línea de tiempo',hojeAta:'Leer el acta',hojeTambem:'También en este día',hojeMais:'+ {n} acontecimientos más',hojeHa:'hace {n} años',hojeArte:'Arte alusivo al acontecimiento',hojePT:'Resumen del acta en portugués, como en el acervo.',logoAlt:'Sello de la Aug∴ Resp∴ Ben∴ Gr∴ Benf∴ Cent∴ Log∴ América',eyebrow:'Logia Masónica América nº 189 · São Paulo',h1:'La historia de la Logia América, <em>sesión por sesión</em>',
 heroLead:'Desde 1868 hasta hoy: las actas de la Logia junto a la historia de Brasil y del mundo. Elija una década, abra un año y lea cada acta en el manuscrito original y en la transcripción fiel.',
 kiosk:'Modo tótem',navAria:'Secciones',navLinha:'Línea de tiempo',navAtas:'Actas',navAdm:'Administración',navVen:'Venerables',navIlu:'Miembros Ilustres',iluLead:'Hermanos de la Logia América con más de 10 registros en las actas y en los libros de asistencia que se hicieron conocidos por su actuación en la historia del país o de la Masonería. Toque un nombre para leer la minibiografía y lo que las actas registran de cada uno.',iluPh:'Buscar Miembro Ilustre',iluRegs:'registros',iluMemb:'Miembro Ilustre',iluVer:'Ver también en Venerables',foraPlaca:'no figura en la placa de la galería',base_atas:'según las actas',base_placa:'según la placa de la galería',base_presena:'según el Libro de Asistencia',base_atasplaca:'según las actas y la placa',base_sitedaloja:'según el sitio de la Logia',venLead:'Los Venerables Maestros que presidieron la Logia desde 1868, en el orden de la galería. Toque un nombre para leer la minibiografía, con las gestiones y lo que las actas registran de cada uno.',venPh:'Buscar Venerable o año',venavel:'Venerable',retratoDe:'Retrato de',fotoHist:'Fotografía histórica',fotoGal:'Fotografía de la galería de Venerables de la Logia',retratoIA:'Retrato recreado con insignias masónicas (recreación artística con IA a partir de un retrato de archivo; insignias estimadas para la época)',semFotoVen:'Retrato aún no incluido.',gestoes:'Mandatos',venAtas:'actas lo mencionan en el índice',destaques:'Destacados',fontes:'Fuentes',venAnt:'Venerable anterior',venProx:'Venerable siguiente',navMem:'Miembros',navSedes:'Sedes',navAlem:'Más allá de las actas',navIhf:'Herdeiros do Futuro',navScorb:'SCORB',postsN:'publicaciones',publicado:'publicado el',verIg:'Ver en Instagram',verLinhaLoja:'Ver en la línea de tiempo de la Logia',feedNota:'Textos redactados a partir de los textos de las publicaciones en Instagram; cuando la fecha del acontecimiento difiere de la de la publicación, se usa la del acontecimiento. Fotos: Instagram de la institución, propiedad de sus titulares.',
 ihfLead:'El Instituto Herdeiros do Futuro (IHF) nació el 28 de agosto de 2006, en el salón social de la Logia América, por iniciativa de sus Hermanos, y atiende a niños y adolescentes víctimas de violencia doméstica en unidades de la ciudad de São Paulo. Estos son los eventos y noticias publicados en el Instagram del Instituto, en el orden en que ocurrieron.',
@@ -390,7 +427,7 @@ manuscrito:'Manuscrito original',ladoALado:'Lado a lado',carregTx:'Cargando la t
 ataAnt:'Acta anterior',ataProx:'Acta siguiente',verAno:'Ver {y} en la línea de tiempo',pgNote:'Imágenes en escala de grises, reducidas a partir de la digitalización de los libros.',
 erroTx:'No fue posible cargar la transcripción ahora. Intente abrir el acta de nuevo.',erroBoot:'No fue posible cargar el acervo. Recargue la página.',sessao:'Sesión',
 langNote:'Los resúmenes del índice y las transcripciones de las actas se muestran en el portugués original. Los textos de la línea de tiempo, el contexto histórico y “Más allá de las actas” están traducidos.',idioma:'Idioma'},
-en:{logoAlt:'Seal of the Aug∴ Resp∴ Ben∴ Gr∴ Benf∴ Cent∴ América Lodge',eyebrow:'América Masonic Lodge No. 189 · São Paulo, Brazil',h1:'The history of América Lodge, <em>session by session</em>',
+en:{hojeT:'Today in América Lodge history',hojeVer:'See it on the timeline',hojeAta:'Read the minutes',hojeTambem:'Also on this day',hojeMais:'+ {n} more events',hojeHa:'{n} years ago',hojeArte:'Artwork alluding to the event',hojePT:'Summary of the minutes in Portuguese, as in the archive.',logoAlt:'Seal of the Aug∴ Resp∴ Ben∴ Gr∴ Benf∴ Cent∴ América Lodge',eyebrow:'América Masonic Lodge No. 189 · São Paulo, Brazil',h1:'The history of América Lodge, <em>session by session</em>',
 heroLead:'From 1868 to the present: the Lodge’s minutes side by side with the history of Brazil and the world. Pick a decade, open a year and read each set of minutes in the original manuscript and in a faithful transcription.',
 kiosk:'Kiosk mode',navAria:'Sections',navLinha:'Timeline',navAtas:'Minutes',navAdm:'Officers',navVen:'Worshipful Masters',navIlu:'Illustrious Members',iluLead:'Brethren of Lodge América with more than 10 records in the minutes and attendance books who became known for their role in the history of the country or of Freemasonry. Tap a name to read a short biography and what the minutes record about each.',iluPh:'Search an Illustrious Member',iluRegs:'records',iluMemb:'Illustrious Member',iluVer:'See also under Worshipful Masters',foraPlaca:'not on the gallery plaque',base_atas:'per the minutes',base_placa:'per the gallery plaque',base_presena:'per the attendance book',base_atasplaca:'per the minutes and plaque',base_sitedaloja:'per the Lodge website',venLead:'The Worshipful Masters who have presided over the Lodge since 1868, in the order of the portrait gallery. Tap a name to read a short biography with the terms served and what the minutes record.',venPh:'Search a Master or year',venavel:'Worshipful Master',retratoDe:'Portrait of',fotoHist:'Historical photograph',fotoGal:'Photograph from the Lodge’s gallery of Worshipful Masters',retratoIA:'Portrait recreated in Masonic regalia (AI artistic recreation from an archival portrait; regalia estimated for the period)',semFotoVen:'Portrait not yet included.',gestoes:'Terms',venAtas:'minutes mention him in the index',destaques:'Highlights',fontes:'Sources',venAnt:'Previous Master',venProx:'Next Master',navMem:'Members',navSedes:'Meeting places',navAlem:'Beyond the minutes',navIhf:'Herdeiros do Futuro',navScorb:'SCORB',postsN:'posts',publicado:'posted on',verIg:'View on Instagram',verLinhaLoja:'See it on the Lodge timeline',feedNota:'Texts written from the Instagram post captions; when the date of the event differs from the posting date, the event date is used. Photos: the institution’s Instagram, owned by their respective holders.',
 ihfLead:'The Herdeiros do Futuro Institute (IHF) was founded on 28 August 2006 in América Lodge’s social hall, on the initiative of its Brethren, and serves children and adolescents who are victims of domestic violence at units across São Paulo. These are the events and news posted on the Institute’s Instagram, in the order they happened.',
@@ -470,6 +507,7 @@ async function setLang(l){
   LANG=l;try{localStorage.setItem('lang',l)}catch(e){}
   await loadTR();applyStatic();
   if(S.atas.length){const y=window.scrollY;stats();S.view=null;const h=location.hash;route();if(!/^#ano-/.test(h))window.scrollTo(0,y)}
+  if(S.hoje)hojeRender();
 }
 
 
@@ -487,7 +525,7 @@ async function boot(){
   S.adm=adm.r.map(r=>{const m=String(r[0]).match(/(\d{4})\D+(\d{4})/);return{g:r[0],de:m?+m[1]:0,ate:m?+m[2]:0,ven:r[1],v1:r[2],v2:r[3],or:r[4],sec:r[5],tes:r[6],out:r[7],obs:r[11],conf:r[12],placa:r[10]}}).filter(g=>g.de);
   S.memH=mem.h; S.mem=mem.r;
   S.marcos=marcos; S.ctx=ctx;
-  stats(); route();
+  stats(); route(); hojeInit();
 }
 function stats(){
   const tx=S.atas.filter(a=>a.tx.length).length;
@@ -560,7 +598,7 @@ function marcoCard(m0){
   const irm=(m.irmaos||[]).length?`<div class="irmaos"><h4>${t('irmaosEnv')}</h4><ul>${m.irmaos.map(([n,r])=>`<li><b>${esc(n)}</b>${r?` — ${esc(r)}`:''}</li>`).join('')}</ul></div>`:'';
   const det=(m.detalhe||[]).length?`<details class="det"><summary>${t('leia')}${(m.irmaos||[]).length?t('leiaIrm'):''}</summary>${m.detalhe.map(t=>`<p>${esc(t)}</p>`).join('')}${irm}</details>`:'';
   const src=m.fonte?`<div class="fonte">${t('fonte')}: ${m.link?`<a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.fonte)}</a>`:esc(m.fonte)}${m.fonte2?` · <a href="${esc(m.fonte2[1])}" target="_blank" rel="noopener">${esc(m.fonte2[0])}</a>`:''}</div>`:'';
-  return `<article class="marco${m.fora?' fora':''}"><div class="when">${esc(m.data||m.ano)} · ${esc(temaL(m.tema||''))}${m.fora?` <span class="fora-tag">${t('navAlem')}</span>`:''}</div><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p>${fotos}${vid}${det}${m.contexto?`<details><summary>${t('ctxHist')}</summary><p>${esc(m.contexto)}</p></details>`:''}${links?`<div class="links" style="margin-top:8px">${links}</div>`:''}${src}</article>`;
+  return `<article class="marco${m.fora?' fora':''}"${m0.id?` id="mc-${esc(m0.id)}"`:''}><div class="when">${esc(m.data||m.ano)} · ${esc(temaL(m.tema||''))}${m.fora?` <span class="fora-tag">${t('navAlem')}</span>`:''}</div><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p>${fotos}${vid}${det}${m.contexto?`<details><summary>${t('ctxHist')}</summary><p>${esc(m.contexto)}</p></details>`:''}${links?`<div class="links" style="margin-top:8px">${links}</div>`:''}${src}</article>`;
 }
 function openFoto(mi,k){
   const m0=S.marcos[mi];if(!m0||!m0.fotos)return;const m=mL(m0);const n=m.fotos.length;k=(k+n)%n;const f=m.fotos[k];
@@ -595,7 +633,7 @@ function viewFeed(src){
 function bindFeed(){document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:'smooth'}))}
 function atasList(list){
   if(!list.length)return `<div class="alist"><span class="count">${t('nenhumaHist')}</span></div>`;
-  return `<div class="alist">${list.map(a=>`<button class="arow" data-ata="${a.i}"><span class="dt"><span class="cat c${a.c}" title="${t('categoria')} ${a.c}"></span>${esc(a.d)}</span><span class="rs"><b>${esc(tipo(a))}</b> — ${esc(a.r)}</span></button>`).join('')}</div>`;
+  return `<div class="alist">${list.map(a=>`<button class="arow" id="at-${a.i}" data-ata="${a.i}"><span class="dt"><span class="cat c${a.c}" title="${t('categoria')} ${a.c}"></span>${esc(a.d)}</span><span class="rs"><b>${esc(tipo(a))}</b> — ${esc(a.r)}</span></button>`).join('')}</div>`;
 }
 function bindLinha(){
   $('.ruler').addEventListener('click',e=>{const b=e.target.closest('[data-dec]');if(b)$('#dec-'+b.dataset.dec)?.scrollIntoView({behavior:'smooth'})});
@@ -828,15 +866,143 @@ document.addEventListener('keydown',e=>{if($('#lbx')){if(e.key==='Escape')$('#lb
 document.addEventListener('click',e=>{const L=e.target.closest('#lbx');if(L){const b=e.target.closest('[data-lbx]');if(b){b.dataset.lbx==='x'?L.remove():stepFoto(b.dataset.lbx==='+'?1:-1)}else if(!e.target.closest('img'))L.remove();return}const f=e.target.closest('[data-foto]');if(f){const [mi,k]=f.dataset.foto.split('|');openFoto(+mi,+k)}const g=e.target.closest('[data-fotof]');if(g){const [sr,i,k]=g.dataset.fotof.split('|');openFotoF(sr,+i,+k)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ata]');if(b&&!b.closest('#reader'))openAta(+b.dataset.ata)});
 
+
+/* ---------- Hoje na história da América ----------
+   Ao abrir o portal, se o dia/mês de hoje tem um marco da linha do tempo ou uma ata classificada como histórica (c=3),
+   mostra um pop-up com arte alusiva, um texto curto e o link para o item na linha do tempo. Sem acontecimento, não aparece.
+   Uma vez por visita (sessionStorage). Pré-visualizar outro dia: ?hoje=DD-MM (ex.: ?hoje=13-05); desligar: ?hoje=0. */
+const HOJE_ROTINA=/^(eleição|iniciação|finanças|posse|rotina|correspondência|disciplina)/i;
+function hojeItens(dd,mm){
+  const p=n=>String(n).padStart(2,'0'), dm=p(dd)+'/'+p(mm), out=[];
+  S.marcos.forEach(m=>{if(/^\d\d\/\d\d\/\d{4}$/.test(m.data||'')&&m.data.slice(0,5)===dm)out.push({k:'m',m,ano:+m.data.slice(6),s:(m.fotos||[]).length?0:1})});
+  S.atas.forEach(a=>{if(a.c===3&&a.h&&String(a.d).slice(0,5)===dm&&!out.some(o=>o.k==='m'&&(o.m.atas||[]).includes(a.i)))out.push({k:'a',a,ano:a.y,s:HOJE_ROTINA.test(a.tm||'')?3:2})});
+  return out.sort((x,y)=>x.s-y.s||x.ano-y.ano);
+}
+function hojeMotivo(s){
+  s=String(s||'').toLowerCase();
+  const R=[[/abol|escrav/,'corrente'],[/elei|escrut/,'urna'],[/posse|instala/,'malhete'],[/inicia|filia|eleva|grau/,'estrela'],
+    [/escola|cultura|educa|ensino|curso/,'livro'],[/imprensa|jornal/,'pena'],[/guerra|paz|feb|vitória/,'ramo'],[/sede|templo/,'templo'],
+    [/luto|homenag|falec|fúnebre/,'acacia'],[/filantrop|benefic|carid/,'coracao'],[/fratern/,'elos'],
+    [/memória|comemora|centen|sesqui|aniver|história|república/,'louros'],[/polít|cidad|socied|operári|justiça/,'balanca']];
+  for(const [re,k] of R)if(re.test(s))return k;
+  return 'esquadro';
+}
+function hojeFolha(x,y,ang,len,w){
+  const r=ang*Math.PI/180,c=Math.cos(r),s=Math.sin(r),px=-s,py=c;
+  const ex=x+c*len,ey=y+s*len,mx=x+c*len*.5,my=y+s*len*.5;
+  return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}Q${(mx+px*w).toFixed(1)} ${(my+py*w).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}Q${(mx-px*w).toFixed(1)} ${(my-py*w).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}Z"/>`;
+}
+function hojeRamo(){ /* meio ramo da coroa de louros (lado esquerdo); o direito é espelhado */
+  const R=58,P=Math.PI;let h=`<path d="M${(R*Math.cos(.55*P)).toFixed(1)} ${(R*Math.sin(.55*P)).toFixed(1)}A${R} ${R} 0 0 1 ${(R*Math.cos(1.36*P)).toFixed(1)} ${(R*Math.sin(1.36*P)).toFixed(1)}"/>`;
+  for(let i=0;i<7;i++){const th=(.6+i*.12)*P,x=R*Math.cos(th),y=R*Math.sin(th),tg=th*180/P+90,L=24-i;h+=hojeFolha(x,y,tg-48,L,6.5)+hojeFolha(x,y,tg+42,L-4,5.5)}
+  return h;
+}
+function hojeEmblema(k){
+  const g='fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+  const E={
+    esquadro:`<g ${g}><circle cx="0" cy="-62" r="7"/><path d="M-4 -56L-44 52M4 -56L44 52"/><path d="M-30 14A40 40 0 0 0 30 14"/><path d="M-62 -6L0 58L62 -6" stroke-width="12"/><path d="M-62 -6L0 58L62 -6" stroke="var(--hj-bg)" stroke-width="4"/></g><text x="0" y="0" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="34" fill="currentColor">G</text>`,
+    corrente:`<g ${g}><rect x="-78" y="-15" width="46" height="30" rx="15"/><rect x="-46" y="-11" width="40" height="22" rx="11" transform="rotate(-12 -26 0)"/><rect x="32" y="-15" width="46" height="30" rx="15"/><rect x="6" y="-11" width="40" height="22" rx="11" transform="rotate(12 26 0)"/><path d="M-6 -26l-8 -16M0 -30v-18M6 -26l8 -16M-6 26l-8 16M0 30v18M6 26l8 16" stroke-width="3"/></g>`,
+    urna:`<g ${g}><path d="M-52 -8H52L44 62H-44Z"/><path d="M-20 -8H20" stroke="var(--hj-bg)" stroke-width="7"/><path d="M-20 -8H20"/><rect x="-16" y="-64" width="32" height="44" rx="2" transform="rotate(-8)"/><path d="M-8 -50h18M-8 -40h14" stroke-width="3" transform="rotate(-8)"/><path d="M-30 26h60" stroke-width="3"/></g>`,
+    malhete:`<g ${g} transform="rotate(-35)"><rect x="-44" y="-58" width="88" height="36" rx="6"/><path d="M-30 -58v36M30 -58v36" stroke-width="3"/><path d="M0 -22V66" stroke-width="10"/><path d="M0 -22V66" stroke="var(--hj-bg)" stroke-width="3"/></g><path d="M-62 60h60" ${g}/>`,
+    estrela:`<g ${g}><path d="M0 -44L10.6 -14.6 42 -13.6 17.1 5.6 25.9 35.6 0 18 -25.9 35.6 -17.1 5.6 -42 -13.6 -10.6 -14.6Z"/>${[...Array(16)].map((_,i)=>{const a=i*Math.PI/8,r1=54,r2=i%2?66:76;return `<path d="M${(Math.sin(a)*r1).toFixed(1)} ${(-Math.cos(a)*r1).toFixed(1)}L${(Math.sin(a)*r2).toFixed(1)} ${(-Math.cos(a)*r2).toFixed(1)}" stroke-width="3"/>`}).join('')}</g><text x="0" y="12" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="30" fill="currentColor">G</text>`,
+    livro:`<g ${g}><path d="M0 -36C-22 -50 -52 -50 -72 -40V48C-52 38 -22 38 0 52C22 38 52 38 72 48V-40C52 -50 22 -50 0 -36Z"/><path d="M0 -36V52"/><path d="M-58 -22C-42 -28 -24 -28 -12 -20M-58 -4C-42 -10 -24 -10 -12 -2M-58 14C-42 8 -24 8 -12 16M12 -20C24 -28 42 -28 58 -22M12 -2C24 -10 42 -10 58 -4M12 16C24 8 42 8 58 14" stroke-width="2.5"/><path d="M0 -60v-12M-14 -56l-7 -10M14 -56l7 -10" stroke-width="3"/></g>`,
+    pena:`<g ${g}><path d="M52 -66C10 -60 -30 -20 -40 46C-6 20 30 -10 52 -66Z"/><path d="M-40 46L24 -38" stroke-width="2.5"/><path d="M-44 56L-40 46" /><path d="M-70 66H60" stroke-width="3"/><path d="M-62 56c10 -6 16 6 26 0" stroke-width="2.5"/></g>`,
+    ramo:`<g ${g}><path d="M-60 54C-20 30 20 -6 54 -58"/>${[0,1,2,3,4,5].map(i=>{const t=i/5,x=-60+114*t,y=54-112*t+Math.sin(t*3)*8;return hojeFolha(x,y,i%2?-100:20,26,8)}).join('')}<circle cx="-8" cy="-2" r="7"/><circle cx="24" cy="-30" r="6"/></g>`,
+    templo:`<g ${g}><path d="M-70 -28L0 -66L70 -28Z"/><path d="M-66 -28H66M-62 -20H62"/>${[-48,-16,16,48].map(x=>`<path d="M${x-7} -20V46M${x+7} -20V46"/>`).join('')}<path d="M-66 46H66M-72 54H72M-78 62H78"/><circle cx="0" cy="-42" r="6" stroke-width="3"/></g>`,
+    acacia:`<g ${g}><path d="M0 68C-4 30 6 -10 -2 -68"/>${[...Array(8)].map((_,i)=>{const y=50-i*15,x=(i%2?2:-2);return hojeFolha(x,y,-160+i*4,26-i*1.4,6)+hojeFolha(x,y,-20-i*4,26-i*1.4,6)}).join('')}</g>`,
+    louros:`<g ${g}><g>${hojeRamo()}</g><g transform="scale(-1 1)">${hojeRamo()}</g><path d="M-10 66h20" stroke-width="3"/><path d="M0 -26L6.5 -8.9 24.7 -8.1 10.5 3.1 15.3 20.6 0 10.5 -15.3 20.6 -10.5 3.1 -24.7 -8.1 -6.5 -8.9Z" stroke-width="3"/></g>`,
+    coracao:`<g ${g}><path d="M0 46C-40 18 -62 -6 -62 -30C-62 -50 -46 -62 -30 -62C-16 -62 -6 -54 0 -42C6 -54 16 -62 30 -62C46 -62 62 -50 62 -30C62 -6 40 18 0 46Z"/><path d="M-72 40C-50 62 -20 66 0 60C20 66 50 62 72 40" stroke-width="3"/></g>`,
+    elos:`<g ${g}><circle cx="-38" cy="0" r="28"/><circle cx="0" cy="0" r="28"/><circle cx="38" cy="0" r="28"/><path d="M-70 -44C-30 -70 30 -70 70 -44" stroke-width="2.5"/><path d="M-70 44C-30 70 30 70 70 44" stroke-width="2.5"/></g>`,
+    balanca:`<g ${g}><path d="M0 -62V58M-30 62H30M-62 -40H62"/><circle cx="0" cy="-62" r="5"/><path d="M-62 -40L-80 10M-62 -40L-44 10M62 -40L44 10M62 -40L80 10"/><path d="M-84 10A22 12 0 0 0 -40 10ZM40 10A22 12 0 0 0 84 10Z"/></g>`};
+  return E[k]||E.esquadro;
+}
+function hojeArt(it,dd,mm){
+  const fmt=o=>new Intl.DateTimeFormat(LANG==='pt'?'pt-BR':LANG,o).format(new Date(2000,mm-1,dd));
+  const mes=fmt({month:'long'});
+  const motivo=hojeMotivo(it.k==='m'?it.m.tema+' '+it.m.titulo:(it.a.tm||'')+' '+(it.a.tp||''));
+  const foto=it.k==='m'&&(it.m.fotos||[])[0];
+  let pav='';for(let i=0;i<30;i++)pav+=`<rect x="${i*20}" y="${i%2?288:278}" width="20" height="10"/>`;
+  const svg=`<svg class="hj-svg" viewBox="0 0 600 300" role="img" aria-label="${esc(t('hojeArte'))}" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="hjg" cx="27%" cy="48%" r="60%"><stop offset="0" stop-color="#2A4A80"/><stop offset="1" stop-color="#0B1A31"/></radialGradient></defs>
+    <rect width="600" height="300" fill="url(#hjg)"/>
+    <g fill="#D8B45C" opacity=".22">${pav}</g>
+    <rect x="12" y="12" width="576" height="262" rx="6" fill="none" stroke="#D8B45C" stroke-opacity=".45"/>
+    <g fill="#D8B45C" opacity=".5">${[[60,46],[520,40],[470,94],[90,238],[548,226],[300,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6"/>`).join('')}</g>
+    <circle cx="165" cy="143" r="104" fill="none" stroke="#D8B45C" stroke-opacity=".35"/>
+    <circle cx="165" cy="143" r="96" fill="none" stroke="#D8B45C" stroke-opacity=".2" stroke-dasharray="2 6"/>
+    <g transform="translate(165 143)" style="color:#D8B45C;--hj-bg:#16305A">${hojeEmblema(motivo)}</g>
+    <text x="430" y="150" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="128" fill="#F5EFDD">${dd}</text>
+    <text x="430" y="192" text-anchor="middle" font-family="Source Sans 3,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="6" fill="#D8B45C">${esc(mes.toUpperCase())}</text>
+    <path d="M370 212h120" stroke="#D8B45C" stroke-opacity=".6"/>
+    <text x="430" y="242" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="30" fill="#CFD6E6">${it.ano}</text>
+  </svg>`;
+  if(!foto)return `<div class="hj-art">${svg}</div>`;
+  return `<div class="hj-art hj-foto"><img src="${esc(foto.f)}" alt="${esc(mL(it.m).fotos?.[0]?.l||foto.l)}"><div class="hj-badge"><b>${dd}</b><span>${esc(mes)}</span><i>${it.ano}</i></div></div>`;
+}
+function hojeBreve(x,max){ /* texto curto: frases inteiras até ~max caracteres */
+  x=String(x||'').trim();if(x.length<=max)return x;
+  const fr=x.match(/[^.!?]+[.!?]+(\s|$)/g)||[x];let o='';
+  for(const f of fr){if((o+f).length>max)break;o+=f}
+  return o.trim()||x.slice(0,max).replace(/\s+\S*$/,'')+'…';
+}
+function hojeRender(){
+  const H=S.hoje;if(!H)return;const it=H.it[H.k],{dd,mm}=H;
+  const loc=LANG==='pt'?'pt-BR':LANG, dataL=new Intl.DateTimeFormat(loc,{day:'numeric',month:'long',year:'numeric'}).format(new Date(it.ano,mm-1,dd));
+  const n=new Date().getFullYear()-it.ano;
+  let tit,txt,alvo,ata=null;
+  if(it.k==='m'){const m=mL(it.m);tit=m.titulo;txt=hojeBreve(m.texto,320);alvo=`ano-${it.ano}:mc-${it.m.id}`;ata=(it.m.atas||[]).find(i=>S.byId[i])??null}
+  else{tit=tipo(it.a);txt=it.a.h;alvo=`ano-${it.ano}:at-${it.a.i}`;ata=it.a.i}
+  const oi=H.it.map((o,i)=>i).filter(i=>i!==H.k);
+  const outros=oi.slice(0,H.all?oi.length:3).map(i=>{const o=H.it[i];return `<button class="hj-chip" data-hj="${i}"><b>${o.ano}</b> · ${esc(o.k==='m'?mL(o.m).titulo:hojeBreve(o.a.h,90))}</button>`}).join('')+(!H.all&&oi.length>3?`<button class="hj-chip hj-more" data-hjall>${esc(t('hojeMais').replace('{n}',oi.length-3))}</button>`:'');
+  const note=it.k==='a'&&LANG!=='pt'?`<p class="hj-note">${esc(t('hojePT'))}</p>`:'';
+  $('#hoje').innerHTML=`<div class="hj-box" role="dialog" aria-modal="true" aria-labelledby="hj-t">
+    ${hojeArt(it,dd,mm)}
+    <button class="close hj-x" data-hjx aria-label="${esc(t('fechar'))}">✕</button>
+    <div class="hj-body">
+      <h2 id="hj-t">${esc(t('hojeT'))}</h2>
+      <div class="hj-when">${esc(dataL)}${n>0?' · '+esc(t('hojeHa').replace('{n}',n)):''}</div>
+      <h3>${esc(tit)}</h3>
+      <p>${esc(txt)}</p>${note}
+      <div class="hj-acts"><a class="hj-go" href="#${alvo}" data-hjx>${esc(t('hojeVer'))}</a>${ata!=null?`<button class="hj-ata" data-hjata="${ata}">${esc(t('hojeAta'))}</button>`:''}</div>
+      ${outros.trim()?`<div class="hj-mais"><h4>${esc(t('hojeTambem'))}</h4>${outros}</div>`:''}
+    </div></div>`;
+}
+function openHoje(it,dd,mm){
+  S.hoje={it,dd,mm,k:0};
+  let el=$('#hoje');if(!el){el=document.createElement('div');el.id='hoje';el.className='hj';document.body.appendChild(el)}
+  hojeRender();el.hidden=false;
+  el.onclick=e=>{
+    if(e.target.closest('[data-hjall]')){S.hoje.all=true;hojeRender();return}
+    const c=e.target.closest('[data-hj]');if(c){S.hoje.k=+c.dataset.hj;hojeRender();$('#hoje .hj-x')?.focus();return}
+    const a=e.target.closest('[data-hjata]');if(a){closeHoje();openAta(+a.dataset.hjata);return}
+    if(e.target===el||e.target.closest('[data-hjx]'))closeHoje();
+  };
+  requestAnimationFrame(()=>$('#hoje .hj-go')?.focus());
+}
+function closeHoje(){const el=$('#hoje');if(el){el.hidden=true;el.innerHTML=''}S.hoje=null}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.hoje){e.stopImmediatePropagation();closeHoje()}},true);
+function hojeInit(){
+  const q=new URLSearchParams(location.search).get('hoje');
+  if(q==='0')return;
+  let dd,mm,force=false;const n=new Date();
+  if(q&&/^\d{1,2}[-\/.]\d{1,2}$/.test(q)){[dd,mm]=q.split(/[-\/.]/).map(Number);force=true}else{dd=n.getDate();mm=n.getMonth()+1}
+  const key=`hoje-${n.getFullYear()}-${mm}-${dd}`;
+  if(!force){try{if(sessionStorage.getItem(key))return}catch(e){}}
+  const it=hojeItens(dd,mm);if(!it.length)return;
+  try{sessionStorage.setItem(key,'1')}catch(e){}
+  openHoje(it,dd,mm);
+}
+
 /* ---------- Roteamento ---------- */
 const VIEWS={linha:[viewLinha,bindLinha],atas:[viewAtas,bindAtas],presencas:[viewPres,bindPres],veneraveis:[viewVen,bindVen],ilustres:[viewIlu,bindIlu],administracao:[viewAdm,()=>{}],membros:[viewMem,bindMem],sedes:[viewSedes,()=>{}],alem:[viewAlem,()=>{}],ihf:[()=>viewFeed('ihf'),bindFeed],scorb:[()=>viewFeed('scorb'),bindFeed]};
 function route(force){
   let h=location.hash.slice(1)||'linha', target=null;
+  let sub=null;{const mm=h.match(/^(ano-\d{4}):([\w-]+)$/);if(mm){h=mm[1];sub=mm[2]}}
   if(/^ano-\d{4}$/.test(h)){target=h;h='linha';const y=+target.slice(4);if(S.byYear[y])S.openYears.add(y)}
   if(!VIEWS[h])h='linha';
   if(S.view!==h||target||force){$('#main').innerHTML=VIEWS[h][0]();VIEWS[h][1]();S.view=h}
   document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false'));
-  if(target){requestAnimationFrame(()=>$('#'+target)?.scrollIntoView())}else window.scrollTo(0,0);
+  if(target){requestAnimationFrame(()=>{const el=(sub&&document.getElementById(sub))||$('#'+target);el?.scrollIntoView({block:sub?'center':'start'});if(sub&&el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}})}else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',()=>{if(S.atas.length)route()});
 
