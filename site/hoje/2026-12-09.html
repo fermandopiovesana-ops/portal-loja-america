@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Hoje na história da América – Convite da Loja: Sessão Magna de Iniciação</title>
-<meta property="og:type" content="article"><meta property="og:title" content="Hoje na história da América: Convite da Loja: Sessão Magna de Iniciação">
-<meta property="og:description" content="9 de dezembro de 2026, às 20h. A Loja América convida todos os IIr∴ para a Sessão Magna de Iniciação do Prof∴ Adriano Marcos Gotola, no Templo Júlio Chagas do Nascimento (Rua Apeninos, 515, Paraíso, São Paulo). Mais do que a Maçonaria acolhendo um novo membro, será a Loja recebendo um novo amigo e Irmão. Compareçam devidamente trajados e estendam o convite aos Irmãos de seu convívio."><meta property="og:image" content="https://memoria-loja-america.pages.dev/hoje/2026-12-09.jpg">
+<title>Hoje na história da América – Gratidão a Antonio Bento</title>
+<meta property="og:type" content="article"><meta property="og:title" content="Hoje na história da América: Gratidão a Antonio Bento">
+<meta property="og:description" content="9 de dezembro de 1898 (há 128 anos). Em 9 de dezembro de 1898 o Venerável Caetano Nacarato comunica que, em nome da Loja, acompanhou o enterro do maçom Dr. Antonio Bento e depositou sobre o caixão uma coroa com a dedicatória &#x27;Gratidão da Loja America&#x27;."><meta property="og:image" content="https://memoria-loja-america.pages.dev/hoje/2026-12-09.jpg">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:url" content="https://memoria-loja-america.pages.dev/hoje/2026-12-09">
 <meta name="twitter:card" content="summary_large_image">
 <style>:root{--bg:#F4F1EA;--ink:#14213D;--gold:#B8913A;--navy:#16305A}
@@ -14,10 +14,16 @@ border-radius:999px;font:700 15px system-ui,sans-serif;text-decoration:none;curs
 .p{background:#1F7A4D;color:#fff;border-color:#1F7A4D}.s{background:var(--navy);color:#F5EFDD}.n{background:transparent;color:var(--ink)}
 small{display:block;opacity:.7;text-align:center}</style></head><body><main>
 <div class="b"><button class="p" id="sh">Compartilhar no WhatsApp</button><a class="s" href="https://memoria-loja-america.pages.dev/?hoje=09-12">Abrir no portal</a></div>
-<img src="2026-12-09.jpg" alt="Convite da Loja: Sessão Magna de Iniciação">
-<div class="b"><a class="n" href="2026-12-09.jpg" download="hoje-na-historia-2026-12-09.jpg">Baixar a imagem</a></div>
+<img src="2026-12-09.jpg" alt="Gratidão a Antonio Bento">
+<div class="b"><button class="n" id="cp">Copiar a imagem</button><a class="n" href="2026-12-09.jpg" download="hoje-na-historia-2026-12-09.jpg">Baixar a imagem</a></div>
 <small>Loja Maçônica América nº 189 · Portal de Memória</small></main>
-<script>const M="*Hoje na história da Loja América nº 189*\n\n*Convite da Loja: Sessão Magna de Iniciação*\n9 de dezembro de 2026, às 20h\n\nA Loja América convida todos os IIr∴ para a Sessão Magna de Iniciação do Prof∴ Adriano Marcos Gotola, no Templo Júlio Chagas do Nascimento (Rua Apeninos, 515, Paraíso, São Paulo). Mais do que a Maçonaria acolhendo um novo membro, será a Loja recebendo um novo amigo e Irmão. Compareçam devidamente trajados e estendam o convite aos Irmãos de seu convívio.\n\nhttps://memoria-loja-america.pages.dev/?hoje=09-12";
+<script>const M="*Hoje na história da Loja América nº 189*\n\n*Gratidão a Antonio Bento*\n9 de dezembro de 1898 (há 128 anos)\n\nEm 9 de dezembro de 1898 o Venerável Caetano Nacarato comunica que, em nome da Loja, acompanhou o enterro do maçom Dr. Antonio Bento e depositou sobre o caixão uma coroa com a dedicatória 'Gratidão da Loja America'.\n\nhttps://memoria-loja-america.pages.dev/?hoje=09-12";
+document.getElementById('cp').onclick=async()=>{const cp=document.getElementById('cp');
+  try{const png=fetch('2026-12-09.jpg').then(r=>r.blob()).then(createImageBitmap).then(i=>{const c=document.createElement('canvas');
+      c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);return new Promise(r=>c.toBlob(r,'image/png'))});
+    await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);cp.textContent='Imagem copiada ✓'}
+  catch(x){cp.textContent='Não foi possível copiar'}
+};
 document.getElementById('sh').onclick=async()=>{
   try{const r=await fetch('2026-12-09.jpg'),b=await r.blob(),f=new File([b],'hoje-na-historia-2026-12-09.jpg',{type:'image/jpeg'});
     if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:M});return}}catch(x){if(x&&x.name==='AbortError')return}

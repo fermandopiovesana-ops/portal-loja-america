@@ -6,6 +6,7 @@ Imprime um JSON com os textos da mensagem. Sem acontecimento no dia: {"tem": fal
 
 Uso: python3 tools/hoje_whatsapp.py [AAAA-MM-DD]   (padrão: hoje em São Paulo)
      --limpa N   apaga cards com mais de N dias (padrão 7)
+     --sem-avisos  ignora os convites/avisos de site/data/avisos.json (só a história)
 """
 import datetime as dt, functools, http.server, json, os, re, socketserver, sys, threading
 from zoneinfo import ZoneInfo
@@ -32,6 +33,9 @@ def limpo(s, n):
 def main():
     args = [a for a in sys.argv[1:]]
     dias_guarda = 7
+    sem_avisos = '--sem-avisos' in args
+    if sem_avisos:
+        args.remove('--sem-avisos')
     if '--limpa' in args:
         i = args.index('--limpa'); dias_guarda = int(args[i + 1]); del args[i:i + 2]
     dia = dt.date.fromisoformat(args[0]) if args else dt.datetime.now(ZoneInfo('America/Sao_Paulo')).date()
@@ -48,6 +52,8 @@ def main():
         b = p.chromium.launch()
         pg = b.new_page(viewport={'width': 600, 'height': 2400}, device_scale_factor=2, color_scheme='light',
                         locale='pt-BR', timezone_id='America/Sao_Paulo')
+        if sem_avisos:  # card só com a história (sem convites/avisos da Loja)
+            pg.route('**/data/avisos.json', lambda r: r.fulfill(status=200, content_type='application/json', body='[]'))
         pg.clock.set_fixed_time(dt.datetime(dia.year, mm, dd, 7, 0, tzinfo=ZoneInfo('America/Sao_Paulo')))
         pg.goto(f'http://127.0.0.1:{porta}/?hoje={dd:02d}-{mm:02d}', wait_until='networkidle')
         try:
