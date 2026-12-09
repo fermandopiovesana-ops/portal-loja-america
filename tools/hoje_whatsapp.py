@@ -6,7 +6,8 @@ Imprime um JSON com os textos da mensagem. Sem acontecimento no dia: {"tem": fal
 
 Uso: python3 tools/hoje_whatsapp.py [AAAA-MM-DD]   (padrão: hoje em São Paulo)
      --limpa N   apaga cards com mais de N dias (padrão 7)
-     --sem-avisos  ignora os convites/avisos de site/data/avisos.json (só a história)
+     --com-avisos  inclui os convites/avisos de site/data/avisos.json em primeiro lugar (padrão: só a história;
+                   --sem-avisos é aceito e não muda nada)
 """
 import datetime as dt, functools, http.server, json, os, re, socketserver, sys, threading
 from zoneinfo import ZoneInfo
@@ -33,9 +34,8 @@ def limpo(s, n):
 def main():
     args = [a for a in sys.argv[1:]]
     dias_guarda = 7
-    sem_avisos = '--sem-avisos' in args
-    if sem_avisos:
-        args.remove('--sem-avisos')
+    sem_avisos = '--com-avisos' not in args  # padrão: só a história; --com-avisos põe os convites (como no pop-up)
+    args = [a for a in args if a not in ('--sem-avisos', '--com-avisos')]
     if '--limpa' in args:
         i = args.index('--limpa'); dias_guarda = int(args[i + 1]); del args[i:i + 2]
     dia = dt.date.fromisoformat(args[0]) if args else dt.datetime.now(ZoneInfo('America/Sao_Paulo')).date()

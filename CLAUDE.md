@@ -15,7 +15,7 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   Card diário para o WhatsApp (tarefa agendada às 7h): `python3 tools/hoje_whatsapp.py [AAAA-MM-DD]` fotografa o pop-up do dia
   em `site/hoje/AAAA-MM-DD.jpg`, gera a página `site/hoje/AAAA-MM-DD.html` (imagem + botão Compartilhar; guarda 7 dias) e imprime os textos da mensagem em JSON (`tem: false` = dia sem acontecimento).
   Ordem dos acontecimentos: convites primeiro; depois `hojePeso()` (tema do marco/assunto da ata, Ilustres citados, foto,
-  aniversário redondo; atas de rotina pesam menos) — o de maior peso é a capa. O card diário usa `--sem-avisos` (só a história).
+  aniversário redondo; atas de rotina pesam menos) — o de maior peso é a capa. O card diário é só a história (padrão; `--com-avisos` inclui os convites).
   Envio diário (duas tarefas): e-mail com o card às 7h (nuvem) e WhatsApp Web no Chrome do Ir∴ Fernando às 7h05 (botão
   "Copiar a imagem" da página do card + Ctrl+V na conversa).
 - `site/data/marcos.json` — marcos da linha do tempo (lista em ordem cronológica).
