@@ -14,7 +14,8 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   `img` em `site/fotos/avisos/`, `pt`/`en`/`es` com `t` e `x`) aparecem em primeiro lugar no pop-up nesses dias. Cortar telefones da arte.
   Card diário para o WhatsApp (tarefa agendada às 7h): `python3 tools/hoje_whatsapp.py [AAAA-MM-DD]` fotografa o pop-up do dia
   em `site/hoje/AAAA-MM-DD.jpg`, gera a página `site/hoje/AAAA-MM-DD.html` (imagem + botão Compartilhar; guarda 7 dias) e imprime os textos da mensagem em JSON (`tem: false` = dia sem acontecimento).
-  Envio: modelo do Sent `loja_america_hoje_na_historia` (id dab1d22f-…) para +5511981493439, que encaminha ao grupo da Loja.
+  Envio diário (duas tarefas): e-mail com o card às 7h (nuvem) e WhatsApp Web no Chrome do Ir∴ Fernando às 7h05 (botão
+  "Copiar a imagem" da página do card + Ctrl+V na conversa).
 - `site/data/marcos.json` — marcos da linha do tempo (lista em ordem cronológica).
 - `site/data/i18n/en.json`, `site/data/i18n/es.json` — traduções; `marcos` é um objeto indexado pelo `id` do marco.
 - `site/fotos/` — fotos dos marcos (WebP, até 1400 px). `site/img/` — fac-símiles das atas (não mexer).

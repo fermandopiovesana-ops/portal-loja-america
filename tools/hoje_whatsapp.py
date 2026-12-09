@@ -119,6 +119,7 @@ def main():
         'quando': limpo(quando, 80), 'titulo': limpo(titulo, 120), 'texto': limpo(texto, 360),
         'outros': limpo(outros or 'nenhum outro registro', 180),
         'itens': len(info),
+        'legenda': limpo(f"Hoje na história da Loja América nº 189 – {titulo}, {quando}. Veja no Portal de Memória: {PORTAL}/hoje/{iso}", 400),
     }
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
@@ -145,9 +146,15 @@ border-radius:999px;font:700 15px system-ui,sans-serif;text-decoration:none;curs
 small{{display:block;opacity:.7;text-align:center}}</style></head><body><main>
 <div class="b"><button class="p" id="sh">Compartilhar no WhatsApp</button><a class="s" href="{portal}">Abrir no portal</a></div>
 <img src="{iso}.jpg" alt="{e(titulo)}">
-<div class="b"><a class="n" href="{iso}.jpg" download="hoje-na-historia-{iso}.jpg">Baixar a imagem</a></div>
+<div class="b"><button class="n" id="cp">Copiar a imagem</button><a class="n" href="{iso}.jpg" download="hoje-na-historia-{iso}.jpg">Baixar a imagem</a></div>
 <small>Loja Maçônica América nº 189 · Portal de Memória</small></main>
 <script>const M={json.dumps(msg, ensure_ascii=False)};
+document.getElementById('cp').onclick=async()=>{{const cp=document.getElementById('cp');
+  try{{const png=fetch('{iso}.jpg').then(r=>r.blob()).then(createImageBitmap).then(i=>{{const c=document.createElement('canvas');
+      c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);return new Promise(r=>c.toBlob(r,'image/png'))}});
+    await navigator.clipboard.write([new ClipboardItem({{'image/png':png}})]);cp.textContent='Imagem copiada ✓'}}
+  catch(x){{cp.textContent='Não foi possível copiar'}}
+}};
 document.getElementById('sh').onclick=async()=>{{
   try{{const r=await fetch('{iso}.jpg'),b=await r.blob(),f=new File([b],'hoje-na-historia-{iso}.jpg',{{type:'image/jpeg'}});
     if(navigator.canShare&&navigator.canShare({{files:[f]}})){{await navigator.share({{files:[f],text:M}});return}}}}catch(x){{if(x&&x.name==='AbortError')return}}
