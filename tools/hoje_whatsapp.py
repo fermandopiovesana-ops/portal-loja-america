@@ -64,7 +64,7 @@ def main():
           const H=S.hoje, br=x=>hojeBreve(x,320), ch=o=>o.k==='v'?o.v.pt.t:o.k==='m'?o.m.titulo:hojeBreve(o.a.h,90);
           const um=o=>o.k==='v'?{k:'v',ano:o.ano,t:o.v.pt.t,x:o.v.pt.x,d:o.v.d,h:o.v.h||''}
             :o.k==='m'?{k:'m',ano:o.ano,t:o.m.titulo,x:br(o.m.texto),alvo:`ano-${o.ano}:mc-${o.m.id}`}
-            :{k:'a',ano:o.ano,t:tipo(o.a),x:o.a.h,alvo:`ano-${o.ano}:at-${o.a.i}`};
+            :{k:'a',ano:o.ano,t:tipo(o.a)+' de '+o.ano+(o.a.v?' · Venerável '+o.a.v:''),x:o.a.h,alvo:`ano-${o.ano}:at-${o.a.i}`};
           return H.it.map(o=>({...um(o),c:ch(o)}));
         }''')
         # cartão para imagem: sem botões, sem rolagem, com rodapé do portal
