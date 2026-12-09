@@ -12,6 +12,8 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   Uma vez por visita. Testar outro dia: `?hoje=DD-MM`; desligar: `?hoje=0`. Marcos novos com data completa entram sozinhos.
   Convites/avisos da Loja: `site/data/avisos.json` (`de`/`ate` AAAA-MM-DD = dias em que aparecem, `d` data do evento, `h` hora,
   `img` em `site/fotos/avisos/`, `pt`/`en`/`es` com `t` e `x`) aparecem em primeiro lugar no pop-up nesses dias. Cortar telefones da arte.
+  Card diário para o WhatsApp (tarefa agendada às 7h): `python3 tools/hoje_whatsapp.py [AAAA-MM-DD]` fotografa o pop-up do dia
+  em `site/hoje/AAAA-MM-DD.jpg` (guarda 7 dias) e imprime os textos da mensagem em JSON (`tem: false` = dia sem acontecimento).
 - `site/data/marcos.json` — marcos da linha do tempo (lista em ordem cronológica).
 - `site/data/i18n/en.json`, `site/data/i18n/es.json` — traduções; `marcos` é um objeto indexado pelo `id` do marco.
 - `site/fotos/` — fotos dos marcos (WebP, até 1400 px). `site/img/` — fac-símiles das atas (não mexer).
