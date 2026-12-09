@@ -87,7 +87,7 @@ def main():
 
     # apaga cards antigos
     for f in os.listdir(SAIDA):
-        m = re.match(r'(\d{4}-\d\d-\d\d)\.jpg$', f)
+        m = re.match(r'(\d{4}-\d\d-\d\d)\.(jpg|html)$', f)
         if m and (dia - dt.date.fromisoformat(m[1])).days > dias_guarda:
             os.remove(os.path.join(SAIDA, f))
 
@@ -102,19 +102,58 @@ def main():
         titulo = pri['t']
         quando = f"{dd} de {MESES[mm - 1]} de {pri['ano']}" + (f" (há {anos} {'ano' if anos == 1 else 'anos'})" if anos > 0 else '')
         texto = pri['x']
-    outros = '; '.join(f"{o['ano']}: {limpo(o['c'], 90)}" for o in resto[:3])
-    if len(resto) > 3:
-        outros += f"; e mais {len(resto) - 3}"
+    partes = []
+    for o in resto:
+        x = f"{o['ano']}: {limpo(o['c'], 80)}"
+        if len('; '.join(partes + [x])) > 150 or len(partes) == 3:
+            break
+        partes.append(x)
+    outros = '; '.join(partes) + (f"; e mais {len(resto) - len(partes)} no portal" if len(resto) > len(partes) else '')
+    iso = dia.isoformat()
+    pagina(iso, dd, mm, limpo(titulo, 120), limpo(quando, 80), limpo(texto, 360))
     out = {
-        'tem': True, 'data': dia.isoformat(),
-        'imagem': f"{PORTAL}/hoje/{dia.isoformat()}.jpg", 'arquivo': os.path.relpath(jpg, RAIZ),
-        'link': f"{PORTAL}/?hoje={dd:02d}-{mm:02d}",
+        'tem': True, 'data': iso,
+        'imagem': f"{PORTAL}/hoje/{iso}.jpg", 'arquivo': os.path.relpath(jpg, RAIZ),
+        'link': f"{PORTAL}/hoje/{iso}", 'portal': f"{PORTAL}/?hoje={dd:02d}-{mm:02d}",
         'dia': f"{dd} de {MESES[mm - 1]}",
-        'quando': limpo(quando, 80), 'titulo': limpo(titulo, 120), 'texto': limpo(texto, 420),
-        'outros': limpo(outros or 'nenhum outro registro', 260),
+        'quando': limpo(quando, 80), 'titulo': limpo(titulo, 120), 'texto': limpo(texto, 360),
+        'outros': limpo(outros or 'nenhum outro registro', 180),
         'itens': len(info),
     }
     print(json.dumps(out, ensure_ascii=False, indent=1))
+
+
+def pagina(iso, dd, mm, titulo, quando, texto):
+    """Página do cartão do dia: mostra a imagem, com prévia (og:image) e botão de compartilhar imagem + texto."""
+    from html import escape as e
+    img, portal = f'{PORTAL}/hoje/{iso}.jpg', f'{PORTAL}/?hoje={dd:02d}-{mm:02d}'
+    msg = f'*Hoje na história da Loja América nº 189*\n\n*{titulo}*\n{quando}\n\n{texto}\n\n{portal}'
+    html = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Hoje na história da América – {e(titulo)}</title>
+<meta property="og:type" content="article"><meta property="og:title" content="Hoje na história da América: {e(titulo)}">
+<meta property="og:description" content="{e(quando)}. {e(texto)}"><meta property="og:image" content="{img}">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:url" content="{PORTAL}/hoje/{iso}">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{{--bg:#F4F1EA;--ink:#14213D;--gold:#B8913A;--navy:#16305A}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#0B1A31;--ink:#F5EFDD}}}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}}
+main{{max-width:560px;margin:0 auto;padding:16px}}img{{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25)}}
+.b{{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}}.b a,.b button{{flex:1 1 160px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;
+border-radius:999px;font:700 15px system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--gold)}}
+.p{{background:#1F7A4D;color:#fff;border-color:#1F7A4D}}.s{{background:var(--navy);color:#F5EFDD}}.n{{background:transparent;color:var(--ink)}}
+small{{display:block;opacity:.7;text-align:center}}</style></head><body><main>
+<div class="b"><button class="p" id="sh">Compartilhar no WhatsApp</button><a class="s" href="{portal}">Abrir no portal</a></div>
+<img src="{iso}.jpg" alt="{e(titulo)}">
+<div class="b"><a class="n" href="{iso}.jpg" download="hoje-na-historia-{iso}.jpg">Baixar a imagem</a></div>
+<small>Loja Maçônica América nº 189 · Portal de Memória</small></main>
+<script>const M={json.dumps(msg, ensure_ascii=False)};
+document.getElementById('sh').onclick=async()=>{{
+  try{{const r=await fetch('{iso}.jpg'),b=await r.blob(),f=new File([b],'hoje-na-historia-{iso}.jpg',{{type:'image/jpeg'}});
+    if(navigator.canShare&&navigator.canShare({{files:[f]}})){{await navigator.share({{files:[f],text:M}});return}}}}catch(x){{if(x&&x.name==='AbortError')return}}
+  location.href='https://wa.me/?text='+encodeURIComponent(M);
+}};</script></body></html>"""
+    open(os.path.join(SAIDA, f'{iso}.html'), 'w', encoding='utf-8').write(html)
 
 
 if __name__ == '__main__':
