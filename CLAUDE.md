@@ -16,6 +16,8 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   em `site/hoje/AAAA-MM-DD.jpg`, gera a página `site/hoje/AAAA-MM-DD.html` (imagem + botão Compartilhar; guarda 7 dias) e imprime os textos da mensagem em JSON (`tem: false` = dia sem acontecimento).
   Ordem dos acontecimentos: convites primeiro; depois `hojePeso()` (tema do marco/assunto da ata, Ilustres citados, foto,
   aniversário redondo; atas de rotina pesam menos) — o de maior peso é a capa. O card diário é só a história (padrão; `--com-avisos` inclui os convites).
+  Dia sem acontecimento: `python3 tools/semana_whatsapp.py [AAAA-MM-DD] [--saida x.jpg]` gera o card "A semana na história"
+  (segunda a domingo, só os mais relevantes pelo `hojePeso()`, até 4 e no máximo 2 por dia; não publica) e imprime o JSON.
   Envio diário (duas tarefas): e-mail com o card às 7h (nuvem) e WhatsApp Web no Chrome do Ir∴ Fernando às 7h05 (botão
   "Copiar a imagem" da página do card + Ctrl+V na conversa).
 - `site/data/marcos.json` — marcos da linha do tempo (lista em ordem cronológica).
