@@ -1,0 +1,98 @@
+{
+ "id": "1911-carta-de-rui-barbosa-a",
+ "tipo": "Documento, ata, diploma, convite ou recorte para o acervo",
+ "linha": 6,
+ "remetente": "Ir∴ José Francisco Ferraz Luz",
+ "recebida_em": "11/12/2026 17:12:05",
+ "assunto": "Carta de Rui Barbosa",
+ "data": "21/03/1911",
+ "local": "Poços de Caldas",
+ "pedido_do_remetente": "Recortar a carta, aprimorar a imagem e fazer a transcrição.",
+ "arquivos": {
+  "original": "Drive 1doDpCS6clWUmybzg4LwAFBUnk3i3Ujy5",
+  "tratada": "contrib/pendentes/1911-carta-de-rui-barbosa-a/1911-carta-rui-barbosa-priminho.webp"
+ },
+ "verificacao": {
+  "confere": [
+   "Rui Barbosa consta em Ilustres (rui-barbosa) e nos marcos como iniciado na Loja América em 1869 (atas de 1923 dão 05/07/1869; a história da Loja, 01/07/1869).",
+   "Data e local informados (21/03/1911, Poços de Caldas) conferem com o cabeçalho da carta; a assinatura é “Ruy Barbosa”.",
+   "A derrota de 1910 para Hermes da Fonseca já aparece em ilustres.json (Pinheiro Machado apoiou Hermes “contra Rui Barbosa em 1910”)."
+  ],
+  "diverge": [
+   "O formulário diz “carta ao seu sobrinho”; a carta chama o destinatário de “priminho” e é assinada “seu primo”. A proposta segue o texto da carta (jovem primo)."
+  ],
+  "nao_verificavel": [
+   "Nome do destinatário (ilegível na foto); onde está o original e se a folha fotografada é o original ou uma cópia; não há menção a esta carta nas atas nem nos dados do portal."
+  ]
+ },
+ "leituras_incertas": [
+  "nome do destinatário na saudação (omitido)",
+  "“concorram” (linha 12)",
+  "“Destes, não ha nenhum” (linhas 17–18)"
+ ],
+ "marco": {
+  "id": "1911-carta-de-rui-barbosa-a",
+  "ano": 1911,
+  "data": "21/03/1911",
+  "tema": "Memória",
+  "titulo": "Carta de Rui Barbosa a um jovem primo",
+  "texto": "Em 21 de março de 1911, de Poços de Caldas, o Ir∴ Rui Barbosa, iniciado na Loja América em 1869, escreveu de próprio punho a um jovem primo, agradecendo-lhe a carta e as orações e aconselhando-o a estudar, porque “trabalhar, para o menino, é estudar”. A imagem da carta foi enviada ao acervo pelo Ir∴ José Francisco Ferraz Luz.",
+  "contexto": "A carta é do ano seguinte à eleição presidencial de 1910, em que Rui Barbosa foi derrotado por Hermes da Fonseca. Escrita a um menino, lembra os “velhos primos de S. Clemente” e resume em poucas linhas o valor que Rui dava ao estudo e ao dever.",
+  "atas": [],
+  "fora": true,
+  "fonte": "Contribuição do Ir∴ José Francisco Ferraz Luz (formulário do Acervo)",
+  "detalhe": [
+   "Carta manuscrita de uma página, datada de Poços de Caldas, 21 de março de 1911, e assinada “Ruy Barbosa”. Rui responde à carta que o menino lhe escrevera em 10 de março, diz que a família vai melhorando de saúde, agradece as orações do primo e o aconselha a guardar a fé, cumprir os deveres e estudar, para fazer felizes os pais e honrar o nome do avô, que lhe deram. A carta leva também os abraços de “sua prima Maria Augusta”.",
+   "Transcrição, na grafia original: “Poços de Caldas, 21 de março, 911. Meu bom priminho: Recebi com muita satisfação a sua affectuosa carta de 10 deste mez. Deu-me a mais agradavel impressão o ver que, no meio dos prazeres e distracções da sua edade, não esqueceu os velhos primos de S. Clemente, que lhe querem muito bem, e lhe desejam tanta felicidade quanto aos seus proprios filhos. Todos os meus por aqui vão melhorando em saude. Se esta é uma dadiva de Deus, bem é de crer que para o augmento do nosso quinhão agora nesse beneficio concorram as suas orações, que deveras lhe agradecemos.",
+   "“Sei que é sinceramente religioso. Guarde esse thesouro, meu priminho, atravez de toda a sua vida. Mas não se esqueça de que, durante esta, o melhor, senão o unico, meio de agradarmos a Deus, está em cumprirmos os nossos deveres. Destes, não ha nenhum maior que o de trabalhar; e trabalhar, para o menino, é estudar. O tempo lhe mostrará q[ue] não ha maior prazer, neste mundo, que o de aprender. Aprendendo, você fará felizes a seus Paes, e honrará o nome de seu Avô, que elles lhe deram. Adeus, meu priminho. Abraços da sua prima Maria Augusta e seu primo Ruy Barbosa.”",
+   "A imagem foi recortada, endireitada e clareada a partir de foto da folha, guardada em capa plástica. O nome do destinatário, na saudação, não pôde ser lido com segurança na foto e foi omitido na transcrição."
+  ],
+  "irmaos": [
+   [
+    "Rui Barbosa",
+    "autor da carta; iniciado na Loja em 1869"
+   ]
+  ],
+  "fotos": [
+   {
+    "f": "fotos/1911-carta-rui-barbosa-priminho.webp",
+    "l": "Carta de Rui Barbosa a um jovem primo, Poços de Caldas, 21/03/1911 (imagem tratada a partir de foto)",
+    "c": "Acervo do Ir∴ José Francisco Ferraz Luz"
+   }
+  ]
+ },
+ "en": {
+  "titulo": "Letter from Rui Barbosa to a young cousin",
+  "texto": "On 21 March 1911, from Poços de Caldas, Bro∴ Rui Barbosa, initiated in Lodge América in 1869, wrote by hand to a young cousin, thanking him for his letter and his prayers and advising him to study, because “for a boy, to work is to study”. The image of the letter was sent to the archive by Bro∴ José Francisco Ferraz Luz.",
+  "contexto": "The letter dates from the year after the 1910 presidential election, in which Rui Barbosa was defeated by Hermes da Fonseca. Written to a boy, it recalls the “old cousins of S. Clemente” and sums up in a few lines the value Rui placed on study and duty.",
+  "detalhe": [
+   "A one-page handwritten letter, dated Poços de Caldas, 21 March 1911, and signed “Ruy Barbosa”. Rui answers the letter the boy had written to him on 10 March, says the family is recovering its health, thanks his cousin for his prayers and advises him to keep his faith, fulfil his duties and study, so as to make his parents happy and honour the name of his grandfather, which they gave him. The letter also carries the embraces of “your cousin Maria Augusta”.",
+   "Transcription (translated): “Poços de Caldas, 21 March 1911. My good little cousin: I received with great satisfaction your affectionate letter of the 10th of this month. It gave me the most pleasant impression to see that, amid the pleasures and distractions of your age, you have not forgotten the old cousins of S. Clemente, who love you very much and wish you as much happiness as their own children. All my family here are improving in health. If this is a gift from God, it is easy to believe that your prayers now contribute to increasing our share of this blessing, for which we truly thank you.",
+   "“I know you are sincerely religious. Keep that treasure, my little cousin, throughout your whole life. But do not forget that, during it, the best, if not the only, way of pleasing God lies in fulfilling our duties. Of these, none is greater than that of working; and to work, for a boy, is to study. Time will show you that there is no greater pleasure in this world than learning. By learning, you will make your Parents happy and honour the name of your Grandfather, which they gave you. Farewell, my little cousin. Embraces from your cousin Maria Augusta and your cousin Ruy Barbosa.”",
+   "The image was cropped, straightened and brightened from a photo of the sheet, kept in a plastic sleeve. The addressee’s name, in the greeting, could not be read reliably in the photo and was left out of the transcription."
+  ],
+  "papeis": [
+   "author of the letter; initiated in the Lodge in 1869"
+  ],
+  "fotos": [
+   "Letter from Rui Barbosa to a young cousin, Poços de Caldas, 21/03/1911 (image processed from a photo)"
+  ]
+ },
+ "es": {
+  "titulo": "Carta de Rui Barbosa a un joven primo",
+  "texto": "El 21 de marzo de 1911, desde Poços de Caldas, el H∴ Rui Barbosa, iniciado en la Logia América en 1869, escribió de su puño y letra a un joven primo, agradeciéndole la carta y las oraciones y aconsejándole estudiar, porque “trabajar, para el niño, es estudiar”. La imagen de la carta fue enviada al acervo por el H∴ José Francisco Ferraz Luz.",
+  "contexto": "La carta es del año siguiente a la elección presidencial de 1910, en la que Rui Barbosa fue derrotado por Hermes da Fonseca. Escrita a un niño, recuerda a los “viejos primos de S. Clemente” y resume en pocas líneas el valor que Rui daba al estudio y al deber.",
+  "detalhe": [
+   "Carta manuscrita de una página, fechada en Poços de Caldas, 21 de marzo de 1911, y firmada “Ruy Barbosa”. Rui responde a la carta que el niño le había escrito el 10 de marzo, dice que la familia va mejorando de salud, agradece las oraciones del primo y le aconseja guardar la fe, cumplir los deberes y estudiar, para hacer felices a sus padres y honrar el nombre del abuelo, que le dieron. La carta lleva también los abrazos de “su prima Maria Augusta”.",
+   "Transcripción (traducida): “Poços de Caldas, 21 de marzo de 1911. Mi buen primito: Recibí con mucha satisfacción su afectuosa carta del 10 de este mes. Me causó la más grata impresión ver que, en medio de los placeres y distracciones de su edad, no olvidó a los viejos primos de S. Clemente, que lo quieren mucho y le desean tanta felicidad como a sus propios hijos. Todos los míos por aquí van mejorando de salud. Si esta es una dádiva de Dios, bien es de creer que, para el aumento de nuestra parte en ese beneficio, concurran ahora sus oraciones, que de veras le agradecemos.",
+   "“Sé que es sinceramente religioso. Guarde ese tesoro, mi primito, a lo largo de toda su vida. Pero no olvide que, durante ella, el mejor, si no el único, medio de agradar a Dios está en cumplir nuestros deberes. De estos, no hay ninguno mayor que el de trabajar; y trabajar, para el niño, es estudiar. El tiempo le mostrará que no hay mayor placer, en este mundo, que el de aprender. Aprendiendo, usted hará felices a sus Padres y honrará el nombre de su Abuelo, que ellos le dieron. Adiós, mi primito. Abrazos de su prima Maria Augusta y su primo Ruy Barbosa.”",
+   "La imagen fue recortada, enderezada y aclarada a partir de una foto de la hoja, guardada en funda plástica. El nombre del destinatario, en el saludo, no pudo leerse con seguridad en la foto y se omitió en la transcripción."
+  ],
+  "papeis": [
+   "autor de la carta; iniciado en la Logia en 1869"
+  ],
+  "fotos": [
+   "Carta de Rui Barbosa a un joven primo, Poços de Caldas, 21/03/1911 (imagen tratada a partir de una foto)"
+  ]
+ }
+}
