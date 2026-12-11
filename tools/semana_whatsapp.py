@@ -7,10 +7,11 @@ Monta um cartão no estilo do pop-up, com arte alusiva (foto do marco principal 
 da semana), fotografa em 1080 px e grava um JPG (não vai para site/, não é publicado).
 Imprime um JSON com os textos. Semana sem nenhum acontecimento: {"tem": false}.
 
-Uso: python3 tools/semana_whatsapp.py [AAAA-MM-DD] [--saida arquivo.jpg] [--max N] [--todos]
+Uso: python3 tools/semana_whatsapp.py [AAAA-MM-DD] [--saida arquivo.jpg] [--max N] [--todos] [--publicar]
+     --publicar grava site/hoje/semana-AAAA-MM-DD.jpg e .html (página com Compartilhar no WhatsApp; guarda 7 dias)
      (data padrão: hoje em São Paulo; saída padrão: <tmp>/semana-AAAA-MM-DD.jpg)
 """
-import datetime as dt, functools, http.server, json, os, socketserver, sys, tempfile, threading
+import datetime as dt, functools, http.server, json, os, re, socketserver, sys, tempfile, threading
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
@@ -42,12 +43,14 @@ def main():
     args = sys.argv[1:]
     todos = '--todos' in args
     args = [a for a in args if a != '--todos']
+    if '--publicar' in args:
+        args.remove('--publicar'); args.append('--publicar')
     saida, max_n = None, 4
     if '--saida' in args:
         i = args.index('--saida'); saida = args[i + 1]; del args[i:i + 2]
     if '--max' in args:
         i = args.index('--max'); max_n = int(args[i + 1]); del args[i:i + 2]
-    hoje = dt.date.fromisoformat(args[0]) if args else dt.datetime.now(ZoneInfo('America/Sao_Paulo')).date()
+    hoje = dt.date.fromisoformat(args[0]) if args and args[0] != '--publicar' else dt.datetime.now(ZoneInfo('America/Sao_Paulo')).date()
     seg = hoje - dt.timedelta(days=hoje.weekday())
     dias = [seg + dt.timedelta(days=i) for i in range(7)]
     iso = hoje.isoformat()
@@ -56,6 +59,9 @@ def main():
     if todos:
         pulados = []
     consulta = [d for d in dias if d not in pulados]
+    publicar = '--publicar' in args
+    if publicar:  # grava em site/hoje/ (publicado pelo Cloudflare) junto com a página de compartilhar
+        saida = os.path.join(SITE, 'hoje', f'semana-{iso}.jpg'); os.makedirs(os.path.dirname(saida), exist_ok=True)
     saida = saida or os.path.join(tempfile.gettempdir(), f'semana-{iso}.jpg')
 
     class Quieto(http.server.SimpleHTTPRequestHandler):
@@ -142,7 +148,17 @@ def main():
     def dl(x):
         return f"{x['ds']}, {x['dd']} de {MESES[x['mm'] - 1]} de {x['ano']}"
     capa = info['capa']
+    link = None
+    if publicar:
+        link = f'{PORTAL}/hoje/semana-{iso}'
+        pagina(iso, faixa, capa, info['itens'], dl)
+        pasta = os.path.join(SITE, 'hoje')
+        for f in os.listdir(pasta):  # guarda 7 dias, como o card diário
+            m = re.match(r'semana-(\d{4}-\d\d-\d\d)\.(jpg|html)$', f)
+            if m and (hoje - dt.date.fromisoformat(m[1])).days > 7:
+                os.remove(os.path.join(pasta, f))
     print(json.dumps({
+        'link': link, 'imagem': f'{PORTAL}/hoje/semana-{iso}.jpg' if publicar else None,
         'tem': True, 'data': iso, 'arquivo': os.path.abspath(saida),
         'semana': f'{dias[0]:%d/%m} a {dias[-1]:%d/%m}', 'faixa': faixa, 'nota': nota,
         'total': info['total'], 'dias_com': info['nd'],
@@ -150,6 +166,51 @@ def main():
         'itens': [{**x, 'quando': dl(x)} for x in info['itens']],
         'pulados': [f'{d:%d/%m}' for d in pulados], 'portal': PORTAL,
     }, ensure_ascii=False, indent=1))
+
+
+def pagina(iso, faixa, capa, itens, dl):
+    """Página do card da semana: imagem, prévia (og:image) e botões Compartilhar no WhatsApp / Copiar / Baixar."""
+    from html import escape as e
+    img = f'{PORTAL}/hoje/semana-{iso}.jpg'
+    outros = [x for x in itens if x['alvo'] != capa['alvo']]
+    tit = capa['t'] if capa['k'] == 'm' else (capa['x'] or capa['t'])
+    capa = {**capa, 'quando': dl(capa)}
+    msg = (f'*A semana na história da Loja América nº 189 – {faixa}*\n\n*{capa["quando"]}*\n{tit}\n\n'
+           + ''.join(f'• {x["dd"]:02d}/{x["mm"]:02d}/{x["ano"]} – {x["t"]}\n' for x in outros)
+           + f'\n{PORTAL}')
+    desc = f'{capa["quando"]}. {tit}'
+    html = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>A semana na história da América – {e(faixa)}</title>
+<meta property="og:type" content="article"><meta property="og:title" content="A semana na história da América: {e(faixa)}">
+<meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{img}">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:url" content="{PORTAL}/hoje/semana-{iso}">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{{--bg:#F4F1EA;--ink:#14213D;--gold:#B8913A;--navy:#16305A}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#0B1A31;--ink:#F5EFDD}}}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}}
+main{{max-width:560px;margin:0 auto;padding:16px}}img{{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25)}}
+.b{{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}}.b a,.b button{{flex:1 1 160px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;
+border-radius:999px;font:700 15px system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--gold)}}
+.p{{background:#1F7A4D;color:#fff;border-color:#1F7A4D}}.s{{background:var(--navy);color:#F5EFDD}}.n{{background:transparent;color:var(--ink)}}
+small{{display:block;opacity:.7;text-align:center}}</style></head><body><main>
+<div class="b"><button class="p" id="sh">Compartilhar no WhatsApp</button><a class="s" href="{PORTAL}/">Abrir o portal</a></div>
+<img src="semana-{iso}.jpg" alt="A semana na história da América – {e(faixa)}">
+<div class="b"><button class="n" id="cp">Copiar a imagem</button><a class="n" href="semana-{iso}.jpg" download="semana-na-historia-{iso}.jpg">Baixar a imagem</a></div>
+<small>Loja Maçônica América nº 189 · Portal de Memória</small></main>
+<script>const M={json.dumps(msg, ensure_ascii=False)};
+document.getElementById('cp').onclick=async()=>{{const cp=document.getElementById('cp');
+  try{{const png=fetch('semana-{iso}.jpg').then(r=>r.blob()).then(createImageBitmap).then(i=>{{const c=document.createElement('canvas');
+      c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);return new Promise(r=>c.toBlob(r,'image/png'))}});
+    await navigator.clipboard.write([new ClipboardItem({{'image/png':png}})]);cp.textContent='Imagem copiada ✓'}}
+  catch(x){{cp.textContent='Não foi possível copiar'}}
+}};
+document.getElementById('sh').onclick=async()=>{{
+  try{{const r=await fetch('semana-{iso}.jpg'),b=await r.blob(),f=new File([b],'semana-na-historia-{iso}.jpg',{{type:'image/jpeg'}});
+    if(navigator.canShare&&navigator.canShare({{files:[f]}})){{await navigator.share({{files:[f],text:M}});return}}}}catch(x){{if(x&&x.name==='AbortError')return}}
+  location.href='https://wa.me/?text='+encodeURIComponent(M);
+}};</script></body></html>"""
+    open(os.path.join(SITE, 'hoje', f'semana-{iso}.html'), 'w', encoding='utf-8').write(html)
 
 
 if __name__ == '__main__':

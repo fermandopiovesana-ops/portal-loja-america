@@ -18,7 +18,8 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   aniversário redondo; atas de rotina pesam menos) — o de maior peso é a capa. O card diário é só a história (padrão; `--com-avisos` inclui os convites).
   Dia sem acontecimento: `python3 tools/semana_whatsapp.py [AAAA-MM-DD] [--saida x.jpg]` gera o card "A semana na história"
   (segunda a domingo, sem os dias que já tiveram card diário em `site/hoje/`; só os mais relevantes pelo `hojePeso()`,
-  até 4 e no máximo 3 por dia; `--todos` inclui todos os dias; não publica) e imprime o JSON.
+  até 4 e no máximo 3 por dia; `--todos` inclui todos os dias) e imprime o JSON. Com `--publicar` grava
+  `site/hoje/semana-AAAA-MM-DD.jpg` e a página `.html` com o botão Compartilhar no WhatsApp (guarda 7 dias).
   Envio diário (duas tarefas): e-mail com o card às 7h (nuvem) e WhatsApp Web no Chrome do Ir∴ Fernando às 7h05 (botão
   "Copiar a imagem" da página do card + Ctrl+V na conversa).
 - `site/data/marcos.json` — marcos da linha do tempo (lista em ordem cronológica).
