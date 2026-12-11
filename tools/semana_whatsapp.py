@@ -1,12 +1,13 @@
 """Card "A semana na história da América" — usado nos dias sem acontecimento próprio.
 
 Abre o portal localmente, usa as mesmas regras do pop-up (hojeItens/hojePeso) para cada dia da semana
-(segunda a domingo) e escolhe só os acontecimentos mais relevantes (padrão: 4; no máximo 2 por dia).
+(segunda a domingo) e escolhe só os acontecimentos mais relevantes (padrão: 4; no máximo 3 por dia), deixando de fora os dias que já tiveram
+card diário publicado (site/hoje/AAAA-MM-DD.jpg; --todos inclui todos).
 Monta um cartão no estilo do pop-up, com arte alusiva (foto do marco principal ou emblema pelo tema e as datas
 da semana), fotografa em 1080 px e grava um JPG (não vai para site/, não é publicado).
 Imprime um JSON com os textos. Semana sem nenhum acontecimento: {"tem": false}.
 
-Uso: python3 tools/semana_whatsapp.py [AAAA-MM-DD] [--saida arquivo.jpg] [--max N]
+Uso: python3 tools/semana_whatsapp.py [AAAA-MM-DD] [--saida arquivo.jpg] [--max N] [--todos]
      (data padrão: hoje em São Paulo; saída padrão: <tmp>/semana-AAAA-MM-DD.jpg)
 """
 import datetime as dt, functools, http.server, json, os, socketserver, sys, tempfile, threading
@@ -27,11 +28,11 @@ JS_COLETA = '''([dias, maxN]) => {
   }
   const total=out.length, nd=new Set(out.map(x=>x.dd+'/'+x.mm)).size;
   const porPeso=[...out].sort((a,b)=>b.peso-a.peso||a.o.ano-b.o.ano), esc_=[], cont={};
-  for(const x of porPeso){const k=x.dd+'/'+x.mm;if((cont[k]||0)>=2)continue;cont[k]=(cont[k]||0)+1;esc_.push(x);if(esc_.length>=maxN)break}
+  for(const x of porPeso){const k=x.dd+'/'+x.mm;if((cont[k]||0)>=3)continue;cont[k]=(cont[k]||0)+1;esc_.push(x);if(esc_.length>=maxN)break}
   const capa=esc_[0], capaX=capa;
   const um=x=>{const o=x.o;return o.k==='m'
     ?{k:'m',dd:x.dd,mm:x.mm,ds:x.ds,ano:o.ano,peso:x.peso,t:o.m.titulo,x:hojeBreve(o.m.texto,x===capaX?320:220),alvo:`ano-${o.ano}:mc-${o.m.id}`}
-    :{k:'a',dd:x.dd,mm:x.mm,ds:x.ds,ano:o.ano,peso:x.peso,t:hojeBreve(o.a.h,220),x:'',alvo:`ano-${o.ano}:at-${o.a.i}`}};
+    :{k:'a',dd:x.dd,mm:x.mm,ds:x.ds,ano:o.ano,peso:x.peso,t:x===capaX?tipo(o.a)+' de '+o.ano:hojeBreve(o.a.h,220),x:x===capaX?o.a.h:'',alvo:`ano-${o.ano}:at-${o.a.i}`}};
   return {total,nd,capa:capa?um(capa):null,capaRaw:capa||null,
     itens:esc_.map(um).sort((a,b)=>(a.mm-b.mm)||(a.dd-b.dd)||(a.ano-b.ano))};
 }'''
@@ -39,6 +40,8 @@ JS_COLETA = '''([dias, maxN]) => {
 
 def main():
     args = sys.argv[1:]
+    todos = '--todos' in args
+    args = [a for a in args if a != '--todos']
     saida, max_n = None, 4
     if '--saida' in args:
         i = args.index('--saida'); saida = args[i + 1]; del args[i:i + 2]
@@ -48,6 +51,11 @@ def main():
     seg = hoje - dt.timedelta(days=hoje.weekday())
     dias = [seg + dt.timedelta(days=i) for i in range(7)]
     iso = hoje.isoformat()
+    # dias que já tiveram card diário publicado (site/hoje/AAAA-MM-DD.jpg) ficam de fora: seus fatos já foram enviados
+    pulados = [d for d in dias if d != hoje and os.path.exists(os.path.join(SITE, 'hoje', f'{d.isoformat()}.jpg'))]
+    if todos:
+        pulados = []
+    consulta = [d for d in dias if d not in pulados]
     saida = saida or os.path.join(tempfile.gettempdir(), f'semana-{iso}.jpg')
 
     class Quieto(http.server.SimpleHTTPRequestHandler):
@@ -64,7 +72,7 @@ def main():
         pg.clock.set_fixed_time(dt.datetime(hoje.year, hoje.month, hoje.day, 7, 0, tzinfo=ZoneInfo('America/Sao_Paulo')))
         pg.goto(f'http://127.0.0.1:{porta}/?hoje=0', wait_until='networkidle')
         pg.wait_for_function('() => typeof S!=="undefined" && S.marcos && S.marcos.length && S.atas && S.atas.length', timeout=15000)
-        info = pg.evaluate(JS_COLETA, [[[d.day, d.month, SEMANA[d.weekday()]] for d in dias], max_n])
+        info = pg.evaluate(JS_COLETA, [[[d.day, d.month, SEMANA[d.weekday()]] for d in consulta], max_n])
         if not info['capa']:
             b.close(); srv.shutdown()
             print(json.dumps({'tem': False, 'data': iso}, ensure_ascii=False)); return
@@ -140,7 +148,7 @@ def main():
         'total': info['total'], 'dias_com': info['nd'],
         'capa': {**capa, 'quando': dl(capa)},
         'itens': [{**x, 'quando': dl(x)} for x in info['itens']],
-        'portal': PORTAL,
+        'pulados': [f'{d:%d/%m}' for d in pulados], 'portal': PORTAL,
     }, ensure_ascii=False, indent=1))
 
 
