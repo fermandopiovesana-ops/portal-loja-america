@@ -85,12 +85,15 @@
    "linha": 6,
    "tipo": "Documento, ata, diploma, convite ou recorte para o acervo",
    "remetente": "José Francisco Ferraz Luz",
-   "status": "aguardando",
+   "status": "publicada",
    "threadId": "1a266d717629d7dc",
    "mensagens_enviadas": [
     "1a266d717629d7dc"
    ],
-   "enviada_em": "2026-12-11"
+   "enviada_em": "2026-12-11",
+   "publicada_em": "2026-12-11",
+   "aprovacao_msg": "1a266da27f7c47d0",
+   "marco_publicado": "1911-carta-de-rui-barbosa-a"
   }
  ],
  "instagram": {
