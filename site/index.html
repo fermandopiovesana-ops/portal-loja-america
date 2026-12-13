@@ -302,6 +302,16 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
 @keyframes flash{0%,35%{box-shadow:0 0 0 3px var(--gold);background-color:var(--gold-soft)}100%{box-shadow:0 0 0 0 transparent}}
 .marco,.arow{scroll-margin-top:130px}
 @media (prefers-reduced-motion:reduce){.hj,.flash{animation:none}}
+/* Versão do totem (?totem): botões flutuantes para fechar a janela aberta e voltar ao topo */
+.fab{display:none;position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:55;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border:2px solid var(--gold);border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:600;font-size:1em;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+.fab span+span{margin-left:8px}
+html.kiosk.rd-open #fab-x{display:flex}
+html.kiosk.scrolled:not(.rd-open) #fab-top{display:flex}
+html.kiosk .sheet{padding-bottom:96px}
+html.totem #bt-kiosk{display:none}
+/* Navegadores antigos (totem) sem aspect-ratio: o espaçador .ar dá a altura de cada página do manuscrito */
+.ar{display:none}
+@supports not (aspect-ratio:1/1){.ar{display:block}.pg-frame img,.zpage img{position:absolute;top:0;left:0}.hj-foto{height:0;padding-bottom:50%}.hj-foto img{position:absolute;top:0;left:0}}
 </style>
 </head>
 <body>
@@ -345,6 +355,8 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
 <footer><div class="wrap"><span data-i18n="footer1">Loja Maçônica América 189 · Rua Apeninos, 515 · São Paulo, SP</span><span data-i18n="footer2">Rascunho do portal · conteúdo em revisão</span></div></footer>
 
 <div class="reader" id="reader" hidden></div>
+<button id="fab-x" class="fab" type="button"><span aria-hidden="true">✕</span><span data-i18n="fechar">Fechar</span></button>
+<button id="fab-top" class="fab" type="button"><span aria-hidden="true">↑</span><span data-i18n="topo">Voltar ao topo</span></button>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s);
@@ -389,7 +401,7 @@ decadas:'Décadas',ataN:'ata',atasN:'atas',mostrar:'Mostrar:',soHist:'Só atas h
 notice1976:'<b>Atas de 1976 em diante:</b> ainda não incorporadas ao acervo digital. A Loja segue indicada pelos Veneráveis da placa; as atas desse período serão acrescentadas.',
 posse:'Posse',gestao:'gestão',novaSede:'Nova sede',ver:'Ver',ocultar:'Ocultar',hist1:'histórica',histN:'históricas',venAbbr:'Ven∴',
 ataDe:'Ata de',ampliarFoto:'Ampliar foto',fotos:'fotos',toque:'toque para ampliar',irmaosEnv:'Irmãos da Loja envolvidos',leia:'Leia a história completa',leiaIrm:' e os Irmãos envolvidos',fonte:'Fonte',ctxHist:'Contexto histórico',
-fechar:'Fechar',fotoAnt:'Foto anterior',fotoProx:'Próxima foto',foto:'Foto',nenhumaHist:'Nenhuma ata histórica neste ano.',categoria:'Categoria',
+fechar:'Fechar',topo:'Voltar ao topo',fotoAnt:'Foto anterior',fotoProx:'Próxima foto',foto:'Foto',nenhumaHist:'Nenhuma ata histórica neste ano.',categoria:'Categoria',
 navPres:'Presenças',presH:'Livros de presença',presLead:'A cada sessão, os Irmãos presentes assinavam o livro de presença com nome e grau. Estão aqui as listas lidas nos dois livros que chegaram até nós: 1877–1885 e 1944–1947. Toque numa sessão para ver os nomes ao lado da página original.',presPh:'Buscar por nome ou data (ex.: Telles, 1945)',presTodos:'Todos os livros',presSes:'sessão',presSesN:'sessões',presentes:'presentes',presDe:'Presença de',thNum:'Nº',thGrau:'Grau',thObs:'Observação',incerta:'leitura incerta',provavel:'leitura provável',verPres:'Ver a lista de presença desta sessão',presAnt:'Sessão anterior',presProx:'Próxima sessão',presNote:'Nomes como escritos no livro (assinaturas). Leituras incertas estão marcadas.',verAta:'Ver a ata desta sessão',atasLead:'Busque por assunto, nome ou data. Toque numa ata para ler o resumo e a transcrição completa, feita <i>ipsis litteris</i> a partir dos livros originais.',
 atasPh:'Ex.: abolição, Rui Barbosa, eleição, 1932',buscarAtas:'Buscar atas',decada:'Década',todasDec:'Todas as décadas',todasCat:'Todas as categorias',cat3:'Históricas',cat2:'Úteis',cat1:'Rotina',
 transcricao:'Transcrição',comSem:'Com ou sem transcrição',soTx:'Só transcritas',mais:'Mostrar mais',semTx:'sem transcrição',
@@ -416,7 +428,7 @@ decadas:'Décadas',ataN:'acta',atasN:'actas',mostrar:'Mostrar:',soHist:'Solo act
 notice1976:'<b>Actas de 1976 en adelante:</b> aún no incorporadas al acervo digital. La Logia se indica por los Venerables de la placa; las actas de ese período se añadirán.',
 posse:'Instalación',gestao:'gestión',novaSede:'Nueva sede',ver:'Ver',ocultar:'Ocultar',hist1:'histórica',histN:'históricas',venAbbr:'Ven∴',
 ataDe:'Acta del',ampliarFoto:'Ampliar foto',fotos:'fotos',toque:'toque para ampliar',irmaosEnv:'Hermanos de la Logia involucrados',leia:'Lea la historia completa',leiaIrm:' y los Hermanos involucrados',fonte:'Fuente',ctxHist:'Contexto histórico',
-fechar:'Cerrar',fotoAnt:'Foto anterior',fotoProx:'Foto siguiente',foto:'Foto',nenhumaHist:'Ninguna acta histórica en este año.',categoria:'Categoría',
+fechar:'Cerrar',topo:'Volver arriba',fotoAnt:'Foto anterior',fotoProx:'Foto siguiente',foto:'Foto',nenhumaHist:'Ninguna acta histórica en este año.',categoria:'Categoría',
 navPres:'Asistencias',presH:'Libros de asistencia',presLead:'En cada sesión, los Hermanos presentes firmaban el libro de asistencia con nombre y grado. Aquí están las listas leídas en los dos libros que se conservan: 1877–1885 y 1944–1947. Toque una sesión para ver los nombres junto a la página original.',presPh:'Buscar por nombre o fecha (ej.: Telles, 1945)',presTodos:'Todos los libros',presSes:'sesión',presSesN:'sesiones',presentes:'presentes',presDe:'Asistencia del',thNum:'Nº',thGrau:'Grado',thObs:'Observación',incerta:'lectura incierta',provavel:'lectura probable',verPres:'Ver la lista de asistencia de esta sesión',presAnt:'Sesión anterior',presProx:'Sesión siguiente',presNote:'Nombres tal como están escritos en el libro (firmas). Las lecturas inciertas están marcadas.',verAta:'Ver el acta de esta sesión',atasLead:'Busque por tema, nombre o fecha. Toque un acta para leer el resumen y la transcripción completa, hecha <i>ipsis litteris</i> a partir de los libros originales.',
 atasPh:'Ej.: abolição, Rui Barbosa, eleição, 1932',buscarAtas:'Buscar actas',decada:'Década',todasDec:'Todas las décadas',todasCat:'Todas las categorías',cat3:'Históricas',cat2:'Útiles',cat1:'Rutina',
 transcricao:'Transcripción',comSem:'Con o sin transcripción',soTx:'Solo transcritas',mais:'Mostrar más',semTx:'sin transcripción',
@@ -444,7 +456,7 @@ decadas:'Decades',ataN:'record',atasN:'records',mostrar:'Show:',soHist:'Historic
 notice1976:'<b>Minutes from 1976 onwards:</b> not yet added to the digital archive. The Lodge is shown through the Worshipful Masters on the plaque; minutes for this period will be added.',
 posse:'Installation',gestao:'term',novaSede:'New meeting place',ver:'Show',ocultar:'Hide',hist1:'historic',histN:'historic',venAbbr:'W∴M∴',
 ataDe:'Minutes of',ampliarFoto:'Enlarge photo',fotos:'photos',toque:'tap to enlarge',irmaosEnv:'Lodge Brethren involved',leia:'Read the full story',leiaIrm:' and the Brethren involved',fonte:'Source',ctxHist:'Historical context',
-fechar:'Close',fotoAnt:'Previous photo',fotoProx:'Next photo',foto:'Photo',nenhumaHist:'No historic minutes this year.',categoria:'Category',
+fechar:'Close',topo:'Back to top',fotoAnt:'Previous photo',fotoProx:'Next photo',foto:'Photo',nenhumaHist:'No historic minutes this year.',categoria:'Category',
 navPres:'Attendance',presH:'Attendance books',presLead:'At every meeting the Brethren present signed the attendance book with their name and degree. Here are the lists read from the two books that survive: 1877–1885 and 1944–1947. Tap a meeting to see the names beside the original page.',presPh:'Search by name or date (e.g. Telles, 1945)',presTodos:'All books',presSes:'meeting',presSesN:'meetings',presentes:'present',presDe:'Attendance of',thNum:'No.',thGrau:'Degree',thObs:'Note',incerta:'uncertain reading',provavel:'probable reading',verPres:'See the attendance list for this meeting',presAnt:'Previous meeting',presProx:'Next meeting',presNote:'Names as written in the book (signatures). Uncertain readings are marked.',verAta:'See the minutes of this meeting',atasLead:'Search by subject, name or date. Tap a record to read its summary and the full transcription, made <i>ipsis litteris</i> from the original books.',
 atasPh:'e.g. abolição, Rui Barbosa, eleição, 1932',buscarAtas:'Search the minutes',decada:'Decade',todasDec:'All decades',todasCat:'All categories',cat3:'Historic',cat2:'Useful',cat1:'Routine',
 transcricao:'Transcription',comSem:'With or without transcription',soTx:'Transcribed only',mais:'Show more',semTx:'not transcribed',
@@ -824,7 +836,7 @@ function pageFig(book,p){
   const cap=`${esc(book)} · ${t('pagina')} ${p}`;
   if(!ix)return `<figure class="pg pg-miss"><div>${t('imgMiss')}</div><figcaption>${cap}</figcaption></figure>`;
   const [fn,y,h,H]=ix;
-  return `<figure class="pg"><button class="pg-frame" data-zoom="${esc(book)}|${p}" aria-label="${t('ampliar')} ${cap}" style="aspect-ratio:1000/${h}"><img src="img/${fn}" alt="${t('facsimile')}: ${cap}" loading="lazy" decoding="async" style="transform:translateY(-${(y/H*100).toFixed(4)}%)"></button><figcaption>${cap} · ${t('toque')}</figcaption></figure>`;
+  return `<figure class="pg"><button class="pg-frame" data-zoom="${esc(book)}|${p}" aria-label="${t('ampliar')} ${cap}" style="aspect-ratio:1000/${h}"><i class="ar" style="padding-top:${(h/10).toFixed(4)}%"></i><img src="img/${fn}" alt="${t('facsimile')}: ${cap}" loading="lazy" decoding="async" style="transform:translateY(-${(y/H*100).toFixed(4)}%)"></button><figcaption>${cap} · ${t('toque')}</figcaption></figure>`;
 }
 function getMode(){if(S.mode)return S.mode;let m='';try{m=localStorage.getItem('modo')||''}catch(e){}return m||(innerWidth>=980?'ambos':'trans')}
 function setMode(m){S.mode=m;try{localStorage.setItem('modo',m)}catch(e){}const sh=$('.sheet');if(!sh)return;sh.dataset.mode=m;sh.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m))}
@@ -852,7 +864,7 @@ async function openAta(id){
 function openZoom(book,p){
   const ix=S.img[book]&&S.img[book][p];if(!ix)return;const [fn,y,h,H]=ix;
   const Z=document.createElement('div');Z.className='zoom';Z.id='zoom';Z.dataset.z='1';
-  Z.innerHTML=`<div class="zbar"><span>${esc(book)} · ${t('pagina')} ${p}</span><span><button data-z="-">−</button><button data-z="+">+</button><button data-z="x" aria-label="${t('fecharZoom')}">✕</button></span></div><div class="zscroll"><div class="zpage" style="aspect-ratio:1000/${h}"><img src="img/${fn}" alt="${t('facsimileAmp')}: ${esc(book)}, ${t('pagina')} ${p}" style="transform:translateY(-${(y/H*100).toFixed(4)}%)"></div></div>`;
+  Z.innerHTML=`<div class="zbar"><span>${esc(book)} · ${t('pagina')} ${p}</span><span><button data-z="-">−</button><button data-z="+">+</button><button data-z="x" aria-label="${t('fecharZoom')}">✕</button></span></div><div class="zscroll"><div class="zpage" style="aspect-ratio:1000/${h}"><i class="ar" style="padding-top:${(h/10).toFixed(4)}%"></i><img src="img/${fn}" alt="${t('facsimileAmp')}: ${esc(book)}, ${t('pagina')} ${p}" style="transform:translateY(-${(y/H*100).toFixed(4)}%)"></div></div>`;
   document.body.appendChild(Z);Z.querySelector('[data-z="x"]').focus();
 }
 document.addEventListener('click',e=>{
@@ -1058,9 +1070,10 @@ window.addEventListener('hashchange',()=>{if(S.atas.length)route()});
 
 /* ---------- Modo totem ---------- */
 let idle;const KIOSK_IDLE=180000;
+const TOTEM=new URLSearchParams(location.search).has('totem');
 function setKiosk(on){
   document.documentElement.classList.toggle('kiosk',on);$('#bt-kiosk').setAttribute('aria-pressed',on);
-  try{localStorage.setItem('kiosk',on?'1':'')}catch(e){}
+  if(!TOTEM){try{localStorage.setItem('kiosk',on?'1':'')}catch(e){}}
   armIdle();
 }
 function armIdle(){clearTimeout(idle);if(document.documentElement.classList.contains('kiosk'))idle=setTimeout(()=>{closeReader();if(location.hash&&location.hash!=='#linha')location.hash='linha';else{S.view=null;route()}},KIOSK_IDLE)}
@@ -1069,7 +1082,13 @@ function armIdle(){clearTimeout(idle);if(document.documentElement.classList.cont
 /* Transcrições: não copiar nem por seleção que comece fora do texto (Ctrl+A, arrastar de fora) */
 ['copy','cut'].forEach(ev=>document.addEventListener(ev,e=>{const sel=getSelection();if(!sel||!sel.rangeCount)return;for(const tx of document.querySelectorAll('.tx'))for(let i=0;i<sel.rangeCount;i++)if(sel.getRangeAt(i).intersectsNode(tx)){e.preventDefault();return}}));
 $('#bt-kiosk').onclick=()=>setKiosk(!document.documentElement.classList.contains('kiosk'));
-try{if(localStorage.getItem('kiosk'))setKiosk(true)}catch(e){}
+if(TOTEM){document.documentElement.classList.add('totem');setKiosk(true)}
+else{try{if(localStorage.getItem('kiosk'))setKiosk(true)}catch(e){}}
+/* Botões flutuantes da versão do totem: Fechar (janela aberta) e Voltar ao topo */
+new MutationObserver(()=>document.documentElement.classList.toggle('rd-open',!$('#reader').hidden)).observe($('#reader'),{attributes:true,attributeFilter:['hidden']});
+addEventListener('scroll',()=>document.documentElement.classList.toggle('scrolled',window.pageYOffset>600),{passive:true});
+$('#fab-x').onclick=()=>closeReader();
+$('#fab-top').onclick=()=>{try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};
 
 initLang().then(boot).catch(e=>{$('#main').innerHTML=`<div class="wrap loading">${t('erroBoot')}</div>`;console.error(e)});
 </script>

@@ -32,6 +32,9 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
 - `tools/foto.py` (otimiza foto), `tools/check.py` (valida antes de publicar).
 - Compatibilidade: o portal também roda no totem da Loja (TV box Android com WebView antigo). O script de `site/index.html`
   não pode usar sintaxe posterior a ES2018 (`?.`, `??`, `??=`, `||=`, `&&=`, campos de classe etc.); o `tools/check.py` acusa.
+  CSS novo (`inset`, `aspect-ratio`) precisa de alternativa antiga ao lado (ver `.ar` nas páginas do manuscrito).
+- Versão do totem: o mesmo `index.html` aberto com `?totem` (atalho `/totem`, em `site/_redirects`) — Modo totem fixo,
+  sem o botão de alternar, botões flutuantes "Fechar" (janela aberta) e "Voltar ao topo". Atualiza junto com o portal.
 
 ## Formato de um marco (`site/data/marcos.json`)
 
