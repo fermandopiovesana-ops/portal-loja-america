@@ -7,7 +7,7 @@
 <title>Conheça a história da Loja América</title>
 <link rel="icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<!-- Descanso de tela do totem (Fully Kiosk › Screensaver Wallpaper URL). Feito para o WebView antigo do totem:
+<!-- Descanso de tela do totem (Fully Kiosk › Screensaver Wallpaper URL). Quadros das atas: tools/descanso_slides.py. Feito para o WebView antigo do totem:
      só ES5 e CSS sem inset/gap/aspect-ratio. As fotos vêm de site/fotos/ (mesmas do portal). -->
 <style>
 html,body{margin:0;height:100%;background:#0A1424;overflow:hidden;cursor:pointer;font-family:"Source Sans 3",system-ui,sans-serif}
@@ -32,7 +32,7 @@ h1 em{color:#D8B45C;font-style:italic;font-weight:500}
 .toque span{margin-right:1.2vh}
 @-webkit-keyframes pulso{0%,100%{-webkit-transform:scale(1);opacity:.85}50%{-webkit-transform:scale(1.05);opacity:1}}
 @keyframes pulso{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.05);opacity:1}}
-.legenda{position:absolute;right:3vw;top:3vh;font-size:1.7vh;color:rgba(244,239,226,.75);text-align:right;max-width:40vw;
+.legenda{position:absolute;right:3vw;bottom:3vh;font-size:1.7vh;color:rgba(244,239,226,.75);text-align:right;max-width:40vw;
   text-shadow:0 1px 6px rgba(0,0,0,.8)}
 </style>
 </head>
@@ -48,12 +48,21 @@ h1 em{color:#D8B45C;font-style:italic;font-weight:500}
 </div>
 <script>
 var FOTOS=[
-  ['fotos/2018-estandarte-antigo.webp','O antigo estandarte bordado da Loja, relíquia exposta na sede'],
-  ['fotos/2025-templo.webp','O Templo Julio Chagas do Nascimento, sob a abóbada celeste'],
-  ['fotos/2018-painel-centro.webp','O emblema da Loja cercado por marcos de São Paulo'],
-  ['fotos/2018-altar.webp','O Livro da Lei, o Esquadro e o Compasso sobre o altar'],
-  ['fotos/2018-estandarte.webp','O estandarte da Loja no Templo'],
-  ['fotos/2026-qc-templo.webp','O Templo lotado em sessão pública']
+  ["fotos/2018-estandarte-antigo.webp", "O antigo estandarte bordado da Loja, relíquia exposta na sede"],
+  ["fotos/descanso/ata-1.webp", "Ata de 26/08/1874 · Luiz Gama é eleito Venerável da Loja América"],
+  ["fotos/2025-templo.webp", "O Templo Julio Chagas do Nascimento na sessão dos 157 anos"],
+  ["fotos/2018-altar.webp", "O Livro da Lei, o Esquadro e o Compasso sobre o altar"],
+  ["fotos/descanso/ata-4.webp", "Ata de 23/09/1874 · A Loja contribui para a libertação de uma escravizada"],
+  ["fotos/2018-painel-centro.webp", "O emblema da Loja cercado por marcos de São Paulo"],
+  ["fotos/2019-camara-plenario-mesa.webp", "A Loja homenageada no Salão Nobre da Câmara Municipal de São Paulo, 2019"],
+  ["fotos/descanso/ata-320.webp", "Ata de 21/05/1888 · A Loja celebra a Abolição"],
+  ["fotos/2025-oriente.webp", "O Oriente durante a sessão solene dos 157 anos"],
+  ["fotos/descanso/carta-rui.webp", "Carta de Rui Barbosa, iniciado na Loja América, a um jovem primo, 1911"],
+  ["fotos/descanso/ata-385.webp", "Ata de 22/11/1889 · A Loja adere à República"],
+  ["fotos/1970-carta-constitutiva.webp", "A Carta Constitutiva de 1970, que regulariza a Loja no Rito Brasileiro"],
+  ["fotos/descanso/livro-da-lei.webp", "O Livro da Lei com o Esquadro e o Compasso"],
+  ["fotos/descanso/ata-831.webp", "Ata de 07/03/1923 · A Loja lamenta a morte de Rui Barbosa, iniciado na América"],
+  ["fotos/2018-estandarte.webp", "O estandarte da Loja no Templo"]
 ];
 var box=document.getElementById('slides'),leg=document.getElementById('legenda'),els=[],i=0;
 for(var k=0;k<FOTOS.length;k++){var d=document.createElement('div');d.className='slide';d.style.backgroundImage='url('+FOTOS[k][0]+')';box.appendChild(d);els.push(d)}
