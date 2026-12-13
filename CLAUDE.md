@@ -30,6 +30,8 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
 - `contrib/estado.json` — controle das contribuições recebidas pelo formulário.
 - `contrib/pendentes/<id>/` — fotos e proposta de marco aguardando aprovação (fora de `site/`, não é publicado).
 - `tools/foto.py` (otimiza foto), `tools/check.py` (valida antes de publicar).
+- Compatibilidade: o portal também roda no totem da Loja (TV box Android com WebView antigo). O script de `site/index.html`
+  não pode usar sintaxe posterior a ES2018 (`?.`, `??`, `??=`, `||=`, `&&=`, campos de classe etc.); o `tools/check.py` acusa.
 
 ## Formato de um marco (`site/data/marcos.json`)
 

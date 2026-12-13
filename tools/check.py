@@ -18,5 +18,11 @@ for lang in ('en', 'es'):
         for k, mk in (('detalhe', 'detalhe'), ('fotos', 'fotos'), ('papeis', 'irmaos')):
             if k in x and m.get(mk) and len(x[k]) != len(m[mk]):
                 err.append(f'{lang}: {m["id"]} {k} com {len(x[k])} itens, PT tem {len(m[mk])}')
+# O totem da Loja usa um navegador antigo (Android WebView): o script do portal não pode usar ?. ?? ??= ||= &&=
+import re
+H = open(f'{B}/index.html', encoding='utf-8').read()
+for s in re.findall(r'<script>(.*?)</script>', H, re.S):
+    for m in re.finditer(r'\?\?|\?\.(?!\d)|\|\|=|&&=', s):
+        err.append(f'index.html: operador {m.group()} não roda no totem — reescreva sem ele (…{s[max(0,m.start()-40):m.end()+20]}…)')
 print('\n'.join(err) or f'ok: {len(M)} marcos')
 sys.exit(1 if err else 0)

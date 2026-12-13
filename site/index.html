@@ -348,7 +348,7 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
 
 <script>
 const $=(s,r=document)=>r.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={img:{},mode:null,atas:[],byId:{},byYear:{},marcos:[],ctx:{eras:[],eventos:[]},adm:[],mem:[],pres:null,ven:null,sedesT:[],tx:{},view:null,lanes:{"Brasil":1,"São Paulo":1,"Mundo":1,"Maçonaria":1},onlyHist:false,openYears:new Set()};
 const FIRST=1868, LAST=2026;
 const ESF={"Brasil":"var(--br)","São Paulo":"var(--sp)","Mundo":"var(--mundo)","Maçonaria":"var(--maco)"};
@@ -469,7 +469,7 @@ const CONFX={es:{'alta':'alta','média':'media','baixa':'baja'},en:{'alta':'high
 const SEDESX={
 es:[['Casa alquilada','Dirección no identificada; el 31/03/1875 el propietario exige la entrega por amenaza de ruina'],['Templo propio (inaugurado el 06/02/1877)','Compartido con las Logias Humildade y 7 de Setembro; dirección por confirmar'],['Rua 7 de Abril','Fiestas en el Templo Noble de la Rua Tabatinguera'],['Rua Xavier de Toledo, 52','Templo de la Logia Itália'],['Dos sedes durante la escisión','Facción fiel al GOB: Rua Carlos Gomes, 50 y Rua do Thesouro, 3. Facción del Gr∴ Or∴ de S. Paulo: Rua Xavier de Toledo, 52'],['Rua Xavier de Toledo, 52',''],['Rua Conde do Pinhal, 14-16','Antes, de abril a julio de 1926, Rua José Bonifácio, 39-A'],['Praça da Sé, 26 (Palacete Piratininga)',''],['Rua Barão de Tabatinguera, 37','Primera sesión el 28/10/1936'],['Rua Tabatinguera, 165',''],['Rua São Joaquim, 457','Edificio Sede del GOSP'],['Santo Amaro, Rua Um nº 69','Templo de la Logia Francisco Glicério'],['Santo Amaro, nº 147','Nombre de la calle por confirmar'],['Rua Apeninos, 515','Sede actual, Templo Julio Chagas do Nascimento, en el barrio de Paraíso; también sede del Instituto Herdeiros do Futuro y del SCORB']],
 en:[['Rented house','Address not identified; on 31/03/1875 the owner demands the house back as it threatens to collapse'],['Own temple (inaugurated on 06/02/1877)','Shared with the Humildade and 7 de Setembro Lodges; address to be confirmed'],['Rua 7 de Abril','Celebrations in the Noble Temple on Rua Tabatinguera'],['Rua Xavier de Toledo, 52','Temple of Loja Itália'],['Two meeting places during the split','Faction loyal to the GOB: Rua Carlos Gomes, 50 and Rua do Thesouro, 3. Faction of the Grand Orient of São Paulo: Rua Xavier de Toledo, 52'],['Rua Xavier de Toledo, 52',''],['Rua Conde do Pinhal, 14-16','Before that, from April to July 1926, Rua José Bonifácio, 39-A'],['Praça da Sé, 26 (Palacete Piratininga)',''],['Rua Barão de Tabatinguera, 37','First session on 28/10/1936'],['Rua Tabatinguera, 165',''],['Rua São Joaquim, 457','GOSP headquarters building'],['Santo Amaro, Rua Um nº 69','Temple of Loja Francisco Glicério'],['Santo Amaro, nº 147','Street name to be confirmed'],['Rua Apeninos, 515','Current home, Julio Chagas do Nascimento Temple, in the Paraíso district; also home of the Instituto Herdeiros do Futuro and of SCORB']]};
-function t(k){return (UI[LANG]&&UI[LANG][k]!==undefined&&UI[LANG][k]!=='')?UI[LANG][k]:(UI.pt[k]??k)}
+function t(k){return (UI[LANG]&&UI[LANG][k]!==undefined&&UI[LANG][k]!=='')?UI[LANG][k]:(UI.pt[k]!=null?UI.pt[k]:k)}
 const T_=t;
 const num=n=>Number(n).toLocaleString(LANG==='en'?'en-US':LANG==='es'?'es-ES':'pt-BR');
 const esfL=k=>(ESFX[LANG]||{})[k]||k;
@@ -497,7 +497,7 @@ function applyStatic(){
   document.querySelectorAll('[data-i18n-alt]').forEach(e=>e.alt=t(e.dataset.i18nAlt));
   document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));
   document.querySelectorAll('.langs [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
-  document.querySelector('.langs')?.setAttribute('aria-label',t('idioma'));
+  (document.querySelector('.langs')||document.createElement('i')).setAttribute('aria-label',t('idioma'));
   document.title=LANG==='en'?'América Lodge Memory':LANG==='es'?'Memoria de la Logia América':'Memória da Loja América';
 }
 async function loadTR(){TR={marcos:{},eras:{},eventos:{}};if(LANG!=='pt'){try{TR=await getJ(`data/i18n/${LANG}.json`)}catch(e){console.warn('sem tradução',e)}}}
@@ -506,7 +506,7 @@ async function initLang(){
   if(!LANGS.includes(l)){try{l=localStorage.getItem('lang')||''}catch(e){}}
   if(!LANGS.includes(l)){const n=(navigator.language||'pt').slice(0,2).toLowerCase();l=LANGS.includes(n)?n:'pt'}
   LANG=l;await loadTR();applyStatic();
-  document.querySelector('.langs')?.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==LANG)setLang(b.dataset.lang)});
+  (document.querySelector('.langs')||document.createElement('i')).addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b&&b.dataset.lang!==LANG)setLang(b.dataset.lang)});
 }
 async function setLang(l){
   LANG=l;try{localStorage.setItem('lang',l)}catch(e){}
@@ -525,8 +525,8 @@ async function boot(){
   getJ('data/ilustres.json').then(j=>{S.ilu=j;if(S.view==='ilustres')route(true)}).catch(()=>{S.ilu=[]});
   getJ('data/ihf.json').then(j=>{S.ihf=j;if(S.view==='ihf')route(true)}).catch(()=>{S.ihf=[]});
   getJ('data/scorb.json').then(j=>{S.scorb=j;if(S.view==='scorb')route(true)}).catch(()=>{S.scorb=[]});
-  getJ('data/presencas.json').then(j=>{S.pres=j.s;S.presByD={};j.s.forEach((p,i)=>(S.presByD[p[0]]??=[]).push(i));if(S.view==='presencas')route(true)}).catch(()=>{S.pres=[]});
-  S.atas=atas; atas.forEach(a=>{S.byId[a.i]=a;(S.byYear[a.y]??=[]).push(a)});
+  getJ('data/presencas.json').then(j=>{S.pres=j.s;S.presByD={};j.s.forEach((p,i)=>(S.presByD[p[0]]||(S.presByD[p[0]]=[])).push(i));if(S.view==='presencas')route(true)}).catch(()=>{S.pres=[]});
+  S.atas=atas; atas.forEach(a=>{S.byId[a.i]=a;(S.byYear[a.y]||(S.byYear[a.y]=[])).push(a)});
   S.adm=adm.r.map(r=>{const m=String(r[0]).match(/(\d{4})\D+(\d{4})/);return{g:r[0],de:m?+m[1]:0,ate:m?+m[2]:0,ven:r[1],v1:r[2],v2:r[3],or:r[4],sec:r[5],tes:r[6],out:r[7],obs:r[11],conf:r[12],placa:r[10]}}).filter(g=>g.de);
   S.memH=mem.h; S.mem=mem.r;
   S.marcos=marcos; S.ctx=ctx;
@@ -607,7 +607,7 @@ function marcoCard(m0){
 }
 function openFoto(mi,k){
   const m0=S.marcos[mi];if(!m0||!m0.fotos)return;const m=mL(m0);const n=m.fotos.length;k=(k+n)%n;const f=m.fotos[k];
-  $('#lbx')?.remove();
+  ($('#lbx')||document.createElement('i')).remove();
   document.body.insertAdjacentHTML('beforeend',`<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="${esc(m.titulo)}" data-mi="${mi}" data-k="${k}"><div class="lbx-top"><span>${esc(m.titulo)} · ${k+1}/${n}</span><button class="lbx-x" data-lbx="x" aria-label="${t('fechar')}">✕</button></div><div class="lbx-img">${n>1?`<button class="lbx-nav" data-lbx="-" aria-label="${t('fotoAnt')}">‹</button>`:''}<img src="${esc(f.f)}" alt="${esc(f.l)}">${n>1?`<button class="lbx-nav" data-lbx="+" aria-label="${t('fotoProx')}">›</button>`:''}</div><div class="lbx-cap">${esc(f.l)}${f.c?` <span>${t('foto')}: ${esc(f.c)}</span>`:''}</div></div>`);
   $('#lbx .lbx-x').focus();
 }
@@ -617,7 +617,7 @@ function postL(p){return (p[LANG]&&p[LANG].t)?p[LANG]:p.pt}
 function fmtD(s){const [y,m,d]=s.split('-');return d+'/'+m+'/'+y}
 function openFotoF(src,i,k){
   const p=(S[src]||[])[i];if(!p||!p.f.length)return;const l=postL(p);const n=p.f.length;k=(k+n)%n;
-  $('#lbx')?.remove();
+  ($('#lbx')||document.createElement('i')).remove();
   document.body.insertAdjacentHTML('beforeend',`<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="${esc(l.t)}" data-src="${src}" data-i="${i}" data-k="${k}"><div class="lbx-top"><span>${esc(l.t)} · ${k+1}/${n}</span><button class="lbx-x" data-lbx="x" aria-label="${t('fechar')}">✕</button></div><div class="lbx-img">${n>1?`<button class="lbx-nav" data-lbx="-" aria-label="${t('fotoAnt')}">‹</button>`:''}<img src="${esc(p.f[k])}" alt="${esc(l.t)}">${n>1?`<button class="lbx-nav" data-lbx="+" aria-label="${t('fotoProx')}">›</button>`:''}</div><div class="lbx-cap">${esc(fmtD(p.d))} · ${esc(l.t)} <span>${t('foto')}: Instagram @${FEEDH[src]}</span></div></div>`);
   $('#lbx .lbx-x').focus();
 }
@@ -635,13 +635,13 @@ function viewFeed(src){
   for(const y of ys){h+=`<h3 class="feed-yr" id="${src}-${y}">${y}</h3><div class="alem">`+L.map((p,i)=>p.d.startsWith(y)?postCard(src,p,i):'').join('')+`</div>`}
   return h+`<p class="feed-nota">${t('feedNota')}</p></div>`;
 }
-function bindFeed(){document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:'smooth'}))}
+function bindFeed(){document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>(document.getElementById(b.dataset.jump)||document.createElement('i')).scrollIntoView({behavior:'smooth'}))}
 function atasList(list){
   if(!list.length)return `<div class="alist"><span class="count">${t('nenhumaHist')}</span></div>`;
   return `<div class="alist">${list.map(a=>`<button class="arow" id="at-${a.i}" data-ata="${a.i}"><span class="dt"><span class="cat c${a.c}" title="${t('categoria')} ${a.c}"></span>${esc(a.d)}</span><span class="rs"><b>${esc(tipo(a))}</b> — ${esc(a.r)}</span></button>`).join('')}</div>`;
 }
 function bindLinha(){
-  $('.ruler').addEventListener('click',e=>{const b=e.target.closest('[data-dec]');if(b)$('#dec-'+b.dataset.dec)?.scrollIntoView({behavior:'smooth'})});
+  $('.ruler').addEventListener('click',e=>{const b=e.target.closest('[data-dec]');if(b)($('#dec-'+b.dataset.dec)||document.createElement('i')).scrollIntoView({behavior:'smooth'})});
   document.querySelectorAll('[data-lane]').forEach(i=>i.onchange=()=>{S.lanes[i.dataset.lane]=i.checked;rerenderTL()});
   $('#onlyhist').onchange=e=>{S.onlyHist=e.target.checked;rerenderTL()};
   $('#tl').addEventListener('click',e=>{
@@ -735,7 +735,7 @@ function bindVen(){
   $('#vq').addEventListener('input',run);run();
 }
 function openVen(i){
-  const v=S.ven?.[i];if(!v)return;
+  const v=S.ven&&S.ven[i];if(!v)return;
   const R=$('#reader');R.hidden=false;document.body.style.overflow='hidden';
   const fig=(src,cap)=>`<figure class="vfig"><img src="${esc(src)}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`;
   R.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(v.nome)}"><header><div><div class="eyebrow" style="color:var(--gold)">${v.ordem}º ${t('venavel')} · ${esc(v.periodo)}</div><h2>${esc(v.nome)}</h2>${v.nome_completo&&v.nome_completo!==v.nome?`<div style="color:var(--muted);margin-top:4px">${esc(v.nome_completo)}</div>`:''}</div><button class="close" aria-label="${t('fechar')}">✕</button></header>
@@ -766,7 +766,7 @@ function bindIlu(){
   $('#iq').addEventListener('input',run);run();
 }
 function openIlu(i){
-  const v=S.ilu?.[i];if(!v)return;
+  const v=S.ilu&&S.ilu[i];if(!v)return;
   const R=$('#reader');R.hidden=false;document.body.style.overflow='hidden';
   const vi=v.ven?(S.ven||[]).findIndex(x=>x.id===v.ven):-1;
   R.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(v.nome)}"><header><div><div class="eyebrow" style="color:var(--gold)">${t('iluMemb')}${v.registros?' · '+esc(v.periodo)+' · '+v.registros+' '+t('iluRegs'):''}</div><h2>${esc(v.nome)}</h2>${v.nome_completo&&v.nome_completo!==v.nome?`<div style="color:var(--muted);margin-top:4px">${esc(v.nome_completo)}</div>`:''}</div><button class="close" aria-label="${t('fechar')}">✕</button></header>
@@ -803,7 +803,7 @@ function bindPres(){
   $('#pmore').onclick=()=>{lim+=120;run()};run();
 }
 function openPres(i){
-  const p=S.pres?.[i];if(!p)return;
+  const p=S.pres&&S.pres[i];if(!p)return;
   const R=$('#reader');R.hidden=false;document.body.style.overflow='hidden';
   const mode=getMode(), atas=S.atas.filter(a=>a.d===p[0]&&!a.lv.startsWith('Livro36'));
   const marca=n=>n[3]==='b'?` <small style="color:var(--muted)">(${t('incerta')})</small>`:n[3]==='m'?` <small style="color:var(--muted)">(${t('provavel')})</small>`:'';
@@ -820,7 +820,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pres]');if
 
 /* ---------- Leitor de ata ---------- */
 function pageFig(book,p){
-  const ix=S.img[book]?.[p];
+  const ix=S.img[book]&&S.img[book][p];
   const cap=`${esc(book)} · ${t('pagina')} ${p}`;
   if(!ix)return `<figure class="pg pg-miss"><div>${t('imgMiss')}</div><figcaption>${cap}</figcaption></figure>`;
   const [fn,y,h,H]=ix;
@@ -833,24 +833,24 @@ async function openAta(id){
   const R=$('#reader');R.hidden=false;document.body.style.overflow='hidden';
   const list=S.atas, ix=list.indexOf(a), has=a.tx.length>0, mode=has?getMode():'trans';
   R.innerHTML=`<div class="sheet${has?' wide':''}" data-mode="${mode}" role="dialog" aria-modal="true" aria-label="${t('ataDe')} ${esc(a.d)}"><header><div><div class="eyebrow" style="color:var(--gold)">${t('ataCat'+a.c)}</div><h2>${t('ataDe')} ${esc(a.d)}</h2><div style="color:var(--muted);margin-top:4px">${esc(tipo(a))}</div></div><button class="close" aria-label="${t('fechar')}">✕</button></header>
-  ${langNote()}<dl class="kv">${a.v?`<dt>${t('thVen')}</dt><dd>${esc(a.v)}</dd>`:''}${a.p?`<dt>${t('presidiu')}</dt><dd>${esc(a.p)}</dd>`:''}${a.s?`<dt>${t('sede')}</dt><dd>${esc(a.s)}</dd>`:''}${a.tt?`<dt>${t('temas')}</dt><dd>${esc(a.tt)}</dd>`:''}<dt>${t('livro')}</dt><dd>${esc(a.lv)}</dd>${(S.presByD?.[a.d]||[]).length?`<dt>${t('navPres')}</dt><dd>${S.presByD[a.d].map(k=>`<button class="lk" data-pres="${k}">${t('verPres')}</button>`).join(' ')}</dd>`:''}</dl>
+  ${langNote()}<dl class="kv">${a.v?`<dt>${t('thVen')}</dt><dd>${esc(a.v)}</dd>`:''}${a.p?`<dt>${t('presidiu')}</dt><dd>${esc(a.p)}</dd>`:''}${a.s?`<dt>${t('sede')}</dt><dd>${esc(a.s)}</dd>`:''}${a.tt?`<dt>${t('temas')}</dt><dd>${esc(a.tt)}</dd>`:''}<dt>${t('livro')}</dt><dd>${esc(a.lv)}</dd>${(S.presByD&&S.presByD[a.d]||[]).length?`<dt>${t('navPres')}</dt><dd>${S.presByD[a.d].map(k=>`<button class="lk" data-pres="${k}">${t('verPres')}</button>`).join(' ')}</dd>`:''}</dl>
   <div class="box"><h4>${t('resumo')}</h4><p>${esc(a.r)}</p></div>${a.h?`<div class="box"><h4>${t('porQue')}</h4><p>${esc(a.h)}</p></div>`:''}
   ${has?`<div class="modes" role="group" aria-label="${t('comoLer')}"><button data-mode="orig">${t('manuscrito')}</button><button data-mode="trans">${t('transcricao')}</button><button data-mode="ambos">${t('ladoALado')}</button></div>`:''}
   <div class="doc"><div class="orig" id="origb"></div><div class="tx" id="txb">${has?t('carregTx'):`<h4>${t('transcricao')}</h4>${t('naoTx')}`}</div></div>
-  <div class="navrow"><button data-nav="${list[ix-1]?.i??''}" ${ix>0?'':'disabled'}>← ${t('ataAnt')}</button><a href="#ano-${a.y}" class="lk" style="align-self:center">${t('verAno').replace('{y}',a.y)}</a><button data-nav="${list[ix+1]?.i??''}" ${ix<list.length-1?'':'disabled'}>${t('ataProx')} →</button></div></div>`;
+  <div class="navrow"><button data-nav="${list[ix-1]&&list[ix-1].i!=null?list[ix-1].i:''}" ${ix>0?'':'disabled'}>← ${t('ataAnt')}</button><a href="#ano-${a.y}" class="lk" style="align-self:center">${t('verAno').replace('{y}',a.y)}</a><button data-nav="${list[ix+1]&&list[ix+1].i!=null?list[ix+1].i:''}" ${ix<list.length-1?'':'disabled'}>${t('ataProx')} →</button></div></div>`;
   if(has)setMode(mode);
   R.querySelector('.close').focus();
   if(has){
     try{
-      const dec=a.y<1900?'a':(a.y<1930?'b':(a.y<1942?'c':'d')); const d=S.tx[dec]??=await getJ(`data/tx/t${dec}.json`);
+      const dec=a.y<1900?'a':(a.y<1930?'b':(a.y<1942?'c':'d')); const d=S.tx[dec]!=null?S.tx[dec]:(S.tx[dec]=await getJ(`data/tx/t${dec}.json`));
       if(S.byId[id]!==a||!$('#txb'))return;
       $('#txb').innerHTML=a.tx.map((k,n)=>{const t=d[k];return t?`<h4>${T_('transcricao')}${a.tx.length>1?' '+(n+1):''} · ${esc(t.t)}</h4>${esc(t.x)}`:''}).join('\n\n');
-      $('#origb').innerHTML=`<h4>${T_('manuscrito')}</h4>`+a.tx.map(k=>{const t=d[k];const book=k.split('/')[0];return (t?.p||[]).map(p=>typeof p==='string'&&p.includes(':')?pageFig(...p.split(':')):pageFig(book,p)).join('')}).join('')+`<p class="pg-note">${T_('pgNote')}</p>`;
+      $('#origb').innerHTML=`<h4>${T_('manuscrito')}</h4>`+a.tx.map(k=>{const t=d[k];const book=k.split('/')[0];return (t&&t.p||[]).map(p=>typeof p==='string'&&p.includes(':')?pageFig(...p.split(':')):pageFig(book,p)).join('')}).join('')+`<p class="pg-note">${T_('pgNote')}</p>`;
     }catch(e){$('#txb').textContent=T_('erroTx')}
   }
 }
 function openZoom(book,p){
-  const ix=S.img[book]?.[p];if(!ix)return;const [fn,y,h,H]=ix;
+  const ix=S.img[book]&&S.img[book][p];if(!ix)return;const [fn,y,h,H]=ix;
   const Z=document.createElement('div');Z.className='zoom';Z.id='zoom';Z.dataset.z='1';
   Z.innerHTML=`<div class="zbar"><span>${esc(book)} · ${t('pagina')} ${p}</span><span><button data-z="-">−</button><button data-z="+">+</button><button data-z="x" aria-label="${t('fecharZoom')}">✕</button></span></div><div class="zscroll"><div class="zpage" style="aspect-ratio:1000/${h}"><img src="img/${fn}" alt="${t('facsimileAmp')}: ${esc(book)}, ${t('pagina')} ${p}" style="transform:translateY(-${(y/H*100).toFixed(4)}%)"></div></div>`;
   document.body.appendChild(Z);Z.querySelector('[data-z="x"]').focus();
@@ -861,7 +861,7 @@ document.addEventListener('click',e=>{
   const f=e.target.closest('[data-zoom]');if(f){const [b,p]=f.dataset.zoom.split('|');openZoom(b,+p);return}
   const m=e.target.closest('.modes [data-mode]');if(m)setMode(m.dataset.mode);
 });
-function closeReader(){$('#zoom')?.remove();const R=$('#reader');R.hidden=true;R.innerHTML='';document.body.style.overflow=''}
+function closeReader(){($('#zoom')||document.createElement('i')).remove();const R=$('#reader');R.hidden=true;R.innerHTML='';document.body.style.overflow=''}
 $('#reader').addEventListener('click',e=>{
   if(e.target.id==='reader'||e.target.closest('.close'))return closeReader();
   const n=e.target.closest('[data-nav]');if(n&&n.dataset.nav)return openAta(+n.dataset.nav);
@@ -963,7 +963,7 @@ function hojeArt(it,dd,mm){
     <text x="430" y="242" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="30" fill="#CFD6E6">${it.ano}</text>
   </svg>`;
   if(!foto)return `<div class="hj-art">${svg}</div>`;
-  return `<div class="hj-art hj-foto"><img src="${esc(foto.f)}" alt="${esc(mL(it.m).fotos?.[0]?.l||foto.l)}"><div class="hj-badge"><b>${dd}</b><span>${esc(mes)}</span><i>${it.ano}</i></div></div>`;
+  return `<div class="hj-art hj-foto"><img src="${esc(foto.f)}" alt="${esc(((mL(it.m).fotos||[])[0]||{}).l||foto.l)}"><div class="hj-badge"><b>${dd}</b><span>${esc(mes)}</span><i>${it.ano}</i></div></div>`;
 }
 function hojeBreve(x,max){ /* texto curto: frases inteiras até ~max caracteres */
   x=String(x||'').trim();if(x.length<=max)return x;
@@ -977,7 +977,7 @@ function hojeRender(){
   const n=new Date().getFullYear()-it.ano;
   if(it.k==='v')return hojeRenderAviso(H,it);
   let tit,txt,alvo,ata=null;
-  if(it.k==='m'){const m=mL(it.m);tit=m.titulo;txt=hojeBreve(m.texto,320);alvo=`ano-${it.ano}:mc-${it.m.id}`;ata=(it.m.atas||[]).find(i=>S.byId[i])??null}
+  if(it.k==='m'){const m=mL(it.m);tit=m.titulo;txt=hojeBreve(m.texto,320);alvo=`ano-${it.ano}:mc-${it.m.id}`;ata=(it.m.atas||[]).find(i=>S.byId[i]);if(ata===void 0)ata=null}
   else{tit=tipo(it.a)+' '+t('hojeDe')+' '+it.ano+(it.a.v?' · '+t('hojeVen')+' '+it.a.v:'');txt=it.a.h;alvo=`ano-${it.ano}:at-${it.a.i}`;ata=it.a.i}
   const outros=hojeOutros(H);
   const note=it.k==='a'&&LANG!=='pt'?`<p class="hj-note">${esc(t('hojePT'))}</p>`:'';
@@ -1021,11 +1021,11 @@ function openHoje(it,dd,mm){
   hojeRender();el.hidden=false;
   el.onclick=e=>{
     if(e.target.closest('[data-hjall]')){S.hoje.all=true;hojeRender();return}
-    const c=e.target.closest('[data-hj]');if(c){S.hoje.k=+c.dataset.hj;hojeRender();$('#hoje .hj-x')?.focus();return}
+    const c=e.target.closest('[data-hj]');if(c){S.hoje.k=+c.dataset.hj;hojeRender();($('#hoje .hj-x')||document.createElement('i')).focus();return}
     const a=e.target.closest('[data-hjata]');if(a){closeHoje();openAta(+a.dataset.hjata);return}
     if(e.target===el||e.target.closest('[data-hjx]'))closeHoje();
   };
-  requestAnimationFrame(()=>$('#hoje .hj-go')?.focus());
+  requestAnimationFrame(()=>($('#hoje .hj-go')||document.createElement('i')).focus());
 }
 function closeHoje(){const el=$('#hoje');if(el){el.hidden=true;el.innerHTML=''}S.hoje=null}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.hoje){e.stopImmediatePropagation();closeHoje()}},true);
@@ -1052,7 +1052,7 @@ function route(force){
   if(!VIEWS[h])h='linha';
   if(S.view!==h||target||force){$('#main').innerHTML=VIEWS[h][0]();VIEWS[h][1]();S.view=h}
   document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false'));
-  if(target){requestAnimationFrame(()=>{const el=(sub&&document.getElementById(sub))||$('#'+target);el?.scrollIntoView({block:sub?'center':'start'});if(sub&&el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}})}else window.scrollTo(0,0);
+  if(target){requestAnimationFrame(()=>{const el=(sub&&document.getElementById(sub))||$('#'+target);(el||document.createElement('i')).scrollIntoView({block:sub?'center':'start'});if(sub&&el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}})}else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',()=>{if(S.atas.length)route()});
 
