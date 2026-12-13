@@ -309,6 +309,7 @@ html.kiosk.rd-open #fab-x{display:flex}
 html.kiosk.scrolled:not(.rd-open) #fab-top{display:flex}
 html.kiosk .sheet{padding-bottom:96px}
 html.totem #bt-kiosk{display:none}
+html.totem a.lk[href*="instagram.com"]{display:none} /* totem: sem saída para sites externos */
 html.kiosk.totem{--base:16px} /* versão do totem: mesmo tamanho de letra do site */
 /* Navegadores antigos (totem) sem aspect-ratio: o espaçador .ar dá a altura de cada página do manuscrito */
 .ar{display:none}
@@ -1129,6 +1130,13 @@ function armIdle(){clearTimeout(idle);if(document.documentElement.classList.cont
 $('#bt-kiosk').onclick=()=>setKiosk(!document.documentElement.classList.contains('kiosk'));
 if(TOTEM){document.documentElement.classList.add('totem');setKiosk(true)}
 else{try{if(localStorage.getItem('kiosk'))setKiosk(true)}catch(e){}}
+/* Vídeos só tocam quando o visitante toca neles (nada de reprodução automática, inclusive no WebView do totem) */
+let lastTouch=0;
+['pointerdown','touchstart','mousedown','keydown','click'].forEach(ev=>addEventListener(ev,()=>{lastTouch=Date.now()},{capture:true,passive:true}));
+document.addEventListener('play',e=>{const v=e.target;if(v&&v.pause&&Date.now()-lastTouch>2000){v.pause();try{v.currentTime=0}catch(x){}}},true);
+new MutationObserver(()=>{document.querySelectorAll('video[autoplay],audio[autoplay]').forEach(v=>{v.autoplay=false;v.removeAttribute('autoplay')})}).observe(document.body,{childList:true,subtree:true});
+/* Totem: links para outros sites (Instagram etc.) não abrem — o visitante não sai do portal */
+if(TOTEM)document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&a.host&&a.host!==location.host){e.preventDefault();e.stopPropagation()}},true);
 /* Botões flutuantes da versão do totem: Fechar (janela aberta) e Voltar ao topo */
 new MutationObserver(()=>document.documentElement.classList.toggle('rd-open',!$('#reader').hidden)).observe($('#reader'),{attributes:true,attributeFilter:['hidden']});
 addEventListener('scroll',()=>document.documentElement.classList.toggle('scrolled',window.pageYOffset>600),{passive:true});
