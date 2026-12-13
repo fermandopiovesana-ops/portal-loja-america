@@ -106,7 +106,7 @@ A cada execução:
 Nunca publique sem a aprovação explícita do aprovador no thread. Nunca altere `site/img/`, `site/data/atas.json`,
 `site/data/membros.json` nem as transcrições por este fluxo. Se nada houver de novo, termine sem enviar e-mail.
 
-## Instagram: seções IHF e SCORB e linha do tempo da Loja (tarefa semanal)
+## Instagram: seções IHF e SCORB e linha do tempo da Loja (tarefa diária)
 
 Arquivos: `site/data/ihf.json` e `site/data/scorb.json` (lista em ordem cronológica do acontecimento) e fotos em
 `site/fotos/insta/<código>_<n>.webp` (até 4 por post, 1080 px, WebP). Formato de um item:
@@ -127,5 +127,7 @@ Regras:
 - Os mais relevantes para a Loja (fundações, aniversários do IHF/SCORB, novas unidades, eventos no templo da Loja, Irmãos da
   Loja homenageados ou à frente) ficam nos dois lugares: item na seção + marco em `marcos.json` (com `"ano"` no item).
   Os demais ficam só na seção do IHF ou do SCORB.
+- Do GOSP só entram posts que digam respeito à Loja América nº 189 (a Loja, seus Irmãos, o IHF, o SCORB ou eventos no templo da Loja); os demais só vão para `posts_vistos`.
+- Se a legenda divergir de um dado do portal (nome, data), vale o do portal; a divergência vai no aviso. Ex.: o iniciado de 09/12/2026 é Adriano **Marcos** Gotola (o Instagram escreveu "Arthur").
 - Coleta pelo Chrome do usuário: ler o perfil e, para cada post novo, a página `instagram.com/p/<código>/embed/captioned/`
   (legenda e fotos); a página normal do post pode dar HTTP 429. Não usar a API interna do Instagram.
