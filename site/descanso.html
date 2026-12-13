@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Conheça a história da Loja América</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<!-- Descanso de tela do totem (Fully Kiosk › Screensaver Wallpaper URL). Feito para o WebView antigo do totem:
+     só ES5 e CSS sem inset/gap/aspect-ratio. As fotos vêm de site/fotos/ (mesmas do portal). -->
+<style>
+html,body{margin:0;height:100%;background:#0A1424;overflow:hidden;cursor:pointer;font-family:"Source Sans 3",system-ui,sans-serif}
+.slide{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-position:center;opacity:0;
+  -webkit-transition:opacity 2.5s ease;transition:opacity 2.5s ease}
+.slide.prev{-webkit-transform:scale(1.12);transform:scale(1.12)}
+.slide.on{opacity:1;-webkit-animation:zoom 12s linear forwards;animation:zoom 12s linear forwards}
+@-webkit-keyframes zoom{from{-webkit-transform:scale(1)}to{-webkit-transform:scale(1.12)}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.veu{position:absolute;top:0;right:0;bottom:0;left:0;
+  background:linear-gradient(180deg,rgba(10,20,36,.35) 0,rgba(10,20,36,.15) 35%,rgba(10,20,36,.75) 70%,rgba(10,20,36,.95) 100%)}
+.texto{position:absolute;left:6vw;right:6vw;bottom:9vh;color:#F4EFE2;font-family:"Source Sans 3",system-ui,sans-serif}
+.selo{width:13vh;height:13vh;max-width:120px;max-height:120px;display:block;margin-bottom:2.2vh;
+  border-radius:50%;box-shadow:0 6px 30px rgba(0,0,0,.5)}
+.eyebrow{font-size:2.1vh;letter-spacing:.22em;text-transform:uppercase;color:#D8B45C;font-weight:600;margin:0 0 1.2vh}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:9vh;line-height:1.02;margin:0;max-width:16em;
+  text-shadow:0 3px 24px rgba(0,0,0,.6)}
+h1 em{color:#D8B45C;font-style:italic;font-weight:500}
+.toque{display:inline-block;margin-top:3.4vh;padding:1.6vh 3.2vh;border:2px solid #D8B45C;border-radius:999px;
+  font-size:2.7vh;font-weight:600;color:#fff;background:rgba(10,20,36,.55);
+  -webkit-animation:pulso 2.4s ease-in-out infinite;animation:pulso 2.4s ease-in-out infinite}
+.toque span{margin-right:1.2vh}
+@-webkit-keyframes pulso{0%,100%{-webkit-transform:scale(1);opacity:.85}50%{-webkit-transform:scale(1.05);opacity:1}}
+@keyframes pulso{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.05);opacity:1}}
+.legenda{position:absolute;right:3vw;top:3vh;font-size:1.7vh;color:rgba(244,239,226,.75);text-align:right;max-width:40vw;
+  text-shadow:0 1px 6px rgba(0,0,0,.8)}
+</style>
+</head>
+<body>
+<div id="slides"></div>
+<div class="veu"></div>
+<div class="legenda" id="legenda"></div>
+<div class="texto">
+  <img class="selo" src="logo.png" alt="Selo da Loja América">
+  <p class="eyebrow">Loja Maçônica América nº 189 · desde 1868</p>
+  <h1>Conheça a história da <em>Loja América</em></h1>
+  <div class="toque"><span aria-hidden="true">👆</span>Toque na tela para começar</div>
+</div>
+<script>
+var FOTOS=[
+  ['fotos/2018-estandarte-antigo.webp','O antigo estandarte bordado da Loja, relíquia exposta na sede'],
+  ['fotos/2025-templo.webp','O Templo Julio Chagas do Nascimento, sob a abóbada celeste'],
+  ['fotos/2018-painel-centro.webp','O emblema da Loja cercado por marcos de São Paulo'],
+  ['fotos/2018-altar.webp','O Livro da Lei, o Esquadro e o Compasso sobre o altar'],
+  ['fotos/2018-estandarte.webp','O estandarte da Loja no Templo'],
+  ['fotos/2026-qc-templo.webp','O Templo lotado em sessão pública']
+];
+var box=document.getElementById('slides'),leg=document.getElementById('legenda'),els=[],i=0;
+for(var k=0;k<FOTOS.length;k++){var d=document.createElement('div');d.className='slide';d.style.backgroundImage='url('+FOTOS[k][0]+')';box.appendChild(d);els.push(d)}
+function mostra(){
+  var j=(i+els.length-1)%els.length;for(var k=0;k<els.length;k++)els[k].className=k===j?'slide prev':'slide';
+  void els[i].offsetWidth;els[i].className='slide on';leg.textContent=FOTOS[i][1];
+  i=(i+1)%els.length;
+}
+mostra();setInterval(mostra,9000);
+</script>
+</body>
+</html>
