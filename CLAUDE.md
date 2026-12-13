@@ -37,7 +37,8 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
 - Versão do totem: o mesmo `index.html` aberto com `?totem` (atalho `/totem`, em `site/_redirects`) — Modo totem fixo (letra do tamanho normal do site),
   sem o botão de alternar, botões flutuantes "Fechar" (janela aberta) e "Voltar ao topo". Atualiza junto com o portal.
   Descanso de tela do totem: `site/descanso.html` (Fully › Screensaver Wallpaper URL), fotos de `site/fotos/` em transição lenta.
-  Vídeos nunca tocam sozinhos (só após toque do visitante); no totem, links para outros sites (Instagram) não abrem.
+  Vídeos nunca tocam sozinhos (só após toque do visitante); no totem, links para outros sites (Instagram) não abrem
+  e a linha do tempo não mostra os filtros "Mostrar" (tudo sempre ativo).
 
 ## Formato de um marco (`site/data/marcos.json`)
 
