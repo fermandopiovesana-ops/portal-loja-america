@@ -313,6 +313,48 @@ html.kiosk.totem{--base:16px} /* versão do totem: mesmo tamanho de letra do sit
 /* Navegadores antigos (totem) sem aspect-ratio: o espaçador .ar dá a altura de cada página do manuscrito */
 .ar{display:none}
 @supports not (aspect-ratio:1/1){.ar{display:block}.pg-frame img,.zpage img{position:absolute;top:0;left:0}.hj-foto{height:0;padding-bottom:50%}.hj-foto img{position:absolute;top:0;left:0}}
+/* Navegadores antigos (totem) sem "gap" em flexbox: margens equivalentes (classe no-fgap posta pelo script) */
+html.no-fgap .stats>*:not(:last-child){margin-right:28px}
+html.no-fgap .stats>*{margin-bottom:8px}
+html.no-fgap .hero .wrap.tools>*:not(:last-child){margin-right:8px}
+html.no-fgap .hero .wrap.tools>*{margin-bottom:8px}
+html.no-fgap .nav .wrap>*:not(:last-child){margin-right:4px}
+html.no-fgap .ruler .wrap>*:not(:last-child){margin-right:2px}
+html.no-fgap .filters>*:not(:last-child){margin-right:14px}
+html.no-fgap .filters>*{margin-bottom:6px}
+html.no-fgap .chip-t>*{margin-right:6px}
+html.no-fgap .yr-ctx>*:not(:last-child){margin-bottom:8px}
+html.no-fgap .yr-loja>*:not(:last-child){margin-bottom:10px}
+html.no-fgap .meta-line>*:not(:last-child){margin-right:6px}
+html.no-fgap .meta-line>*{margin-bottom:6px}
+html.no-fgap .pill>*{margin-right:6px}
+html.no-fgap .links>*:not(:last-child){margin-right:6px}
+html.no-fgap .links>*{margin-bottom:6px}
+html.no-fgap .atas-btn>*:not(:last-child){margin-right:8px}
+html.no-fgap .alist>*:not(:last-child){margin-bottom:2px}
+html.no-fgap .arow .dt>*:not(:last-child){margin-right:6px}
+html.no-fgap .search>*:not(:last-child){margin-right:8px}
+html.no-fgap .search>*{margin-bottom:8px}
+html.no-fgap .res>*:not(:last-child){margin-bottom:6px}
+html.no-fgap .sheet header>*:not(:last-child){margin-right:12px}
+html.no-fgap .vtx>*:not(:last-child){margin-bottom:2px}
+html.no-fgap .vmand>*:not(:last-child){margin-bottom:6px}
+html.no-fgap .navrow>*:not(:last-child){margin-right:8px}
+html.no-fgap .modes>*:not(:last-child){margin-right:2px}
+html.no-fgap .modes>*{margin-bottom:2px}
+html.no-fgap .zbar>*:not(:last-child){margin-right:8px}
+html.no-fgap .alem>*:not(:last-child){margin-bottom:14px}
+html.no-fgap .fotos>*:not(:last-child){margin-right:8px}
+html.no-fgap .lbx-img>*:not(:last-child){margin-right:8px}
+html.no-fgap .feed-years>*:not(:last-child){margin-right:6px}
+html.no-fgap .feed-years>*{margin-bottom:6px}
+html.no-fgap .post .links>*:not(:last-child){margin-right:6px}
+html.no-fgap .post .links>*{margin-bottom:6px}
+html.no-fgap footer .wrap>*:not(:last-child){margin-right:8px}
+html.no-fgap footer .wrap>*{margin-bottom:8px}
+html.no-fgap .yr-n>*:not(:last-child){margin-right:12px}
+html.no-fgap .hj-acts>*:not(:last-child){margin-right:8px}
+html.no-fgap .hj-acts>*{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -1070,6 +1112,8 @@ function route(force){
 window.addEventListener('hashchange',()=>{if(S.atas.length)route()});
 
 /* ---------- Modo totem ---------- */
+/* Navegadores antigos (totem): detecta falta de "gap" em flexbox e liga as margens equivalentes */
+(function(){var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';d.appendChild(document.createElement('div'));d.appendChild(document.createElement('div'));document.documentElement.appendChild(d);var ok=d.scrollHeight===1;d.parentNode.removeChild(d);if(!ok)document.documentElement.classList.add('no-fgap')})();
 let idle;const KIOSK_IDLE=180000;
 const TOTEM=new URLSearchParams(location.search).has('totem');
 function setKiosk(on){
