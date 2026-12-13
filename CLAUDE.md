@@ -17,8 +17,10 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   Ordem dos acontecimentos: convites primeiro; depois `hojePeso()` (tema do marco/assunto da ata, Ilustres citados, foto,
   aniversário redondo; atas de rotina pesam menos) — o de maior peso é a capa. O card diário é só a história (padrão; `--com-avisos` inclui os convites).
   Dia sem acontecimento: `python3 tools/semana_whatsapp.py [AAAA-MM-DD] [--saida x.jpg]` gera o card "A semana na história"
-  (segunda a domingo, sem os dias que já tiveram card diário em `site/hoje/`; só os mais relevantes pelo `hojePeso()`,
-  até 4 e no máximo 3 por dia; `--todos` inclui todos os dias) e imprime o JSON. Com `--publicar` grava
+  (segunda a domingo, sem os fatos que o card diário do dia já tinha — meta `hoje:alvos` da página `site/hoje/AAAA-MM-DD.html`,
+  gravada pelo `hoje_whatsapp.py`; fatos que entraram no portal depois do card diário entram na semana; card diário sem a meta tira o dia inteiro —, sem os fatos já enviados em cards "A semana"
+  anteriores da mesma semana — lidos da meta `semana:alvos` de `site/hoje/semana-AAAA-MM-DD.html`; se não sobrar nada, `tem: false`; só os mais relevantes pelo `hojePeso()`,
+  até 4 e no máximo 3 por dia; `--todos` inclui todos os dias; `--incluir ano-AAAA:mc-<id>` força um fato como item secundário) e imprime o JSON. Com `--publicar` grava
   `site/hoje/semana-AAAA-MM-DD.jpg` e a página `.html` com o botão Compartilhar no WhatsApp (guarda 7 dias).
   Envio diário (duas tarefas): e-mail com o card às 7h (nuvem) e WhatsApp Web no Chrome do Ir∴ Fernando às 7h05 (botão
   "Copiar a imagem" da página do card + Ctrl+V na conversa).

@@ -2,12 +2,14 @@
 
 Abre o portal localmente, usa as mesmas regras do pop-up (hojeItens/hojePeso) para cada dia da semana
 (segunda a domingo) e escolhe só os acontecimentos mais relevantes (padrão: 4; no máximo 3 por dia), deixando de fora os dias que já tiveram
-card diário publicado (site/hoje/AAAA-MM-DD.jpg; --todos inclui todos).
+card diário publicado (site/hoje/AAAA-MM-DD.jpg) e os fatos já enviados em cards "A semana" anteriores da
+mesma semana (meta semana:alvos de site/hoje/semana-AAAA-MM-DD.html); --todos inclui todos.
 Monta um cartão no estilo do pop-up, com arte alusiva (foto do marco principal ou emblema pelo tema e as datas
 da semana), fotografa em 1080 px e grava um JPG (não vai para site/, não é publicado).
 Imprime um JSON com os textos. Semana sem nenhum acontecimento: {"tem": false}.
 
-Uso: python3 tools/semana_whatsapp.py [AAAA-MM-DD] [--saida arquivo.jpg] [--max N] [--todos] [--publicar]
+Uso: python3 tools/semana_whatsapp.py [AAAA-MM-DD] [--saida arquivo.jpg] [--max N] [--todos] [--publicar] [--incluir ALVO ...]
+     --incluir ano-AAAA:mc-<id> (ou :at-<i>) põe esse fato como item secundário, mesmo em dia já enviado
      --publicar grava site/hoje/semana-AAAA-MM-DD.jpg e .html (página com Compartilhar no WhatsApp; guarda 7 dias)
      (data padrão: hoje em São Paulo; saída padrão: <tmp>/semana-AAAA-MM-DD.jpg)
 """
@@ -22,14 +24,20 @@ MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'a
          'novembro', 'dezembro']
 SEMANA = ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo']
 
-JS_COLETA = '''([dias, maxN]) => {
-  const out=[];
+JS_COLETA = '''([dias, maxN, ja, forca, diasTodos]) => {
+  const out=[], jaS=new Set(ja||[]), fS=new Set(forca||[]);
   for(const [dd,mm,ds] of dias){
-    hojeItens(dd,mm,[]).forEach(o=>{if(o.k!=='v')out.push({o,dd,mm,ds,peso:-o.s})});
+    hojeItens(dd,mm,[]).forEach(o=>{if(o.k==='v')return;
+      const alvo=o.k==='m'?`ano-${o.ano}:mc-${o.m.id}`:`ano-${o.ano}:at-${o.a.i}`;
+      if(!jaS.has(alvo)&&!fS.has(alvo))out.push({o,dd,mm,ds,peso:-o.s})});
   }
   const total=out.length, nd=new Set(out.map(x=>x.dd+'/'+x.mm)).size;
   const porPeso=[...out].sort((a,b)=>b.peso-a.peso||a.o.ano-b.o.ano), esc_=[], cont={};
   for(const x of porPeso){const k=x.dd+'/'+x.mm;if((cont[k]||0)>=3)continue;cont[k]=(cont[k]||0)+1;esc_.push(x);if(esc_.length>=maxN)break}
+  /* --incluir: fatos escolhidos à mão entram como itens secundários, mesmo em dia com card diário */
+  for(const [dd,mm,ds] of (diasTodos||[]))hojeItens(dd,mm,[]).forEach(o=>{if(o.k==='v')return;
+    const alvo=o.k==='m'?`ano-${o.ano}:mc-${o.m.id}`:`ano-${o.ano}:at-${o.a.i}`;
+    if(fS.has(alvo)&&!esc_.some(x=>x.o===o||(x.dd===dd&&x.mm===mm&&x.o.ano===o.ano&&(x.o.m||x.o.a)===(o.m||o.a))))esc_.push({o,dd,mm,ds,peso:-o.s})});
   const capa=esc_[0], capaX=capa;
   const um=x=>{const o=x.o;return o.k==='m'
     ?{k:'m',dd:x.dd,mm:x.mm,ds:x.ds,ano:o.ano,peso:x.peso,t:o.m.titulo,x:hojeBreve(o.m.texto,x===capaX?320:220),alvo:`ano-${o.ano}:mc-${o.m.id}`}
@@ -45,7 +53,9 @@ def main():
     args = [a for a in args if a != '--todos']
     if '--publicar' in args:
         args.remove('--publicar'); args.append('--publicar')
-    saida, max_n = None, 4
+    saida, max_n, forca = None, 4, []
+    while '--incluir' in args:
+        i = args.index('--incluir'); forca.append(args[i + 1]); del args[i:i + 2]
     if '--saida' in args:
         i = args.index('--saida'); saida = args[i + 1]; del args[i:i + 2]
     if '--max' in args:
@@ -55,10 +65,27 @@ def main():
     dias = [seg + dt.timedelta(days=i) for i in range(7)]
     iso = hoje.isoformat()
     # dias que já tiveram card diário publicado (site/hoje/AAAA-MM-DD.jpg) ficam de fora: seus fatos já foram enviados
-    pulados = [d for d in dias if d != hoje and os.path.exists(os.path.join(SITE, 'hoje', f'{d.isoformat()}.jpg'))]
-    if todos:
-        pulados = []
+    # (a página do card diário guarda na meta hoje:alvos os fatos que o dia tinha; só esses ficam de fora e o dia
+    #  continua na consulta, para pegar fatos que entraram no portal depois do card; card antigo sem a meta: dia inteiro fora)
+    ja, cards_antes, pulados = [], [], []
+    for d in dias:
+        if todos or d == hoje or not os.path.exists(os.path.join(SITE, 'hoje', f'{d.isoformat()}.jpg')):
+            continue
+        arq = os.path.join(SITE, 'hoje', f'{d.isoformat()}.html')
+        m = os.path.exists(arq) and re.search(r'<meta name="hoje:alvos" content="([^"]*)"', open(arq, encoding='utf-8').read())
+        if m:
+            ja += [a for a in m[1].split(',') if a]
+        else:
+            pulados.append(d)
     consulta = [d for d in dias if d not in pulados]
+    # fatos já enviados em cards "A semana" anteriores desta mesma semana também ficam de fora (não repetir)
+    if not todos:
+        for d in dias:
+            arq = os.path.join(SITE, 'hoje', f'semana-{d.isoformat()}.html')
+            if d < hoje and os.path.exists(arq):
+                m = re.search(r'<meta name="semana:alvos" content="([^"]*)"', open(arq, encoding='utf-8').read())
+                if m:
+                    ja += [a for a in m[1].split(',') if a]; cards_antes.append(f'{d:%d/%m}')
     publicar = '--publicar' in args
     if publicar:  # grava em site/hoje/ (publicado pelo Cloudflare) junto com a página de compartilhar
         saida = os.path.join(SITE, 'hoje', f'semana-{iso}.jpg'); os.makedirs(os.path.dirname(saida), exist_ok=True)
@@ -78,10 +105,10 @@ def main():
         pg.clock.set_fixed_time(dt.datetime(hoje.year, hoje.month, hoje.day, 7, 0, tzinfo=ZoneInfo('America/Sao_Paulo')))
         pg.goto(f'http://127.0.0.1:{porta}/?hoje=0', wait_until='networkidle')
         pg.wait_for_function('() => typeof S!=="undefined" && S.marcos && S.marcos.length && S.atas && S.atas.length', timeout=15000)
-        info = pg.evaluate(JS_COLETA, [[[d.day, d.month, SEMANA[d.weekday()]] for d in consulta], max_n])
+        info = pg.evaluate(JS_COLETA, [[[d.day, d.month, SEMANA[d.weekday()]] for d in consulta], max_n, ja, forca, [[d.day, d.month, SEMANA[d.weekday()]] for d in dias]])
         if not info['capa']:
             b.close(); srv.shutdown()
-            print(json.dumps({'tem': False, 'data': iso}, ensure_ascii=False)); return
+            print(json.dumps({'tem': False, 'data': iso, 'ja_enviados': len(ja)}, ensure_ascii=False)); return
 
         ini, fim = dias[0], dias[-1]
         faixa = (f'{ini.day} a {fim.day} de {MESES[fim.month - 1]}' if ini.month == fim.month
@@ -164,7 +191,8 @@ def main():
         'total': info['total'], 'dias_com': info['nd'],
         'capa': {**capa, 'quando': dl(capa)},
         'itens': [{**x, 'quando': dl(x)} for x in info['itens']],
-        'pulados': [f'{d:%d/%m}' for d in pulados], 'portal': PORTAL,
+        'pulados': [f'{d:%d/%m}' for d in pulados], 'cards_anteriores': cards_antes, 'ja_enviados': len(ja),
+        'portal': PORTAL,
     }, ensure_ascii=False, indent=1))
 
 
@@ -186,6 +214,7 @@ def pagina(iso, faixa, capa, itens, dl):
 <meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{img}">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:url" content="{PORTAL}/hoje/semana-{iso}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="semana:alvos" content="{e(','.join([capa['alvo']] + [x['alvo'] for x in outros]))}">
 <style>:root{{--bg:#F4F1EA;--ink:#14213D;--gold:#B8913A;--navy:#16305A}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#0B1A31;--ink:#F5EFDD}}}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}}

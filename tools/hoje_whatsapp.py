@@ -116,7 +116,7 @@ def main():
         partes.append(x)
     outros = '; '.join(partes) + (f"; e mais {len(resto) - len(partes)} no portal" if len(resto) > len(partes) else '')
     iso = dia.isoformat()
-    pagina(iso, dd, mm, limpo(titulo, 120), limpo(quando, 80), limpo(texto, 360))
+    pagina(iso, dd, mm, limpo(titulo, 120), limpo(quando, 80), limpo(texto, 360), [o['alvo'] for o in info if o.get('alvo')])
     out = {
         'tem': True, 'data': iso,
         'imagem': f"{PORTAL}/hoje/{iso}.jpg", 'arquivo': os.path.relpath(jpg, RAIZ),
@@ -130,7 +130,7 @@ def main():
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
-def pagina(iso, dd, mm, titulo, quando, texto):
+def pagina(iso, dd, mm, titulo, quando, texto, alvos=()):
     """Página do cartão do dia: mostra a imagem, com prévia (og:image) e botão de compartilhar imagem + texto."""
     from html import escape as e
     img, portal = f'{PORTAL}/hoje/{iso}.jpg', f'{PORTAL}/?hoje={dd:02d}-{mm:02d}'
@@ -142,6 +142,7 @@ def pagina(iso, dd, mm, titulo, quando, texto):
 <meta property="og:description" content="{e(quando)}. {e(texto)}"><meta property="og:image" content="{img}">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:url" content="{PORTAL}/hoje/{iso}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="hoje:alvos" content="{e(','.join(alvos))}">
 <style>:root{{--bg:#F4F1EA;--ink:#14213D;--gold:#B8913A;--navy:#16305A}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#0B1A31;--ink:#F5EFDD}}}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}}
