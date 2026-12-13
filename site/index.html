@@ -32,7 +32,7 @@ html.kiosk{--base:20px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--base);line-height:1.5;margin:0}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--navy)}
+body::before{content:"";position:fixed;top:0;right:0;bottom:auto;left:0;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--navy)}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;font-weight:600}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -146,7 +146,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .sede .f{font-size:.8em;color:var(--muted)}
 
 /* Leitor de ata */
-.reader{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(6,12,24,.55)}
+.reader{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(6,12,24,.55)}
 .sheet{background:var(--surface);color:var(--ink);width:min(860px,100%);max-height:92vh;overflow:auto;border-radius:14px 14px 0 0;padding:22px max(18px,env(safe-area-inset-left,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-right,0px))}
 .sheet header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .sheet h2{font-size:1.9em;line-height:1.1}
@@ -188,13 +188,13 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 /* Marca d’água nos fac-símiles (selo da Loja), por cima da imagem, sem bloquear a leitura */
 .pg-frame,.zpage{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pg-frame img,.zpage img{-webkit-user-drag:none;pointer-events:none}
-.pg-frame::after,.zpage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(marca-v2.webp) 0 0/400px 400px repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg-frame::after,.zpage::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:1;pointer-events:none;background:url(marca-v2.webp) 0 0/400px 400px repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* Mesma marca d’água sob o texto da transcrição (fundo, rola junto com o texto) */
 .tx{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:url(marca-v2.webp) 0 0/400px 400px repeat local;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pg figcaption{font-size:.78em;color:var(--muted);margin-top:4px}
 .pg-miss div{border:1px dashed var(--line);border-radius:6px;padding:28px;text-align:center;color:var(--muted)}
 .pg-note{font-size:.78em;color:var(--muted)}
-.zoom{position:fixed;inset:0;z-index:60;background:#0A0F1A;display:flex;flex-direction:column;color:#E9E5D8}
+.zoom{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:60;background:#0A0F1A;display:flex;flex-direction:column;color:#E9E5D8}
 .zbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));font-weight:600}
 .zbar button{background:#1D355F;border:0;color:#fff;border-radius:999px;width:42px;height:42px;font-size:1.2em;margin-left:6px}
 .zscroll{flex:1;overflow:auto;padding:0 max(10px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
@@ -220,7 +220,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .irmaos h4{margin:0 0 4px;font-size:.82em;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .irmaos ul{margin:0;padding-left:18px;font-size:.9em}
 .irmaos li{margin:2px 0}
-.lbx{position:fixed;inset:0;z-index:70;background:#0A0F1A;display:flex;flex-direction:column;color:#EDE8DA}
+.lbx{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:70;background:#0A0F1A;display:flex;flex-direction:column;color:#EDE8DA}
 .lbx-top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:.9em}
 .lbx-x{background:none;border:1px solid #556;color:inherit;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer}
 .lbx-img{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:0;padding:0 8px}
@@ -264,7 +264,7 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px)}to{transform:none}}}
 
 /* Pop-up "Hoje na história da América" */
-.hj{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(6,12,24,.62);animation:hjIn .25s ease-out}
+.hj{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(6,12,24,.62);animation:hjIn .25s ease-out}
 .hj-box{position:relative;background:var(--surface);color:var(--ink);width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.45);border:1px solid var(--gold)}
 .hj-art{display:block;background:#0B1A31;line-height:0}
 .hj-svg{display:block;width:100%;height:auto}
@@ -273,7 +273,7 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
 .hj-conv img{display:block;max-width:100%;max-height:min(56vh,560px);width:auto;height:auto}
 .hj-foto{position:relative;aspect-ratio:2/1;overflow:hidden}
 .hj-foto img{width:100%;height:100%;object-fit:cover}
-.hj-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,26,49,.85) 0,rgba(11,26,49,0) 55%);pointer-events:none}
+.hj-foto::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:linear-gradient(90deg,rgba(11,26,49,.85) 0,rgba(11,26,49,0) 55%);pointer-events:none}
 .hj-badge{position:absolute;left:20px;top:50%;transform:translateY(-50%);z-index:1;display:flex;flex-direction:column;align-items:center;line-height:1;color:#F5EFDD;border:1px solid #D8B45C;border-radius:8px;padding:12px 16px;background:rgba(11,26,49,.55)}
 .hj-badge b{font-family:var(--f-display);font-size:3.6em;font-weight:700}
 .hj-badge span{font-size:.78em;letter-spacing:.2em;text-transform:uppercase;color:#D8B45C;font-weight:700;margin-top:4px}
