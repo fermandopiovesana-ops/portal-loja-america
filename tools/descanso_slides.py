@@ -32,6 +32,13 @@ RETRATOS = [  # fotos verticais que viram quadro 16:9: (arquivo em site/fotos, n
     ('1911-carta-rui-barbosa-priminho.webp', 'carta-rui', True),
     ('2025-casamento-livro.webp', 'livro-da-lei', True),
 ]
+ILUSTRES = [  # ids de site/data/ilustres.json com retrato (recriação artística); o quadro leva só o retrato
+    'luiz-gama', 'rui-barbosa', 'americo-de-campos', 'antonio-carlos-ribeiro-de-andrada', 'antonio-bento',
+    'americo-brasiliense', 'antonio-da-silva-jardim', 'amadeu-amaral', 'pedro-de-toledo', 'francisco-rangel-pestana',
+    'joaquim-nabuco', 'bernardino-de-campos', 'luiz-piza', 'martim-francisco', 'salvador-de-mendonca',
+    'ubaldino-do-amaral', 'cyro-werneck-de-souza-e-silva', 'martinico-prado', 'jose-luiz-flaquer', 'julio-cesar-ribeiro',
+    'antonio-francisco-de-paula-souza', 'antonio-prado', 'prudente-de-morais', 'jose-gomes-pinheiro-machado',
+]
 GOB = re.compile(r'(?i)(Gr[\.∴:·]*\s*Or|Grande\s+Oriente|G\.?\s?O\.?\s?B\b|Oriente\s+do\s+Bra|Lavradio|Benedictinos|'
                  r'Gr[\.∴]*\s*Mest|Gr[aã]o[\s-]*Mestr)')
 
@@ -157,6 +164,21 @@ def main():
             can.alpha_composite(pic, (x, y))
         salva(can, nome)
         leg[nome] = l
+    il = {x['id']: x for x in json.load(open(f'{B}/data/ilustres.json', encoding='utf-8'))}
+    for k in ILUSTRES:
+        r = Image.open(f"{B}/{il[k]['retrato']}").convert('RGB')
+        if r.width > 700:  # retratos com plaqueta de nome embaixo: o nome vai no texto do descanso
+            r = r.crop((0, 0, r.width, int(r.height * .905)))
+        can = mesa_fundo()
+        pic = r.resize((round(r.width * 940 / r.height), 940), Image.LANCZOS)
+        pic = ImageOps.expand(pic, border=6, fill='#C9A24A').convert('RGBA')
+        sh = Image.new('RGBA', pic.size, (0, 0, 0, 170)).filter(ImageFilter.GaussianBlur(4))
+        x, y = W - pic.width - 170, (H - pic.height) // 2
+        sombra = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        sombra.alpha_composite(sh, (x + 18, y + 22))
+        can.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(16)))
+        can.alpha_composite(pic, (x, y))
+        salva(can, f'ilustre-{k}')
     for f, nome, papel in RETRATOS:
         quadro(Image.open(f'{B}/fotos/{f}'), nome, 650, topo=50, angulo=1.5, papel=papel)
     json.dump(leg, open(f'{OUT}/legendas.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -39,6 +39,8 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   Descanso de tela do totem: `site/descanso.html` (Fully › Screensaver Wallpaper URL), fotos de `site/fotos/` em transição lenta,
   alternadas com atas manuscritas (folha única ou "mesas" de atas empilhadas, com marca d’água) geradas por
   `tools/descanso_slides.py` em `site/fotos/descanso/`. Nada no descanso pode mencionar o GOB (o script confere as atas).
+  Irmãos ilustres no descanso: retrato (recriação artística, sem a plaqueta) + cartão com rótulo, nome e resumo da mini-bio
+  (campo `c` em `FOTOS` de `site/descanso.html`; 14 s na tela); a lista dos retratos fica em `ILUSTRES` no script.
   Vídeos nunca tocam sozinhos (só após toque do visitante); no totem, links para outros sites (Instagram) não abrem
   e a linha do tempo não mostra os filtros "Mostrar" (tudo sempre ativo).
 

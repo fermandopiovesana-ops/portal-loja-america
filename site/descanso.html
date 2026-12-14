@@ -32,6 +32,11 @@ h1 em{color:#D8B45C;font-style:italic;font-weight:500}
 .toque span{margin-right:1.2vh}
 @-webkit-keyframes pulso{0%,100%{-webkit-transform:scale(1);opacity:.85}50%{-webkit-transform:scale(1.05);opacity:1}}
 @keyframes pulso{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.05);opacity:1}}
+.cartao{position:absolute;left:6vw;top:8vh;width:44vw;color:#F4EFE2;opacity:0;-webkit-transition:opacity 1.2s ease;transition:opacity 1.2s ease}
+.cartao.on{opacity:1}
+.cartao .rot{font-size:1.9vh;letter-spacing:.18em;text-transform:uppercase;color:#D8B45C;font-weight:600;margin:0 0 1vh}
+.cartao h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:6.4vh;line-height:1.05;margin:0 0 1.6vh;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.cartao p{font-size:2.6vh;line-height:1.45;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .legenda{position:absolute;right:3vw;bottom:3vh;font-size:1.7vh;color:rgba(244,239,226,.75);text-align:right;max-width:40vw;
   text-shadow:0 1px 6px rgba(0,0,0,.8)}
 </style>
@@ -39,6 +44,7 @@ h1 em{color:#D8B45C;font-style:italic;font-weight:500}
 <body>
 <div id="slides"></div>
 <div class="veu"></div>
+<div class="cartao" id="cartao"><p class="rot" id="c-rot"></p><h2 id="c-nome"></h2><p id="c-txt"></p></div>
 <div class="legenda" id="legenda"></div>
 <div class="texto">
   <img class="selo" src="logo.png" alt="Selo da Loja América">
@@ -48,32 +54,60 @@ h1 em{color:#D8B45C;font-style:italic;font-weight:500}
 </div>
 <script>
 var FOTOS=[
-  ["fotos/2018-estandarte-antigo.webp", "O antigo estandarte bordado da Loja, relíquia exposta na sede"],
-  ["fotos/descanso/ata-1.webp", "Ata de 26/08/1874 · Luiz Gama é eleito Venerável da Loja América"],
-  ["fotos/2025-templo.webp", "O Templo Julio Chagas do Nascimento na sessão dos 157 anos"],
-  ["fotos/descanso/mesa-gama.webp", "Atas de 1875 a 1881 · A Loja sob o veneralato de Luiz Gama"],
-  ["fotos/2018-altar.webp", "O Livro da Lei, o Esquadro e o Compasso sobre o altar"],
-  ["fotos/descanso/ata-4.webp", "Ata de 23/09/1874 · A Loja contribui para a libertação de uma escravizada"],
-  ["fotos/2018-painel-centro.webp", "O emblema da Loja cercado por marcos de São Paulo"],
-  ["fotos/descanso/ata-295.webp", "Ata de 30/09/1887 · Meses antes da Abolição, a Loja se declara abolicionista"],
-  ["fotos/2019-camara-plenario-mesa.webp", "A Loja homenageada no Salão Nobre da Câmara Municipal de São Paulo, 2019"],
-  ["fotos/descanso/mesa-republica.webp", "Atas de 1888 e 1889 · Américo de Campos e a passagem para a República"],
-  ["fotos/2025-oriente.webp", "O Oriente durante a sessão solene dos 157 anos"],
-  ["fotos/descanso/carta-rui.webp", "Carta de Rui Barbosa, iniciado na Loja América, a um jovem primo, 1911"],
-  ["fotos/descanso/mesa-memoria.webp", "Atas de 1919 a 1924 · A Loja evoca Rui Barbosa, a Convenção de Itu e Lopes Trovão"],
-  ["fotos/2018-estandarte.webp", "O estandarte da Loja no Templo"],
-  ["fotos/descanso/ata-831.webp", "Ata de 07/03/1923 · A Loja lamenta a morte de Rui Barbosa, iniciado na América"],
-  ["fotos/descanso/livro-da-lei.webp", "O Livro da Lei com o Esquadro e o Compasso"],
-  ["fotos/descanso/mesa-seculo.webp", "Atas de 1931 a 1964 · Manifesto, democracia e o caminho para o centenário"]
+  {"f": "fotos/2018-estandarte-antigo.webp", "l": "O antigo estandarte bordado da Loja, relíquia exposta na sede"},
+  {"f": "fotos/descanso/ilustre-luiz-gama.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Venerável da Loja · 1874–1881", "Luiz Gama", "Vendido como escravo na infância, conquistou a liberdade e tornou-se poeta, jornalista e rábula, libertando nos tribunais mais de quinhentas pessoas. Foi Venerável da América em sete gestões, de 1874 a 1881."]},
+  {"f": "fotos/descanso/ata-1.webp", "l": "Ata de 26/08/1874 · Luiz Gama é eleito Venerável da Loja América"},
+  {"f": "fotos/descanso/ilustre-rui-barbosa.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre · 1849–1923", "Rui Barbosa", "Jurista, ministro da Fazenda e senador, a “Águia de Haia” foi iniciado na Loja América em 1869, quando estudante de Direito em São Paulo. A Loja o declarou benemérito em 1922."]},
+  {"f": "fotos/2025-templo.webp", "l": "O Templo Julio Chagas do Nascimento na sessão dos 157 anos"},
+  {"f": "fotos/descanso/ilustre-americo-de-campos.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Venerável da Loja · 1889–1890", "Américo de Campos", "Jornalista, cofundador de A Província de São Paulo, hoje O Estado de S. Paulo. Republicano e abolicionista, foi por anos Orador sob Luiz Gama e, como Venerável, propôs em 1889 a adesão da Loja à República."]},
+  {"f": "fotos/descanso/mesa-gama.webp", "l": "Atas de 1875 a 1881 · A Loja sob o veneralato de Luiz Gama"},
+  {"f": "fotos/descanso/ilustre-antonio-carlos-ribeiro-de-andrada.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Primeiro Venerável · 1868–1870", "Antônio Carlos Ribeiro de Andrada", "Lente da Faculdade de Direito de São Paulo e deputado, foi o primeiro Venerável da Loja, segundo a placa da galeria. Recebeu depois o título de Venerável Honorário vitalício."]},
+  {"f": "fotos/2018-altar.webp", "l": "O Livro da Lei, o Esquadro e o Compasso sobre o altar"},
+  {"f": "fotos/descanso/ilustre-antonio-bento.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre", "Antônio Bento", "Abolicionista, liderou os Caifazes, que protegiam os escravizados em fuga, e foi grande aliado de Luiz Gama. Em seu enterro, em 1898, a Loja depositou uma coroa com a dedicatória “Gratidão da Loja América”."]},
+  {"f": "fotos/descanso/ata-4.webp", "l": "Ata de 23/09/1874 · A Loja contribui para a libertação de uma escravizada"},
+  {"f": "fotos/descanso/ilustre-americo-brasiliense.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Venerável da Loja · 1870–1872", "Américo Brasiliense", "Jurista e propagandista republicano, presidiu o Estado de São Paulo em 1891 e foi ministro do Supremo Tribunal Federal. Foi Venerável da América em 1870–1872 e, a partir de 1874, Venerável de Honra."]},
+  {"f": "fotos/2018-painel-centro.webp", "l": "O emblema da Loja cercado por marcos de São Paulo"},
+  {"f": "fotos/descanso/ilustre-antonio-da-silva-jardim.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre · 1860–1891", "Antônio da Silva Jardim", "Propagandista da República e do abolicionismo, promoveu em 1888 o primeiro comício republicano do país. Iniciado na América em 1881, organizou com Luiz Gama as conferências noturnas da Loja."]},
+  {"f": "fotos/descanso/ata-295.webp", "l": "Ata de 30/09/1887 · Meses antes da Abolição, a Loja se declara abolicionista"},
+  {"f": "fotos/descanso/ilustre-amadeu-amaral.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre · 1875–1929", "Amadeu Amaral", "Poeta, folclorista e membro da Academia Brasileira de Letras, autor de O dialeto caipira. Filiado à América em 1921, escreveu a resenha histórica da Loja para o centenário da Independência."]},
+  {"f": "fotos/2019-camara-plenario-mesa.webp", "l": "A Loja homenageada no Salão Nobre da Câmara Municipal de São Paulo, 2019"},
+  {"f": "fotos/descanso/ilustre-pedro-de-toledo.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre · 1860–1935", "Pedro de Toledo", "Iniciado na América em 1881, aos 22 anos, foi ministro da Agricultura e governador de São Paulo na Revolução Constitucionalista de 1932. A Loja o declarou benemérito em 1922."]},
+  {"f": "fotos/descanso/mesa-republica.webp", "l": "Atas de 1888 e 1889 · Américo de Campos e a passagem para a República"},
+  {"f": "fotos/descanso/ilustre-francisco-rangel-pestana.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre · 1839–1903", "Rangel Pestana", "Jornalista, redator-chefe de A Província de S. Paulo e signatário do Manifesto Republicano de 1870. Membro da América desde 1878, levou ao Governo Provisório a congratulação da Loja pela República."]},
+  {"f": "fotos/2025-oriente.webp", "l": "O Oriente durante a sessão solene dos 157 anos"},
+  {"f": "fotos/descanso/ilustre-joaquim-nabuco.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre · 1849–1910", "Joaquim Nabuco", "Abolicionista, diplomata e fundador da Academia Brasileira de Letras, teve papel central na campanha que levou à Lei Áurea. A Loja o lembra entre seus antigos obreiros e comemorou seu centenário em 1949."]},
+  {"f": "fotos/descanso/carta-rui.webp", "l": "Carta de Rui Barbosa, iniciado na Loja América, a um jovem primo, 1911"},
+  {"f": "fotos/descanso/ilustre-bernardino-de-campos.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre · 1841–1915", "Bernardino de Campos", "Presidente do Estado de São Paulo em dois mandatos, ministro da Fazenda e senador. Membro honorário da América, recebeu da Loja voto de louvor em novembro de 1889, com a República recém-proclamada."]},
+  {"f": "fotos/descanso/mesa-memoria.webp", "l": "Atas de 1919 a 1924 · A Loja evoca Rui Barbosa, a Convenção de Itu e Lopes Trovão"},
+  {"f": "fotos/descanso/ilustre-luiz-piza.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Venerável da Loja · 1914–1915 e 1919", "Luiz Piza", "Advogado, jornalista e deputado republicano, presidiu a Câmara paulista nos anos 1890. Filiado à América em 1890, foi Venerável em 1914–1915 e em 1919, e depois Venerável de Honra."]},
+  {"f": "fotos/2018-estandarte.webp", "l": "O estandarte da Loja no Templo"},
+  {"f": "fotos/descanso/ilustre-martim-francisco.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre", "Martim Francisco Ribeiro de Andrada", "Com a Loja América, liderou a criação do Grande Oriente de São Paulo, de que foi Grão-Mestre. Eleito Venerável em 1920, propôs justiça igual para todos e o estudo da questão social."]},
+  {"f": "fotos/descanso/ata-831.webp", "l": "Ata de 07/03/1923 · A Loja lamenta a morte de Rui Barbosa, iniciado na América"},
+  {"f": "fotos/descanso/ilustre-salvador-de-mendonca.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre · 1841–1913", "Salvador de Mendonça", "Jornalista, diplomata e fundador da Academia Brasileira de Letras, foi um dos redatores do Manifesto Republicano de 1870. Aparece nas atas da América em 1874."]},
+  {"f": "fotos/descanso/livro-da-lei.webp", "l": "O Livro da Lei com o Esquadro e o Compasso"},
+  {"f": "fotos/descanso/ilustre-ubaldino-do-amaral.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre · 1842–1920", "Ubaldino do Amaral", "Abolicionista e republicano, presidiu a comissão que elaborou a Constituição de 1891 e foi ministro do Supremo Tribunal Federal. Foi por anos delegado da Loja, que o cumprimentou pela República em 1889."]},
+  {"f": "fotos/descanso/mesa-seculo.webp", "l": "Atas de 1931 a 1964 · Manifesto, democracia e o caminho para o centenário"},
+  {"f": "fotos/descanso/ilustre-cyro-werneck-de-souza-e-silva.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Venerável da Loja · 1931–1944", "Cyro Werneck de Souza e Silva", "Iniciado na América em 1930, foi Venerável em três períodos entre 1931 e 1944. Sob sua direção, nos anos 1930, a Loja debateu o combate ao fascismo e ao integralismo."]},
+  {"f": "fotos/descanso/ilustre-martinico-prado.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre · 1843–1906", "Martinico Prado", "Cafeicultor e deputado provincial por quatro legislaturas, participou da fundação do Partido Republicano Paulista e defendeu a abolição e a imigração italiana. Consta nas atas da América em 1888."]},
+  {"f": "fotos/descanso/ilustre-jose-luiz-flaquer.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Membro Ilustre", "José Luiz Flaquer", "Obreiro dos primeiros anos da Loja, foi seu Secretário em 1875–1876. Em 1922 foi declarado benemérito, ao lado de Rui Barbosa, Amadeu Amaral, Martim Francisco e Pedro de Toledo."]},
+  {"f": "fotos/descanso/ilustre-julio-cesar-ribeiro.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Personagem Ilustre · 1845–1890", "Júlio César Ribeiro", "Escritor e gramático abolicionista, autor do romance A Carne, propôs em 1888 a bandeira que viria a ser a de São Paulo. É patrono da cadeira 24 da Academia Brasileira de Letras."]},
+  {"f": "fotos/descanso/ilustre-antonio-francisco-de-paula-souza.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Personagem Ilustre · 1843–1917", "Paula Souza", "Engenheiro e político republicano, foi ministro das Relações Exteriores e cofundador e primeiro diretor da Escola Politécnica de São Paulo, hoje parte da USP."]},
+  {"f": "fotos/descanso/ilustre-antonio-prado.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Personagem Ilustre · 1840–1929", "Antônio Prado", "Empresário e político, foi o prefeito mais longevo de São Paulo, de 1899 a 1911, período em que se inaugurou o Teatro Municipal. Como deputado, colaborou na Lei do Ventre Livre."]},
+  {"f": "fotos/descanso/ilustre-prudente-de-morais.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Personagem Ilustre · 1841–1902", "Prudente de Morais", "Primeiro presidente civil do Brasil (1894–1898) e o primeiro eleito por voto direto, presidiu a Assembleia Constituinte de 1890–1891."]},
+  {"f": "fotos/descanso/ilustre-jose-gomes-pinheiro-machado.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Personagem Ilustre · 1851–1915", "Pinheiro Machado", "Senador pelo Rio Grande do Sul desde a Proclamação da República e constituinte de 1890–1891, fundou e presidiu o Partido Republicano Conservador."]}
 ];
-var box=document.getElementById('slides'),leg=document.getElementById('legenda'),els=[],i=0;
-for(var k=0;k<FOTOS.length;k++){var d=document.createElement('div');d.className='slide';d.style.backgroundImage='url('+FOTOS[k][0]+')';box.appendChild(d);els.push(d)}
+var box=document.getElementById('slides'),leg=document.getElementById('legenda'),card=document.getElementById('cartao'),els=[],i=0;
+for(var k=0;k<FOTOS.length;k++){var d=document.createElement('div');d.className='slide';d.style.backgroundImage='url('+FOTOS[k].f+')';box.appendChild(d);els.push(d)}
 function mostra(){
   var j=(i+els.length-1)%els.length;for(var k=0;k<els.length;k++)els[k].className=k===j?'slide prev':'slide';
-  void els[i].offsetWidth;els[i].className='slide on';leg.textContent=FOTOS[i][1];
+  void els[i].offsetWidth;els[i].className='slide on';
+  var F=FOTOS[i];leg.textContent=F.l;
+  if(F.c){document.getElementById('c-rot').textContent=F.c[0];document.getElementById('c-nome').textContent=F.c[1];document.getElementById('c-txt').textContent=F.c[2];card.className='cartao on'}
+  else card.className='cartao';
   i=(i+1)%els.length;
+  setTimeout(mostra,F.c?14000:9000); /* quadros dos Irmãos ilustres ficam mais tempo, para dar tempo de ler */
 }
-mostra();setInterval(mostra,9000);
+mostra();
 </script>
 </body>
 </html>
