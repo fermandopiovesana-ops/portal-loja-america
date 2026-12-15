@@ -24,7 +24,19 @@ MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'a
          'novembro', 'dezembro']
 SEMANA = ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo']
 
+# título da capa quando o fato é uma ata: sem CAIXA ALTA (exceto siglas), sem notas do índice entre colchetes ou
+# parêntese cortado, e sem repetir o ano se ele já está no tipo da ata
+JS_TITULO = '''(tp, ano) => {
+  const siglas=new Set(['GO','GOB','GOSP','FEB','RR','VV','LL']);
+  let s=tp.replace(/\\s*\\[[^\\]]*\\]/g,'').replace(/\\s*\\([^)]*$/,'')
+    .replace(/(^|\\s)([A-ZÀ-Ú])(?=\\s(?:\\d|[A-ZÀ-Ú]{3,}(?![a-zà-ú])))/g,(m,e,l)=>e+l.toLowerCase())
+    .replace(/[A-ZÀ-Ú]{2,}(?![a-zà-ú])/g,w=>siglas.has(w)?w:w==='LOJA'?'Loja':w.toLowerCase()).trim();
+  s=s?s[0].toUpperCase()+s.slice(1):'Sessão';
+  return s.includes(String(ano))?s:s+' de '+ano;
+}'''
+
 JS_COLETA = '''([dias, maxN, ja, forca, diasTodos]) => {
+  const titulo=''' + JS_TITULO + ''';
   const out=[], jaS=new Set(ja||[]), fS=new Set(forca||[]);
   for(const [dd,mm,ds] of dias){
     hojeItens(dd,mm,[]).forEach(o=>{if(o.k==='v')return;
@@ -41,7 +53,7 @@ JS_COLETA = '''([dias, maxN, ja, forca, diasTodos]) => {
   const capa=esc_[0], capaX=capa;
   const um=x=>{const o=x.o;return o.k==='m'
     ?{k:'m',dd:x.dd,mm:x.mm,ds:x.ds,ano:o.ano,peso:x.peso,t:o.m.titulo,x:hojeBreve(o.m.texto,x===capaX?320:220),alvo:`ano-${o.ano}:mc-${o.m.id}`}
-    :{k:'a',dd:x.dd,mm:x.mm,ds:x.ds,ano:o.ano,peso:x.peso,t:x===capaX?tipo(o.a)+' de '+o.ano:hojeBreve(o.a.h,220),x:x===capaX?o.a.h:'',alvo:`ano-${o.ano}:at-${o.a.i}`}};
+    :{k:'a',dd:x.dd,mm:x.mm,ds:x.ds,ano:o.ano,peso:x.peso,t:x===capaX?titulo(tipo(o.a),o.ano):hojeBreve(o.a.h,220),x:x===capaX?o.a.h:'',alvo:`ano-${o.ano}:at-${o.a.i}`}};
   return {total,nd,capa:capa?um(capa):null,capaRaw:capa||null,
     itens:esc_.map(um).sort((a,b)=>(a.mm-b.mm)||(a.dd-b.dd)||(a.ano-b.ano))};
 }'''
@@ -110,6 +122,9 @@ def main():
             b.close(); srv.shutdown()
             print(json.dumps({'tem': False, 'data': iso, 'ja_enviados': len(ja)}, ensure_ascii=False)); return
 
+        # o dia da semana mostrado é o da data do fato (ex.: 20/12/1944 = quarta-feira), não o do ano corrente
+        for x in [info['capa']] + info['itens']:
+            x['ds'] = SEMANA[dt.date(x['ano'], x['mm'], x['dd']).weekday()]
         ini, fim = dias[0], dias[-1]
         faixa = (f'{ini.day} a {fim.day} de {MESES[fim.month - 1]}' if ini.month == fim.month
                  else f'{ini.day} de {MESES[ini.month - 1]} a {fim.day} de {MESES[fim.month - 1]}')
