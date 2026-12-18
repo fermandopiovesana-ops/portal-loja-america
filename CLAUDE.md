@@ -27,6 +27,10 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   (nada de "Econômica", "Ordinária" etc.): título pelo que aconteceu, texto contando o fato e o bloco "No contexto da época"
   ligando o fato ao Brasil/São Paulo daquele momento (base: `contexto.json`, marcos, sedes, Veneráveis; sem inventar).
   Sem texto editorial, o portal monta título pelos assuntos (`tt`) e o contexto pelos eventos do ano ou pela era.
+  **Tarefa diária do card (7h)**: antes de rodar `hoje_whatsapp.py`, veja quais acontecimentos o dia tem (`?hoje=DD-MM`);
+  se a capa for uma ata sem entrada em `hoje_textos.json`, escreva a entrada (PT/EN/ES) a partir do resumo `r`/`h` da ata e dos
+  dados do portal: título que diga o que aconteceu, 2–3 frases de texto e 1–2 frases de contexto histórico; depois gere o card,
+  confira a imagem e faça commit de `hoje_textos.json` junto com `site/hoje/`.
   Envio diário (duas tarefas): e-mail com o card às 7h (nuvem) e WhatsApp Web no Chrome do Ir∴ Fernando às 7h05 (botão
   "Copiar a imagem" da página do card + Ctrl+V na conversa).
 - `site/data/marcos.json` — marcos da linha do tempo (lista em ordem cronológica).
