@@ -61,10 +61,10 @@ def main():
         except Exception:
             print(json.dumps({'tem': False, 'data': dia.isoformat()}, ensure_ascii=False)); return
         info = pg.evaluate('''() => {
-          const H=S.hoje, br=x=>hojeBreve(x,320), ch=o=>o.k==='v'?o.v.pt.t:o.k==='m'?o.m.titulo:hojeBreve(o.a.h,90);
+          const H=S.hoje, ch=o=>o.k==='v'?o.v.pt.t:o.k==='m'?o.m.titulo:(hojeEd(o).t||hojeBreve(o.a.h,90));
           const um=o=>o.k==='v'?{k:'v',ano:o.ano,t:o.v.pt.t,x:o.v.pt.x,d:o.v.d,h:o.v.h||''}
-            :o.k==='m'?{k:'m',ano:o.ano,t:o.m.titulo,x:br(o.m.texto),alvo:`ano-${o.ano}:mc-${o.m.id}`}
-            :{k:'a',ano:o.ano,t:tipo(o.a)+' de '+o.ano+(o.a.v?' · Venerável '+o.a.v:''),x:o.a.h,alvo:`ano-${o.ano}:at-${o.a.i}`};
+            :o.k==='m'?{k:'m',ano:o.ano,t:hojeTitulo(o),x:hojeTexto(o),ctx:hojeCtx(o),alvo:`ano-${o.ano}:mc-${o.m.id}`}
+            :{k:'a',ano:o.ano,t:hojeTitulo(o),x:hojeTexto(o),ctx:hojeCtx(o),alvo:`ano-${o.ano}:at-${o.a.i}`};
           return H.it.map(o=>({...um(o),c:ch(o)}));
         }''')
         # cartão para imagem: sem botões, sem rolagem, com rodapé do portal
@@ -108,6 +108,7 @@ def main():
         titulo = pri['t']
         quando = f"{dd} de {MESES[mm - 1]} de {pri['ano']}" + (f" (há {anos} {'ano' if anos == 1 else 'anos'})" if anos > 0 else '')
         texto = pri['x']
+    ctx = pri.get('ctx') or ''
     partes = []
     for o in resto:
         x = f"{o['ano']}: {limpo(o['c'], 80)}"
@@ -116,13 +117,13 @@ def main():
         partes.append(x)
     outros = '; '.join(partes) + (f"; e mais {len(resto) - len(partes)} no portal" if len(resto) > len(partes) else '')
     iso = dia.isoformat()
-    pagina(iso, dd, mm, limpo(titulo, 120), limpo(quando, 80), limpo(texto, 360), [o['alvo'] for o in info if o.get('alvo')])
+    pagina(iso, dd, mm, limpo(titulo, 120), limpo(quando, 80), limpo(texto, 360), [o['alvo'] for o in info if o.get('alvo')], limpo(ctx, 320))
     out = {
         'tem': True, 'data': iso,
         'imagem': f"{PORTAL}/hoje/{iso}.jpg", 'arquivo': os.path.relpath(jpg, RAIZ),
         'link': f"{PORTAL}/hoje/{iso}", 'portal': f"{PORTAL}/?hoje={dd:02d}-{mm:02d}",
         'dia': f"{dd} de {MESES[mm - 1]}",
-        'quando': limpo(quando, 80), 'titulo': limpo(titulo, 120), 'texto': limpo(texto, 360),
+        'quando': limpo(quando, 80), 'titulo': limpo(titulo, 120), 'texto': limpo(texto, 360), 'contexto': limpo(ctx, 320),
         'outros': limpo(outros or 'nenhum outro registro', 180),
         'itens': len(info),
         'legenda': limpo(f"Hoje na história da Loja América nº 189 – {titulo}, {quando}. Veja no Portal de Memória: {PORTAL}/hoje/{iso}", 400),
@@ -130,11 +131,11 @@ def main():
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
 
-def pagina(iso, dd, mm, titulo, quando, texto, alvos=()):
+def pagina(iso, dd, mm, titulo, quando, texto, alvos=(), ctx=''):
     """Página do cartão do dia: mostra a imagem, com prévia (og:image) e botão de compartilhar imagem + texto."""
     from html import escape as e
     img, portal = f'{PORTAL}/hoje/{iso}.jpg', f'{PORTAL}/?hoje={dd:02d}-{mm:02d}'
-    msg = f'*Hoje na história da Loja América nº 189*\n\n*{titulo}*\n{quando}\n\n{texto}\n\n{portal}'
+    msg = f'*Hoje na história da Loja América nº 189*\n\n*{titulo}*\n{quando}\n\n{texto}' + (f'\n\n_No contexto da época:_ {ctx}' if ctx else '') + f'\n\n{portal}'
     html = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Hoje na história da América – {e(titulo)}</title>

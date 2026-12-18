@@ -22,6 +22,11 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   anteriores da mesma semana — lidos da meta `semana:alvos` de `site/hoje/semana-AAAA-MM-DD.html`; se não sobrar nada, `tem: false`; só os mais relevantes pelo `hojePeso()`,
   até 4 e no máximo 3 por dia; `--todos` inclui todos os dias; `--incluir ano-AAAA:mc-<id>` força um fato como item secundário) e imprime o JSON. Com `--publicar` grava
   `site/hoje/semana-AAAA-MM-DD.jpg` e a página `.html` com o botão Compartilhar no WhatsApp (guarda 7 dias).
+  Textos do pop-up e do card: `site/data/hoje_textos.json` (chave `at-<i>` da ata ou `mc-<id>` do marco; `pt`/`en`/`es` com
+  `t` título, `x` texto e `ctx` contexto histórico) prevalece sobre o automático. Ata nunca é apresentada pelo tipo de sessão
+  (nada de "Econômica", "Ordinária" etc.): título pelo que aconteceu, texto contando o fato e o bloco "No contexto da época"
+  ligando o fato ao Brasil/São Paulo daquele momento (base: `contexto.json`, marcos, sedes, Veneráveis; sem inventar).
+  Sem texto editorial, o portal monta título pelos assuntos (`tt`) e o contexto pelos eventos do ano ou pela era.
   Envio diário (duas tarefas): e-mail com o card às 7h (nuvem) e WhatsApp Web no Chrome do Ir∴ Fernando às 7h05 (botão
   "Copiar a imagem" da página do card + Ctrl+V na conversa).
 - `site/data/marcos.json` — marcos da linha do tempo (lista em ordem cronológica).

@@ -53,7 +53,7 @@ JS_COLETA = '''([dias, maxN, ja, forca, diasTodos]) => {
   const capa=esc_[0], capaX=capa;
   const um=x=>{const o=x.o;return o.k==='m'
     ?{k:'m',dd:x.dd,mm:x.mm,ds:x.ds,ano:o.ano,peso:x.peso,t:o.m.titulo,x:hojeBreve(o.m.texto,x===capaX?320:220),alvo:`ano-${o.ano}:mc-${o.m.id}`}
-    :{k:'a',dd:x.dd,mm:x.mm,ds:x.ds,ano:o.ano,peso:x.peso,t:x===capaX?titulo(tipo(o.a),o.ano):hojeBreve(o.a.h,220),x:x===capaX?o.a.h:'',alvo:`ano-${o.ano}:at-${o.a.i}`}};
+    :{k:'a',dd:x.dd,mm:x.mm,ds:x.ds,ano:o.ano,peso:x.peso,t:x===capaX?hojeTitulo(o):(hojeEd(o).t||hojeBreve(o.a.h,220)),x:x===capaX?hojeTexto(o):'',alvo:`ano-${o.ano}:at-${o.a.i}`}};
   return {total,nd,capa:capa?um(capa):null,capaRaw:capa||null,
     itens:esc_.map(um).sort((a,b)=>(a.mm-b.mm)||(a.dd-b.dd)||(a.ano-b.ano))};
 }'''
@@ -117,6 +117,7 @@ def main():
         pg.clock.set_fixed_time(dt.datetime(hoje.year, hoje.month, hoje.day, 7, 0, tzinfo=ZoneInfo('America/Sao_Paulo')))
         pg.goto(f'http://127.0.0.1:{porta}/?hoje=0', wait_until='networkidle')
         pg.wait_for_function('() => typeof S!=="undefined" && S.marcos && S.marcos.length && S.atas && S.atas.length', timeout=15000)
+        pg.evaluate("async()=>{if(!S.hjTx)S.hjTx=await getJ('data/hoje_textos.json').catch(()=>({}))}")
         info = pg.evaluate(JS_COLETA, [[[d.day, d.month, SEMANA[d.weekday()]] for d in consulta], max_n, ja, forca, [[d.day, d.month, SEMANA[d.weekday()]] for d in dias]])
         if not info['capa']:
             b.close(); srv.shutdown()
