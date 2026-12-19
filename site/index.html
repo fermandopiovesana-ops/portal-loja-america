@@ -18,7 +18,7 @@
   --f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-text:"Source Serif 4",Georgia,serif;
-  --r:10px; --base:16px;
+  --r:10px; --base:15px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0A1322; --surface:#111D33; --sunk:#16243E; --ink:#E9E5D8; --muted:#A3ABBD; --line:#26365A;
@@ -28,7 +28,7 @@
   --bg:#0A1322; --surface:#111D33; --sunk:#16243E; --ink:#E9E5D8; --muted:#A3ABBD; --line:#26365A;
   --navy:#0B1A31; --navy-2:#1D355F; --gold:#D8B45C; --gold-soft:#3A3120; --on-navy:#F5EFDD;
   --br:#5CB88B; --sp:#E07A86; --mundo:#7FA6DE; --maco:#D8B45C; --c3:#D8B45C; --c2:#7FA6DE; --c1:#7D869A; color-scheme:dark}
-html.kiosk{--base:20px}
+html.kiosk{--base:19px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--base);line-height:1.5;margin:0}
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding-block:28px 22px}
 .hero img{width:112px;height:112px;border-radius:50%;background:#fff;padding:3px}
 .eyebrow{font-size:.78em;letter-spacing:.14em;text-transform:uppercase;color:#D8B45C;font-weight:600}
-.hero h1{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;margin-top:4px}
+.hero h1{font-size:clamp(1.875rem,4.3vw,3.2rem);line-height:1.05;margin-top:4px}
 .hero h1 em{font-style:italic;font-weight:500;color:#D8B45C}
 .hero p{max-width:62ch;margin:10px 0 0;color:#CFD6E6}
 .stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px}
@@ -164,7 +164,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .vcard:hover{border-color:var(--gold)}
 .vface{width:76px;height:96px;border-radius:38px 38px 6px 6px;overflow:hidden;background:var(--navy);display:flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
 .vface img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.vmono{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;color:var(--gold)}
+.vmono{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;color:var(--gold)}
 .vtx{display:flex;flex-direction:column;gap:2px;min-width:0}.vord{font-size:.72em;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .vper{font-size:.85em;color:var(--muted);font-variant-numeric:tabular-nums}.vdest{font-size:.82em;color:var(--muted);line-height:1.35}
 .vmand{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
@@ -318,7 +318,7 @@ html.kiosk .sheet{padding-bottom:96px}
 html.totem #bt-kiosk{display:none}
 html.totem .filters{display:none} /* totem: linha do tempo sempre com todas as esferas, sem filtros */
 html.totem a.lk[href*="instagram.com"]{display:none} /* totem: sem saída para sites externos */
-html.kiosk.totem{--base:16px} /* versão do totem: mesmo tamanho de letra do site */
+html.kiosk.totem{--base:15px} /* versão do totem: mesmo tamanho de letra do site */
 /* Navegadores antigos (totem) sem aspect-ratio: o espaçador .ar dá a altura de cada página do manuscrito */
 .ar{display:none}
 @supports not (aspect-ratio:1/1){.ar{display:block}.pg-frame img,.zpage img{position:absolute;top:0;left:0}.hj-foto{height:0;padding-bottom:50%}.hj-foto img{position:absolute;top:0;left:0}}
