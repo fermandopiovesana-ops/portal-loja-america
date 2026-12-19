@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-/* Layout: régua de décadas fixa no topo; cada ano é uma faixa de três colunas — Brasil e mundo | ano | Loja América — que vira coluna única no celular */
+/* Layout: régua de décadas fixa no topo (dentro de uma década, vira régua dos anos dela); cada ano é uma faixa de três colunas — Brasil e mundo | ano | Loja América — que vira coluna única no celular */
 :root{
   --bg:#F2F3F6; --surface:#FFFFFF; --sunk:#E6E9EF; --ink:#14203A; --muted:#5A6478; --line:#D3D8E2;
   --navy:#0F2341; --navy-2:#1B3360; --gold:#B8912F; --gold-soft:#F3E9CC; --on-navy:#F5EFDD;
@@ -64,11 +64,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav a[aria-current="page"]{color:#fff;border-bottom-color:#D8B45C}
 
 /* Régua de décadas */
-.ruler{position:sticky;top:calc(env(safe-area-inset-top,0px) + 47px);z-index:15;background:var(--surface);border-bottom:1px solid var(--line)}
+.ruler{position:sticky;top:calc(env(safe-area-inset-top,0px) + 47px);top:calc(env(safe-area-inset-top,0px) + var(--navh,47px));z-index:15;background:var(--surface);border-bottom:1px solid var(--line)}
 .ruler .wrap{display:flex;gap:2px;overflow-x:auto;padding-block:8px;scrollbar-width:thin}
 .ruler button{border:0;background:transparent;padding:6px 10px;border-radius:6px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;position:relative}
 .ruler button .bar{position:absolute;left:10%;right:10%;bottom:2px;height:3px;border-radius:2px;background:var(--gold);opacity:.25}
 .ruler button.on{background:var(--gold-soft);color:var(--ink)}
+/* Régua dentro de uma década: os anos da década no lugar das décadas */
+.ruler .r-back{color:var(--ink);border:1px solid var(--line);background:var(--surface);position:-webkit-sticky;position:sticky;left:0;z-index:1;box-shadow:-20px 0 0 var(--surface),6px 0 6px -2px var(--surface)}
+.ruler .r-arrow{color:var(--gold)}
+.ruler .r-sep{flex:none;width:1px;align-self:stretch;margin:4px 6px;background:var(--line)}
+.ruler button:disabled{opacity:.32;cursor:default}
 .filters{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-block:12px;font-size:.88em;color:var(--muted)}
 .chip-t{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px}
 .chip-t input{accent-color:var(--gold);margin:0}
@@ -615,7 +620,9 @@ function viewLinha(){
   const decs=[];for(let d=Math.floor(FIRST/10)*10;d<=LAST;d+=10)decs.push(d);
   const dens=d=>{let n=0;for(let y=d;y<d+10;y++)n+=(S.byYear[y]||[]).length;return n};
   const maxd=Math.max(...decs.map(dens),1);
-  let h=`<div class="ruler"><div class="wrap" role="tablist" aria-label="${t('decadas')}">${decs.map(d=>`<button data-dec="${d}" title="${dens(d)} ${t('atasN')}">${d}<span class="bar" style="opacity:${.15+.85*dens(d)/maxd}"></span></button>`).join('')}</div></div>`;
+  S.rulerDecs=`<div class="wrap" role="tablist" aria-label="${t('decadas')}">${decs.map(d=>`<button data-dec="${d}" title="${dens(d)} ${t('atasN')}">${d}<span class="bar" style="opacity:${.15+.85*dens(d)/maxd}"></span></button>`).join('')}</div>`;
+  S.rulerMode='';
+  let h=`<div class="ruler">${S.rulerDecs}</div>`;
   h+=`<div class="wrap"><div class="filters"><span>${t('mostrar')}</span>${Object.keys(S.lanes).map(k=>`<label class="chip-t"><input type="checkbox" data-lane="${esc(k)}" ${S.lanes[k]?'checked':''}><span class="dot" style="background:${ESF[k]}"></span>${esc(esfL(k))}</label>`).join('')}
   <label class="chip-t"><input type="checkbox" id="onlyhist" ${S.onlyHist?'checked':''}><span class="cat c3"></span>${t('soHist')}</label></div>
   <div class="lanes-head"><div>${t('laneCtx')}</div><div>${t('laneAno')}</div><div>${t('laneLoja')}</div></div><div id="tl">`;
@@ -700,15 +707,51 @@ function atasList(list){
   return `<div class="alist">${list.map(a=>`<button class="arow" id="at-${a.i}" data-ata="${a.i}"><span class="dt"><span class="cat c${a.c}" title="${t('categoria')} ${a.c}"></span>${esc(a.d)}</span><span class="rs"><b>${esc(tipo(a))}</b> — ${esc(a.r)}</span></button>`).join('')}</div>`;
 }
 function bindLinha(){
-  $('.ruler').addEventListener('click',e=>{const b=e.target.closest('[data-dec]');if(b)($('#dec-'+b.dataset.dec)||document.createElement('i')).scrollIntoView({behavior:'smooth'})});
+  $('.ruler').addEventListener('click',e=>{
+    if(e.target.closest('[data-decs]')){S.rulerForce=S.rulerDec;rulerSet('decs',S.rulerDec);return}
+    const yb=e.target.closest('[data-yr]');if(yb){rulerGo($('#ano-'+yb.dataset.yr));return}
+    const b=e.target.closest('[data-dec]');if(b){S.rulerForce=null;rulerGo($('#dec-'+b.dataset.dec))}});
   document.querySelectorAll('[data-lane]').forEach(i=>i.onchange=()=>{S.lanes[i.dataset.lane]=i.checked;rerenderTL()});
   $('#onlyhist').onchange=e=>{S.onlyHist=e.target.checked;rerenderTL()};
   $('#tl').addEventListener('click',e=>{
     const b=e.target.closest('.atas-btn');
     if(b){const y=+b.dataset.year;S.openYears.has(y)?S.openYears.delete(y):S.openYears.add(y);const row=$('#ano-'+y);row.outerHTML=yearRow(y,yearContent(y));return}
   });
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.ruler button').forEach(b=>b.classList.toggle('on',b.dataset.dec===en.target.id.slice(4)))}}),{rootMargin:'-140px 0px -70% 0px'});
-  document.querySelectorAll('.decade').forEach(s=>io.observe(s));
+  navH();
+  if(!S.rulerHook){S.rulerHook=1;let tk=0;const f=()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;rulerSync()})};addEventListener('scroll',f,{passive:true});addEventListener('resize',function(){navH();f()})}
+  rulerSync();
+}
+/* Régua da linha do tempo: no topo mostra as décadas; ao descer e entrar numa década, mostra os anos dela
+   (com ‹ › para a década vizinha e "Décadas" para voltar à lista). */
+/* A barra de seções quebra em duas linhas em telas largas: a régua fica logo abaixo dela, na altura real */
+function navH(){const n=$('.nav');if(n)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')}
+function rulerBottom(){const r=$('.ruler');return r?r.getBoundingClientRect().bottom:0}
+function rulerGo(el){if(!el)return;const top=el.getBoundingClientRect().top+window.pageYOffset-rulerBottom()-8;window.scrollTo({top:top,behavior:'smooth'})}
+function rulerYears(d){
+  const ys=[];for(let y=Math.max(d,FIRST);y<d+10&&y<=LAST;y++)ys.push(y);
+  const pv=d-10>=Math.floor(FIRST/10)*10?d-10:null, nx=d+10<=LAST?d+10:null;
+  return `<div class="wrap" role="tablist" aria-label="${t('decada')} ${d}"><button class="r-back" data-decs="1" title="${t('decadas')}">${t('decadas')}</button><span class="r-sep"></span>`+
+    (pv!=null?`<button class="r-arrow" data-dec="${pv}">‹ ${pv}</button>`:'')+
+    ys.map(y=>`<button data-yr="${y}"${document.getElementById('ano-'+y)?'':' disabled'}>${y}</button>`).join('')+
+    (nx!=null?`<button class="r-arrow" data-dec="${nx}">${nx} ›</button>`:'')+`</div>`;
+}
+function rulerSet(mode,d){
+  const r=$('.ruler');if(!r)return;const key=mode+'|'+d;
+  if(S.rulerMode!==key){S.rulerMode=key;r.innerHTML=mode==='yrs'?rulerYears(d):S.rulerDecs}
+  if(mode==='decs')r.querySelectorAll('[data-dec]').forEach(b=>b.classList.toggle('on',d!=null&&b.dataset.dec===String(d)));
+}
+function rulerSync(){
+  const r=$('.ruler');if(!r)return;
+  const lim=rulerBottom()+24;let dec=null;
+  document.querySelectorAll('#tl .decade').forEach(s=>{if(s.getBoundingClientRect().top<=lim)dec=+s.id.slice(4)});
+  S.rulerDec=dec;
+  if(dec==null){S.rulerForce=null;rulerSet('decs',null);return}
+  if(S.rulerForce!=null&&S.rulerForce!==dec)S.rulerForce=null;
+  if(S.rulerForce===dec){rulerSet('decs',dec);return}
+  rulerSet('yrs',dec);
+  let yr=null;r.querySelectorAll('[data-yr]:not([disabled])').forEach(b=>{const el=document.getElementById('ano-'+b.dataset.yr);if(el&&el.getBoundingClientRect().top<=lim+40)yr=b.dataset.yr});
+  r.querySelectorAll('[data-yr]').forEach(b=>{const on=b.dataset.yr===yr;b.classList.toggle('on',on);
+    if(on&&b.offsetParent){const w=b.parentNode;if(b.offsetLeft<w.scrollLeft||b.offsetLeft+b.offsetWidth>w.scrollLeft+w.clientWidth)w.scrollLeft=b.offsetLeft-w.clientWidth/2+b.offsetWidth/2}});
 }
 function rerenderTL(){const y=window.scrollY;$('#main').innerHTML=viewLinha();bindLinha();window.scrollTo(0,y)}
 

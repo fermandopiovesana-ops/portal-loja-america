@@ -33,6 +33,9 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   confira a imagem e faça commit de `hoje_textos.json` junto com `site/hoje/`.
   Envio diário (duas tarefas): e-mail com o card às 7h (nuvem) e WhatsApp Web no Chrome do Ir∴ Fernando às 7h05 (botão
   "Copiar a imagem" da página do card + Ctrl+V na conversa).
+  Linha do tempo: a régua fixa mostra as décadas no topo; ao entrar numa década vira a régua dos anos dela
+  ("Décadas" volta à lista, "‹ 1940"/"1960 ›" pulam para a vizinha; `rulerSync()` no scroll). Fica logo abaixo da barra de
+  seções pela altura real dela (`--navh`, que quebra em duas linhas em telas largas).
 - `site/data/marcos.json` — marcos da linha do tempo (lista em ordem cronológica).
 - `site/data/i18n/en.json`, `site/data/i18n/es.json` — traduções; `marcos` é um objeto indexado pelo `id` do marco.
 - `site/fotos/` — fotos dos marcos (WebP, até 1400 px). `site/img/` — fac-símiles das atas (não mexer).
