@@ -141,12 +141,12 @@ var FOTOS=[
   {"f": "fotos/descanso/ilustre-prudente-de-morais.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Personagem Ilustre · 1841–1902", "Prudente de Morais", "Primeiro presidente civil do Brasil (1894–1898) e o primeiro eleito por voto direto, presidiu a Assembleia Constituinte de 1890–1891."]},
   {"f": "fotos/descanso/ilustre-jose-gomes-pinheiro-machado.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Personagem Ilustre · 1851–1915", "Pinheiro Machado", "Senador pelo Rio Grande do Sul desde a Proclamação da República e constituinte de 1890–1891, fundou e presidiu o Partido Republicano Conservador."]}
 ];
-/* Telas do IHF intercaladas na sequência: a apresentação + o apadrinhamento juntas e, mais adiante, a doação pelo Pix */
+/* Telas do IHF intercaladas na sequência: apresentação + apadrinhamento + Pix juntas e, 7 quadros depois, o Pix de novo */
 (function(){
   var C={f:'fotos/insta/CxMJdG9vU1r_1.webp',p:'p-conheca',l:''},A={ihf:1,p:'p-padrinho',l:''},X={ihf:1,p:'p-pix',l:''};
   var out=[],n=0;
   for(var k=0;k<FOTOS.length;k++){out.push(FOTOS[k]);n++;
-    if(n===7){out.push(C);out.push(A)}
+    if(n===7){out.push(C);out.push(A);out.push(X)} /* apresentação → apadrinhe → doe pelo Pix */
     if(n===14){out.push(X);n=0}}
   FOTOS=out;
 })();

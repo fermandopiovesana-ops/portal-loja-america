@@ -53,7 +53,7 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   `tools/descanso_slides.py` em `site/fotos/descanso/`. Nada no descanso pode mencionar o GOB (o script confere as atas).
   Irmãos ilustres no descanso: retrato (recriação artística, sem a plaqueta) + cartão com rótulo, nome e resumo da mini-bio
   (campo `c` em `FOTOS` de `site/descanso.html`; 14 s na tela); a lista dos retratos fica em `ILUSTRES` no script.
-  Telas do IHF no descanso (painéis `p-conheca`, `p-padrinho`, `p-pix`, intercalados a cada 7 quadros): apadrinhamento
+  Telas do IHF no descanso (painéis `p-conheca`, `p-padrinho`, `p-pix` juntos e, 7 quadros depois, `p-pix` sozinho — o Pix aparece 2× por ciclo): apadrinhamento
   R$ 50/mês (QR abre e-mail para padrinho@herdeirosdofuturo.org.br) e doação pelo Pix (QR estático BR Code da chave CNPJ
   08.346.099/0001-90, em `site/fotos/descanso/ihf-pix-qr.png`), conforme herdeirosdofuturo.org.br/faca-sua-doacao.php.
   Busca no totem: o teclado do sistema da TV box (Aquario) não responde ao toque e só fecha pelo controle remoto, então
