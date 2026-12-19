@@ -313,15 +313,15 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
 .fab{display:none;position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:55;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border:2px solid var(--gold);border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:600;font-size:1em;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
 .fab span+span{margin-left:8px}
 /* Totem: teclado na própria tela (o teclado do sistema da TV box não responde ao toque do monitor) */
-#vk{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#1B2A4A;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.35);-webkit-user-select:none;user-select:none}
-#vk .vk-row{display:flex;justify-content:center;margin-bottom:6px}
+#vk{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#1B2A4A;padding:1.2vh 8px calc(1.4vh + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.35);-webkit-user-select:none;user-select:none}
+#vk .vk-row{display:flex;justify-content:center;width:50vw;min-width:420px;max-width:100%;margin:0 auto .7vh}
 #vk .vk-row:last-child{margin-bottom:0}
-#vk button{flex:1 1 0;max-width:86px;min-width:0;height:58px;margin:0 3px;border:0;border-radius:8px;background:#F4F1E8;color:#1B2A4A;font:600 1.3em/1 var(--f-body);touch-action:manipulation;cursor:pointer}
+#vk button{flex:1 1 0;min-width:0;height:6.4vh;min-height:30px;margin:0 .22vw;padding:0;border:0;border-radius:5px;background:#F4F1E8;color:#1B2A4A;font:600 2.7vh/1 var(--f-body);touch-action:manipulation;cursor:pointer}
 #vk button:active{background:var(--gold);color:#fff}
-#vk .vk-w{max-width:150px;font-size:1em;background:#C9D2E3}
-#vk .vk-sp{max-width:420px;flex-grow:4}
-#vk .vk-ok{max-width:180px;background:var(--gold);color:#fff}
-#vk .vk-show{display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1em;margin-bottom:8px;min-height:1.4em}
+#vk .vk-w{flex-grow:1.6;font-size:2.2vh;background:#C9D2E3}
+#vk .vk-sp{flex-grow:5}
+#vk .vk-ok{flex-grow:2;background:var(--gold);color:#fff}
+#vk .vk-show{text-align:center;color:#fff;font-size:2.4vh;margin-bottom:.8vh;min-height:1.3em}
 html.vk-open .fab{display:none!important}
 input.vk-on{outline:3px solid var(--gold);outline-offset:1px}
 html.kiosk.rd-open #fab-x{display:flex}
