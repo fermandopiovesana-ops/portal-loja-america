@@ -53,6 +53,9 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   `tools/descanso_slides.py` em `site/fotos/descanso/`. Nada no descanso pode mencionar o GOB (o script confere as atas).
   Irmãos ilustres no descanso: retrato (recriação artística, sem a plaqueta) + cartão com rótulo, nome e resumo da mini-bio
   (campo `c` em `FOTOS` de `site/descanso.html`; 14 s na tela); a lista dos retratos fica em `ILUSTRES` no script.
+  Busca no totem: o teclado do sistema da TV box (Aquario) não responde ao toque e só fecha pelo controle remoto, então
+  em `?totem` todo campo de texto/busca fica `readonly` + `inputmode="none"` e abre o teclado da própria página (`#vk`,
+  com "Apagar tudo", "espaço" e "Pronto"; fecha também ao tocar fora). Campo de busca novo entra sozinho (MutationObserver).
   Vídeos nunca tocam sozinhos (só após toque do visitante); no totem, links para outros sites (Instagram) não abrem
   e a linha do tempo não mostra os filtros "Mostrar" (tudo sempre ativo).
 
