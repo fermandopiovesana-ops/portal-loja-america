@@ -41,6 +41,26 @@ h1 em{color:#D8B45C;font-style:italic;font-weight:500}
 .cartao p{font-size:2.6vh;line-height:1.45;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .legenda{position:absolute;right:3vw;bottom:3vh;font-size:1.7vh;color:rgba(244,239,226,.75);text-align:right;max-width:40vw;
   text-shadow:0 1px 6px rgba(0,0,0,.8)}
+/* Telas do Instituto Herdeiros do Futuro (IHF): convite para apadrinhar e doar pelo Pix */
+.slide.ihf{background-color:#0F3B24;background-image:radial-gradient(ellipse at 80% 20%,#1E7A45 0,#0F3B24 60%,#0A2618 100%)}
+.painel{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;-webkit-transition:opacity 1.4s ease;transition:opacity 1.4s ease;color:#F4EFE2}
+.painel.on{opacity:1}
+.painel .col{position:absolute;left:6vw;top:9vh;width:52vw}
+.painel .marca{display:block;height:15vh;margin:0 0 2.6vh;border-radius:1.4vh;box-shadow:0 6px 30px rgba(0,0,0,.4)}
+.painel .rot{font-size:2.1vh;letter-spacing:.2em;text-transform:uppercase;color:#F2D34A;font-weight:600;margin:0 0 1.4vh}
+.painel h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:8.2vh;line-height:1.02;margin:0 0 2.4vh;text-shadow:0 3px 24px rgba(0,0,0,.5)}
+.painel h2 em{color:#F2D34A;font-style:italic;font-weight:500}
+.painel p{font-size:3vh;line-height:1.45;margin:0 0 2vh;max-width:30em;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.painel .valor{display:inline-block;font-size:4.6vh;font-weight:600;color:#0F3B24;background:#F2D34A;border-radius:999px;padding:1vh 3.4vh;margin:.6vh 0 2.6vh}
+.painel .qr{position:absolute;right:7vw;top:50%;width:40vh;margin-top:-27vh;background:#fff;border-radius:2.2vh;padding:2.6vh;text-align:center;color:#0F3B24;
+  box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.painel .qr img{display:block;width:100%;height:auto}
+.painel .qr b{display:block;font-size:2.7vh;margin:1.6vh 0 .6vh}
+.painel .qr span{display:block;font-size:2.1vh;line-height:1.35;color:#2D4A38}
+.painel .pe{position:absolute;left:6vw;bottom:5vh;font-size:2.2vh;color:rgba(244,239,226,.8)}
+.painel .pe b{color:#F2D34A}
+body.so-painel .texto,body.so-painel .legenda{opacity:0}
+.texto,.legenda{-webkit-transition:opacity 1.2s ease;transition:opacity 1.2s ease}
 </style>
 </head>
 <body>
@@ -48,6 +68,29 @@ h1 em{color:#D8B45C;font-style:italic;font-weight:500}
 <div class="veu"></div>
 <div class="cartao" id="cartao"><p class="rot" id="c-rot"></p><h2 id="c-nome"></h2><p id="c-txt"></p></div>
 <div class="legenda" id="legenda"></div>
+<!-- Telas do IHF (dados do site herdeirosdofuturo.org.br: Pix = CNPJ 08.346.099/0001-90; apadrinhamento R$ 50/mês, padrinho@herdeirosdofuturo.org.br).
+     QR do Pix: código estático (BR Code) gerado para a chave CNPJ, sem valor; QR do apadrinhamento abre um e-mail para padrinho@. -->
+<div class="painel" id="p-conheca"><div class="col">
+  <img class="marca" src="fotos/descanso/ihf-logo.webp" alt="Instituto Herdeiros do Futuro">
+  <p class="rot">Nascido na Loja América · desde 2006</p>
+  <h2>Instituto <em>Herdeiros do Futuro</em></h2>
+  <p>Em 28 de agosto de 2006, 23 pessoas reunidas no salão social da Loja América fundaram o Instituto. Hoje ele acolhe crianças e adolescentes vítimas de violência em cinco unidades na cidade de São Paulo.</p>
+  <p>Mais de 40 mil pessoas já receberam o seu apoio.</p>
+</div><p class="pe">A seguir: <b>como você pode ajudar</b></p></div>
+<div class="painel" id="p-padrinho"><div class="col">
+  <img class="marca" src="fotos/descanso/ihf-logo.webp" alt="Instituto Herdeiros do Futuro">
+  <p class="rot">Instituto Herdeiros do Futuro</p>
+  <h2>Apadrinhe um <em>Herdeirinho</em></h2>
+  <span class="valor">R$ 50 por mês</span>
+  <p>Com apenas R$ 50 por mês você ajuda a mudar o futuro de crianças e adolescentes atendidos pelo Instituto, que funciona na mesma sede da Loja.</p>
+</div><div class="qr"><img src="fotos/descanso/ihf-padrinho-qr.png" alt="QR code para e-mail de apadrinhamento"><b>Quero ser padrinho</b><span>Aponte a câmera do celular<br>padrinho@herdeirosdofuturo.org.br</span></div><p class="pe">Toque na tela para conhecer a <b>história da Loja América</b></p></div>
+<div class="painel" id="p-pix"><div class="col">
+  <img class="marca" src="fotos/descanso/ihf-logo.webp" alt="Instituto Herdeiros do Futuro">
+  <p class="rot">Instituto Herdeiros do Futuro</p>
+  <h2>Doe pelo <em>Pix</em></h2>
+  <p>Qualquer valor faz diferença na vida das crianças e adolescentes atendidos pelo Instituto Herdeiros do Futuro.</p>
+  <p>Abra o aplicativo do seu banco, escolha <b>Pix › Ler QR code</b> e aponte para a tela.</p>
+</div><div class="qr"><img src="fotos/descanso/ihf-pix-qr.png" alt="QR code Pix do Instituto Herdeiros do Futuro"><b>Chave Pix (CNPJ)</b><span>08.346.099/0001-90<br>Instituto Herdeiros do Futuro</span></div><p class="pe">Toque na tela para conhecer a <b>história da Loja América</b></p></div>
 <div class="texto">
   <img class="selo" src="logo.png" alt="Selo da Loja América">
   <p class="eyebrow">Loja Maçônica América nº 189 · desde 1868</p>
@@ -98,16 +141,29 @@ var FOTOS=[
   {"f": "fotos/descanso/ilustre-prudente-de-morais.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Personagem Ilustre · 1841–1902", "Prudente de Morais", "Primeiro presidente civil do Brasil (1894–1898) e o primeiro eleito por voto direto, presidiu a Assembleia Constituinte de 1890–1891."]},
   {"f": "fotos/descanso/ilustre-jose-gomes-pinheiro-machado.webp", "l": "Retrato: recriação artística com IA a partir de retrato de arquivo", "c": ["Personagem Ilustre · 1851–1915", "Pinheiro Machado", "Senador pelo Rio Grande do Sul desde a Proclamação da República e constituinte de 1890–1891, fundou e presidiu o Partido Republicano Conservador."]}
 ];
+/* Telas do IHF intercaladas na sequência: a apresentação + o apadrinhamento juntas e, mais adiante, a doação pelo Pix */
+(function(){
+  var C={f:'fotos/insta/CxMJdG9vU1r_1.webp',p:'p-conheca',l:''},A={ihf:1,p:'p-padrinho',l:''},X={ihf:1,p:'p-pix',l:''};
+  var out=[],n=0;
+  for(var k=0;k<FOTOS.length;k++){out.push(FOTOS[k]);n++;
+    if(n===7){out.push(C);out.push(A)}
+    if(n===14){out.push(X);n=0}}
+  FOTOS=out;
+})();
 var box=document.getElementById('slides'),leg=document.getElementById('legenda'),card=document.getElementById('cartao'),els=[],i=0;
-for(var k=0;k<FOTOS.length;k++){var d=document.createElement('div');d.className=FOTOS[k].c?'slide il':'slide';d.style.backgroundImage='url('+FOTOS[k].f+')';box.appendChild(d);els.push(d)}
+function cls(F){return F.ihf?'slide ihf':(F.c?'slide il':'slide')}
+for(var k=0;k<FOTOS.length;k++){var d=document.createElement('div');d.className=cls(FOTOS[k]);if(FOTOS[k].f)d.style.backgroundImage=FOTOS[k].p?'linear-gradient(90deg,rgba(10,38,24,.94) 0,rgba(10,38,24,.82) 55%,rgba(10,38,24,.45) 100%),url('+FOTOS[k].f+')':'url('+FOTOS[k].f+')';box.appendChild(d);els.push(d)}
+var PAINEIS=['p-conheca','p-padrinho','p-pix'];
 function mostra(){
-  var j=(i+els.length-1)%els.length;for(var k=0;k<els.length;k++)els[k].className=(FOTOS[k].c?'slide il':'slide')+(k===j?' prev':'');
-  void els[i].offsetWidth;els[i].className=(FOTOS[i].c?'slide il':'slide')+' on';
+  var j=(i+els.length-1)%els.length;for(var k=0;k<els.length;k++)els[k].className=cls(FOTOS[k])+(k===j?' prev':'');
+  void els[i].offsetWidth;els[i].className=cls(FOTOS[i])+' on';
+  for(var q=0;q<PAINEIS.length;q++)document.getElementById(PAINEIS[q]).className='painel'+(FOTOS[i].p===PAINEIS[q]?' on':'');
+  document.body.className=FOTOS[i].p?'so-painel':'';
   var F=FOTOS[i];leg.textContent=F.l;
   if(F.c){document.getElementById('c-rot').textContent=F.c[0];document.getElementById('c-nome').textContent=F.c[1];document.getElementById('c-txt').textContent=F.c[2];card.className='cartao on'}
   else card.className='cartao';
   i=(i+1)%els.length;
-  setTimeout(mostra,F.c?14000:9000); /* quadros dos Irmãos ilustres ficam mais tempo, para dar tempo de ler */
+  setTimeout(mostra,F.p?(F.p==='p-conheca'?12000:18000):(F.c?14000:9000)); /* telas com QR code ficam 18 s, para dar tempo de apontar o celular */ /* quadros dos Irmãos ilustres ficam mais tempo, para dar tempo de ler */
 }
 mostra();
 </script>
