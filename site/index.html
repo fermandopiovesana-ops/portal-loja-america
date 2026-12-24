@@ -1138,11 +1138,11 @@ function hojeRenderAviso(H,it){
     <div class="hj-art hj-conv"><a href="${esc(v.img)}" target="_blank" rel="noopener"><img src="${esc(v.img)}" alt="${esc(L.t)}"></a></div>
     <button class="close hj-x" data-hjx aria-label="${esc(t('fechar'))}">✕</button>
     <div class="hj-body">
-      <h2 id="hj-t">${esc(t('hojeConvT'))}</h2>
+      <h2 id="hj-t">${esc(L.r||t('hojeConvT'))}</h2>
       <div class="hj-when">${esc(quando)}</div>
       <h3>${esc(L.t)}</h3>
       <p>${esc(L.x)}</p>
-      <div class="hj-acts"><a class="hj-go" href="${esc(v.img)}" target="_blank" rel="noopener">${esc(t('hojeConv'))}</a></div>
+      <div class="hj-acts"><a class="hj-go" href="${esc(v.lk||v.img)}" target="_blank" rel="noopener">${esc(L.b||t('hojeConv'))}</a></div>
       ${outros.trim()?`<div class="hj-mais"><h4>${esc(t('hojeTambem'))}</h4>${outros}</div>`:''}
     </div></div>`;
 }
