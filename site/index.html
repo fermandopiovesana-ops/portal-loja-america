@@ -285,6 +285,12 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
 .hj-conv img{display:block;max-width:100%;max-height:min(56vh,560px);width:auto;height:auto}
 .hj-foto{position:relative;aspect-ratio:2/1;overflow:hidden}
 .hj-foto img{width:100%;height:100%;object-fit:cover}
+/* Foto em pé (ou quase quadrada) na arte 2:1: inteira, sobre a própria foto desfocada ao fundo — nada cortado */
+.hj-foto .hj-fundo{display:none;position:absolute;top:-30px;left:-30px;right:-30px;bottom:-30px;background:center/cover no-repeat;filter:blur(18px) brightness(.45)}
+.hj-foto.hj-port .hj-fundo{display:block}
+.hj-foto.hj-port{aspect-ratio:3/2}
+.hj-foto.hj-port img{position:absolute;top:0;left:0;object-fit:contain}
+.hj-foto.hj-port::after{background:linear-gradient(90deg,rgba(11,26,49,.75) 0,rgba(11,26,49,0) 30%)}
 .hj-foto::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:linear-gradient(90deg,rgba(11,26,49,.85) 0,rgba(11,26,49,0) 55%);pointer-events:none}
 .hj-badge{position:absolute;left:20px;top:50%;transform:translateY(-50%);z-index:1;display:flex;flex-direction:column;align-items:center;line-height:1;color:#F5EFDD;border:1px solid #D8B45C;border-radius:8px;padding:12px 16px;background:rgba(11,26,49,.55)}
 .hj-badge b{font-family:var(--f-display);font-size:3.6em;font-weight:700}
@@ -340,7 +346,7 @@ html.totem a.lk[href*="instagram.com"]{display:none} /* totem: sem saída para s
 html.kiosk.totem{--base:15px} /* versão do totem: mesmo tamanho de letra do site */
 /* Navegadores antigos (totem) sem aspect-ratio: o espaçador .ar dá a altura de cada página do manuscrito */
 .ar{display:none}
-@supports not (aspect-ratio:1/1){.ar{display:block}.pg-frame img,.zpage img{position:absolute;top:0;left:0}.hj-foto{height:0;padding-bottom:50%}.hj-foto img{position:absolute;top:0;left:0}}
+@supports not (aspect-ratio:1/1){.hj-foto.hj-port{padding-bottom:66.67%}.ar{display:block}.pg-frame img,.zpage img{position:absolute;top:0;left:0}.hj-foto{height:0;padding-bottom:50%}.hj-foto img{position:absolute;top:0;left:0}}
 /* Navegadores antigos (totem) sem "gap" em flexbox: margens equivalentes (classe no-fgap posta pelo script) */
 html.no-fgap .stats>*:not(:last-child){margin-right:28px}
 html.no-fgap .stats>*{margin-bottom:8px}
@@ -1084,7 +1090,7 @@ function hojeArt(it,dd,mm){
     <text x="430" y="242" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="30" fill="#CFD6E6">${it.ano}</text>
   </svg>`;
   if(!foto)return `<div class="hj-art">${svg}</div>`;
-  return `<div class="hj-art hj-foto"><img src="${esc(foto.f)}" alt="${esc(((mL(it.m).fotos||[])[0]||{}).l||foto.l)}"><div class="hj-badge"><b>${dd}</b><span>${esc(mes)}</span><i>${it.ano}</i></div></div>`;
+  return `<div class="hj-art hj-foto"><i class="hj-fundo" style="background-image:url('${esc(foto.f)}')"></i><img src="${esc(foto.f)}" onload="if(this.naturalWidth<this.naturalHeight*1.5)this.parentNode.className+=' hj-port'" alt="${esc(((mL(it.m).fotos||[])[0]||{}).l||foto.l)}"><div class="hj-badge"><b>${dd}</b><span>${esc(mes)}</span><i>${it.ano}</i></div></div>`;
 }
 function hojeBreve(x,max){ /* texto curto: frases inteiras até ~max caracteres */
   x=String(x||'').trim();if(x.length<=max)return x;
