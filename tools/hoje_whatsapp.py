@@ -64,7 +64,7 @@ def main():
             print(json.dumps({'tem': False, 'data': dia.isoformat()}, ensure_ascii=False)); return
         info = pg.evaluate('''() => {
           const H=S.hoje, ch=o=>o.k==='v'?o.v.pt.t:o.k==='m'?o.m.titulo:(hojeEd(o).t||hojeBreve(o.a.h,90));
-          const um=o=>o.k==='v'?{k:'v',ano:o.ano,t:o.v.pt.t,x:o.v.pt.x,r:o.v.pt.r||'',lk:o.v.lk||'',d:o.v.d,h:o.v.h||''}
+          const um=o=>o.k==='v'?{k:'v',ano:o.ano,t:o.v.pt.t,x:o.v.pt.x,r:o.v.pt.r||'',lk:o.v.lk||'',sa:o.v.so_arte?o.v.img:'',d:o.v.d,h:o.v.h||''}
             :o.k==='m'?{k:'m',ano:o.ano,t:hojeTitulo(o),x:hojeTexto(o),ctx:hojeCtx(o),alvo:`ano-${o.ano}:mc-${o.m.id}`}
             :{k:'a',ano:o.ano,t:hojeTitulo(o),x:hojeTexto(o),ctx:hojeCtx(o),alvo:`ano-${o.ano}:at-${o.a.i}`};
           return H.it.map(o=>({...um(o),c:ch(o)}));
@@ -90,7 +90,10 @@ def main():
 
     from PIL import Image
     jpg = png[:-4] + '.jpg'
-    Image.open(png).convert('RGB').save(jpg, 'JPEG', quality=82, optimize=True, progressive=True)
+    # aviso com "so_arte": true na capa (ex.: homenagem) -> o card é só a arte; o texto vai na mensagem
+    arte = info[0].get('sa') if info and info[0].get('k') == 'v' else ''
+    origem = os.path.join(SITE, arte) if arte else png
+    Image.open(origem).convert('RGB').save(jpg, 'JPEG', quality=86, optimize=True, progressive=True)
     os.remove(png)
 
     # apaga cards antigos
