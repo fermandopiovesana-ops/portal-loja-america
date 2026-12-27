@@ -52,8 +52,10 @@ def main():
         b = p.chromium.launch()
         pg = b.new_page(viewport={'width': 600, 'height': 2400}, device_scale_factor=2, color_scheme='light',
                         locale='pt-BR', timezone_id='America/Sao_Paulo')
-        if sem_avisos:  # card só com a história (sem convites/avisos da Loja)
-            pg.route('**/data/avisos.json', lambda r: r.fulfill(status=200, content_type='application/json', body='[]'))
+        if sem_avisos:  # card só com a história; entram apenas os avisos marcados com "card": true (ex.: homenagens)
+            so_card = [v for v in json.load(open(os.path.join(SITE, 'data', 'avisos.json'), encoding='utf-8')) if v.get('card')]
+            corpo = json.dumps(so_card, ensure_ascii=False)
+            pg.route('**/data/avisos.json', lambda r: r.fulfill(status=200, content_type='application/json', body=corpo))
         pg.clock.set_fixed_time(dt.datetime(dia.year, mm, dd, 7, 0, tzinfo=ZoneInfo('America/Sao_Paulo')))
         pg.goto(f'http://127.0.0.1:{porta}/?hoje={dd:02d}-{mm:02d}', wait_until='networkidle')
         try:
@@ -62,7 +64,7 @@ def main():
             print(json.dumps({'tem': False, 'data': dia.isoformat()}, ensure_ascii=False)); return
         info = pg.evaluate('''() => {
           const H=S.hoje, ch=o=>o.k==='v'?o.v.pt.t:o.k==='m'?o.m.titulo:(hojeEd(o).t||hojeBreve(o.a.h,90));
-          const um=o=>o.k==='v'?{k:'v',ano:o.ano,t:o.v.pt.t,x:o.v.pt.x,d:o.v.d,h:o.v.h||''}
+          const um=o=>o.k==='v'?{k:'v',ano:o.ano,t:o.v.pt.t,x:o.v.pt.x,r:o.v.pt.r||'',d:o.v.d,h:o.v.h||''}
             :o.k==='m'?{k:'m',ano:o.ano,t:hojeTitulo(o),x:hojeTexto(o),ctx:hojeCtx(o),alvo:`ano-${o.ano}:mc-${o.m.id}`}
             :{k:'a',ano:o.ano,t:hojeTitulo(o),x:hojeTexto(o),ctx:hojeCtx(o),alvo:`ano-${o.ano}:at-${o.a.i}`};
           return H.it.map(o=>({...um(o),c:ch(o)}));
@@ -100,7 +102,7 @@ def main():
     pri, resto = info[0], info[1:]
     if pri['k'] == 'v':
         y, m_, d_ = map(int, pri['d'].split('-'))
-        titulo = f"Convite da Loja: {pri['t']}"
+        titulo = f"{pri.get('r') or 'Convite da Loja'}: {pri['t']}"
         quando = f"{d_} de {MESES[m_ - 1]} de {y}" + (f", às {pri['h']}" if pri['h'] else '')
         texto = pri['x']
     else:
