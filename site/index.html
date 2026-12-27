@@ -1142,7 +1142,7 @@ function hojeRenderAviso(H,it){
   quando=quando.charAt(0).toUpperCase()+quando.slice(1)+(v.h?' · '+v.h:'');
   const outros=hojeOutros(H);
   $('#hoje').innerHTML=`<div class="hj-box" role="dialog" aria-modal="true" aria-labelledby="hj-t">
-    <div class="hj-art hj-conv"><a href="${esc(v.img)}" target="_blank" rel="noopener"><img src="${esc(v.img)}" alt="${esc(L.t)}"></a>${L.f?`<div class="hj-faixa"><img src="logo.png" alt=""><span>${esc(L.f)}</span></div>`:''}</div>
+    <div class="hj-art hj-conv"${v.bg?` style="background:${esc(v.bg)}"`:''}><a href="${esc(v.img)}" target="_blank" rel="noopener"><img src="${esc(v.img)}" alt="${esc(L.t)}"></a>${L.f?`<div class="hj-faixa"><img src="logo.png" alt=""><span>${esc(L.f)}</span></div>`:''}</div>
     <button class="close hj-x" data-hjx aria-label="${esc(t('fechar'))}">✕</button>
     <div class="hj-body">
       <h2 id="hj-t">${esc(L.r||t('hojeConvT'))}</h2>
