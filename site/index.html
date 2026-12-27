@@ -275,6 +275,13 @@ footer .wrap{padding-block:18px;display:flex;flex-wrap:wrap;justify-content:spac
 .hj-svg{display:block;width:100%;height:auto}
 .hj-conv{display:flex;justify-content:center;background:radial-gradient(circle at 50% 40%,#3a0d10,#120507)}
 .hj-conv a{display:block;line-height:0}
+/* Faixa de autoria sobre a arte do aviso (campo pt.f), ex.: "Homenagem da Loja América nº 189" */
+.hj-conv{position:relative}
+.hj-faixa{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:center;padding:10px 14px;line-height:1.2;
+  background:linear-gradient(180deg,rgba(11,26,49,.96),rgba(11,26,49,.88));border-bottom:2px solid var(--gold);color:#F4EFE2;
+  font:700 .95em/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;text-align:left}
+.hj-conv .hj-faixa img{width:38px;height:38px;max-width:none;max-height:none;border-radius:50%;margin-right:10px;flex:none}
+.hj-faixa b{color:var(--gold);font-weight:700}
 .hj-conv img{display:block;max-width:100%;max-height:min(56vh,560px);width:auto;height:auto}
 .hj-foto{position:relative;aspect-ratio:2/1;overflow:hidden}
 .hj-foto img{width:100%;height:100%;object-fit:cover}
@@ -1135,7 +1142,7 @@ function hojeRenderAviso(H,it){
   quando=quando.charAt(0).toUpperCase()+quando.slice(1)+(v.h?' · '+v.h:'');
   const outros=hojeOutros(H);
   $('#hoje').innerHTML=`<div class="hj-box" role="dialog" aria-modal="true" aria-labelledby="hj-t">
-    <div class="hj-art hj-conv"><a href="${esc(v.img)}" target="_blank" rel="noopener"><img src="${esc(v.img)}" alt="${esc(L.t)}"></a></div>
+    <div class="hj-art hj-conv"><a href="${esc(v.img)}" target="_blank" rel="noopener"><img src="${esc(v.img)}" alt="${esc(L.t)}"></a>${L.f?`<div class="hj-faixa"><img src="logo.png" alt=""><span>${esc(L.f)}</span></div>`:''}</div>
     <button class="close hj-x" data-hjx aria-label="${esc(t('fechar'))}">✕</button>
     <div class="hj-body">
       <h2 id="hj-t">${esc(L.r||t('hojeConvT'))}</h2>
