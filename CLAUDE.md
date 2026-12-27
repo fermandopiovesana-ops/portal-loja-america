@@ -17,7 +17,7 @@ Todo push na branch `main` publica automaticamente em https://memoria-loja-ameri
   Card diário para o WhatsApp (tarefa agendada às 7h): `python3 tools/hoje_whatsapp.py [AAAA-MM-DD]` fotografa o pop-up do dia
   em `site/hoje/AAAA-MM-DD.jpg`, gera a página `site/hoje/AAAA-MM-DD.html` (imagem + botão Compartilhar; guarda 7 dias) e imprime os textos da mensagem em JSON (`tem: false` = dia sem acontecimento).
   Ordem dos acontecimentos: convites primeiro; depois `hojePeso()` (tema do marco/assunto da ata, Ilustres citados, foto,
-  aniversário redondo; atas de rotina pesam menos) — o de maior peso é a capa. O card diário é só a história (padrão; `--com-avisos` inclui os convites), mais os avisos com `"card": true` em avisos.json (ex.: homenagens), que entram como capa com o rótulo `pt.r` no título.
+  aniversário redondo; atas de rotina pesam menos) — o de maior peso é a capa. O card diário é só a história (padrão; `--com-avisos` inclui os convites), mais os avisos com `"card": true` em avisos.json (ex.: homenagens), que entram como capa com o rótulo `pt.r` no título. O JSON traz `link_fato` (link direto do fato da capa na linha do tempo) e a `legenda` e a mensagem da página levam o texto e esse link.
   Dia sem acontecimento: `python3 tools/semana_whatsapp.py [AAAA-MM-DD] [--saida x.jpg]` gera o card "A semana na história"
   (segunda a domingo, sem os fatos que o card diário do dia já tinha — meta `hoje:alvos` da página `site/hoje/AAAA-MM-DD.html`,
   gravada pelo `hoje_whatsapp.py`; fatos que entraram no portal depois do card diário entram na semana; card diário sem a meta tira o dia inteiro —, sem os fatos já enviados em cards "A semana"
