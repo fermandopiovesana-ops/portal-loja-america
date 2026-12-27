@@ -994,7 +994,7 @@ const HOJE_ROTINA=/^(eleição|iniciação|finanças|posse|rotina|correspondênc
 function hojeItens(dd,mm,av){
   const p=n=>String(n).padStart(2,'0'), dm=p(dd)+'/'+p(mm), out=[];
   const hj=`${new Date().getFullYear()}-${p(mm)}-${p(dd)}`; /* convites/avisos (data/avisos.json) no período de/ate */
-  (av||[]).forEach(v=>{if(v.de<=hj&&hj<=v.ate)out.push({k:'v',v,ano:+v.d.slice(0,4),s:-1})});
+  (av||[]).forEach(v=>{if(v.de<=hj&&hj<=v.ate)out.push({k:'v',v,ano:+v.d.slice(0,4),s:-1e6})});
   S.marcos.forEach(m=>{if(/^\d\d\/\d\d\/\d{4}$/.test(m.data||'')&&m.data.slice(0,5)===dm)out.push({k:'m',m,ano:+m.data.slice(6)})});
   S.atas.forEach(a=>{if(a.c===3&&a.h&&String(a.d).slice(0,5)===dm&&!out.some(o=>o.k==='m'&&(o.m.atas||[]).includes(a.i)))out.push({k:'a',a,ano:a.y})});
   const ano=+hj.slice(0,4);out.forEach(o=>{if(o.k!=='v')o.s=-hojePeso(o,ano)}); /* convites primeiro; depois o acontecimento mais relevante */
@@ -1142,7 +1142,7 @@ function hojeRenderAviso(H,it){
       <div class="hj-when">${esc(quando)}</div>
       <h3>${esc(L.t)}</h3>
       <p>${esc(L.x)}</p>
-      <div class="hj-acts"><a class="hj-go" href="${esc(v.lk||v.img)}" target="_blank" rel="noopener">${esc(L.b||t('hojeConv'))}</a></div>
+      <div class="hj-acts"><a class="hj-go" href="${esc(v.lk||v.img)}"${(v.lk||'').charAt(0)==='#'?' data-hjx':' target="_blank" rel="noopener"'}>${esc(L.b||t('hojeConv'))}</a></div>
       ${outros.trim()?`<div class="hj-mais"><h4>${esc(t('hojeTambem'))}</h4>${outros}</div>`:''}
     </div></div>`;
 }
