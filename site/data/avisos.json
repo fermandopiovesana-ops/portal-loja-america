@@ -75,5 +75,32 @@
   "card": true,
   "bg": "#0a1730",
   "so_arte": true
+ },
+ {
+  "id": "2027-01-01-ano-novo",
+  "de": "2026-12-31",
+  "ate": "2027-01-02",
+  "d": "2027-01-01",
+  "h": "",
+  "img": "fotos/avisos/2027-01-01-ano-novo.webp",
+  "lk": "hoje/ano-novo-2027",
+  "pt": {
+   "r": "Mensagem de Ano Novo",
+   "b": "Ver e compartilhar a mensagem",
+   "t": "Feliz Ano Novo! Luz, força e beleza em 2027",
+   "x": "Que o S∴A∴D∴U∴ ilumine os nossos trabalhos e conceda saúde, paz e fraternidade a cada lar. A Loja América deseja um feliz e próspero Ano Novo a todos os Irmãos, Cunhadas, Sobrinhos e famílias. Aug∴ Resp∴ Ben∴ Gr∴ Benf∴ Cent∴ Loja América nº 189, Or∴ de São Paulo."
+  },
+  "en": {
+   "r": "New Year Message",
+   "b": "View and share the message",
+   "t": "Happy New Year! Light, strength and beauty in 2027",
+   "x": "May the S∴A∴D∴U∴ enlighten our work and grant health, peace and fraternity to every home. América Lodge wishes a happy and prosperous New Year to all Brothers and their families. Aug∴ Resp∴ Ben∴ Gr∴ Benf∴ Cent∴ América Lodge No. 189, Or∴ of São Paulo."
+  },
+  "es": {
+   "r": "Mensaje de Año Nuevo",
+   "b": "Ver y compartir el mensaje",
+   "t": "¡Feliz Año Nuevo! Luz, fuerza y belleza en 2027",
+   "x": "Que el S∴A∴D∴U∴ ilumine nuestros trabajos y conceda salud, paz y fraternidad a cada hogar. La Logia América desea un feliz y próspero Año Nuevo a todos los Hermanos y sus familias. Aug∴ Resp∴ Ben∴ Gr∴ Benf∴ Cent∴ Logia América nº 189, Or∴ de São Paulo."
+  }
  }
 ]
